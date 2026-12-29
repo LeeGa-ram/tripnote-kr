@@ -259,7 +259,10 @@
     color: var(--terracotta);
     transition: color 150ms ease-out;
   }
-  @media (max-width: 559px) { .qn-link b { display: none; } }
+  @media (max-width: 559px) {
+    .qn-link { padding: 0 11px; }
+    .qn-link b { display: none; }
+  }
   .qn-link.is-active { background: var(--key); color: var(--on-key); }
   .qn-link.is-active b { color: inherit; }
 
@@ -624,6 +627,37 @@
   .hotel-cta { margin-top: auto; padding-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; }
   .ghost-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 6px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); color: var(--quiet); font-size: 12px; font-weight: 600; }
 
+  /* Generic fact list (hotels, ryokan) */
+  .facts { margin: 0; display: flex; flex-direction: column; gap: 5px; }
+  .facts > div { display: flex; gap: 8px; min-width: 0; }
+  .facts dt { flex: 0 0 auto; min-width: 44px; padding-top: 1px; font-size: 11.5px; font-weight: 700; line-height: 1.55; color: var(--quiet); white-space: nowrap; }
+  .facts dd { flex: 1 1 auto; margin: 0; min-width: 0; font-size: 13px; line-height: 1.55; }
+  .facts strong { font-weight: 700; }
+  .facts .dd-note { font-size: 12px; color: var(--quiet); }
+
+  /* Yufuin onsen guide */
+  .tank-guide { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 14px; }
+  @media (min-width: 760px) { .tank-guide { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .tank-item { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 12px 13px 13px; border-radius: 16px; background: var(--fill); }
+  .tank-top { display: flex; align-items: center; gap: 8px; }
+  .tank-icon { flex: 0 0 auto; width: 28px; height: 28px; color: var(--terracotta); }
+  .tank-icon svg { width: 100%; height: 100%; display: block; }
+  .tank-item h3 { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+  .tank-item h3 small { display: inline; margin-left: 4px; font-size: 11.5px; font-weight: 500; color: var(--quiet); }
+  .tank-item p { margin: 0; padding-left: 36px; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+  .ryokan-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+  @media (min-width: 760px) { .ryokan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ryokan-card { min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 15px 14px 14px; border-radius: 18px; background: var(--fill); }
+  .ryokan-card .badge { align-self: flex-start; }
+  .ryokan-card h3 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+  .ryokan-card h3 small { margin-left: 4px; font-size: 12px; font-weight: 500; color: var(--quiet); }
+  .ryokan-price { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+  .ryokan-price .num { font-size: 22px; font-weight: 700; line-height: 1.1; }
+  .ryokan-price small { font-size: 11.5px; color: var(--quiet); }
+  .ryokan-note { margin: 0; padding-top: 9px; border-top: 1px dashed var(--line); font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+  .callout.tip { background: var(--matcha-bg); color: var(--matcha-text); }
+  .callout.tip b, .callout.tip strong { color: inherit; }
+
   /* Checklist (in-app only) */
   .checklist-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; min-width: 0; }
   .checklist-head .sec-head { flex: 1 1 auto; }
@@ -772,10 +806,11 @@
 
   <nav class="quicknav" aria-label="섹션 바로가기">
     <div class="quicknav-track">
-      <a class="qn-link" href="#budget" data-target="budget"><b>予算</b>예산 계산기</a>
+      <a class="qn-link" href="#budget" data-target="budget"><b>予算</b>예산</a>
       <a class="qn-link" href="#airport" data-target="airport"><b>空港</b>공항 이동</a>
       <a class="qn-link" href="#passes" data-target="passes"><b>交通</b>교통패스</a>
-      <a class="qn-link" href="#hotels" data-target="hotels"><b>宿</b>숙소 비교</a>
+      <a class="qn-link" href="#hotels" data-target="hotels"><b>宿</b>숙소</a>
+      <a class="qn-link" href="#yufuin" data-target="yufuin"><b>温泉</b>유후인</a>
     </div>
   </nav>
 
@@ -1094,10 +1129,112 @@
     <div class="hotel-grid" id="hotelGrid"></div>
   </section>
 
+  <!-- 5. Yufuin Ryokan & Onsen Guide -->
+  <section class="section card" id="yufuin" aria-labelledby="yufuinTitle">
+    <div class="sec-head">
+      <span class="sec-kanji" aria-hidden="true">温泉</span>
+      <div class="sec-head-text">
+        <h2 id="yufuinTitle">유후인 료칸 · 온천 가이드</h2>
+        <p class="sub">2026년 12월 공개 정보 기준 · 1박 2식(2인 1실) 1인 참고가. 주말·성수기는 1.5~2배 오르고 입욕세는 별도예요.</p>
+      </div>
+    </div>
+
+    <div class="tank-guide" role="group" aria-label="탕 종류 구분 가이드">
+      <div class="tank-item">
+        <div class="tank-top">
+          <span class="tank-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h22v5a5 5 0 0 1-5 5h-12a5 5 0 0 1-5-5z"/><path d="M11 12c-1.6-2 1.6-3 0-5"/><path d="M16 12c-1.6-2 1.6-3 0-5"/><path d="M21 12c-1.6-2 1.6-3 0-5"/></svg></span>
+          <h3>대욕장 <small>大浴場</small></h3>
+        </div>
+        <p>숙소 손님 모두가 쓰는 대형 공용 탕. 보통 남녀가 분리돼 있어요.</p>
+      </div>
+      <div class="tank-item">
+        <div class="tank-top">
+          <span class="tank-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="14" width="18" height="13" rx="3"/><path d="M11 14v-3a5 5 0 0 1 10 0v3"/><circle cx="16" cy="20.5" r="1.6"/><path d="M16 22v2.2"/></svg></span>
+          <h3>전세탕·가족탕 <small>貸切風呂·家族風呂</small></h3>
+        </div>
+        <p>일행끼리 문을 잠그고 쓰는 탕. 무료인 곳도 많아요.</p>
+      </div>
+      <div class="tank-item">
+        <div class="tank-top">
+          <span class="tank-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21h20v3a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path d="M9 21l2-5h10l2 5"/><path d="M13 12c-1.4-1.8 1.4-3 0-5"/><path d="M19 12c-1.4-1.8 1.4-3 0-5"/></svg></span>
+          <h3>객실 노천탕 <small>客室露天風呂</small></h3>
+        </div>
+        <p>내 방에 딸린 전용 노천탕. 편한 만큼 가격이 올라가요.</p>
+      </div>
+    </div>
+
+    <div class="ryokan-grid">
+      <article class="ryokan-card">
+        <span class="badge warm">가성비 · 역 도보</span>
+        <h3>산스이칸 <small lang="ja">ゆふいん山水館</small></h3>
+        <p class="ryokan-price"><span class="num">약 1.8~3만 엔</span><small>1인 · 1박 2식 참고가</small></p>
+        <dl class="facts">
+          <div><dt>위치</dt><dd>유후인역 <strong>도보 약 8분</strong> (송영 없음)</dd></div>
+          <div><dt>온천</dt><dd><strong>대욕장만</strong> (전세탕·객실 노천탕 없음)</dd></div>
+          <div><dt>식사</dt><dd>조·석식 <strong>뷔페</strong> (가이세키 아님)</dd></div>
+        </dl>
+        <p class="ryokan-note">역에서 걸어갈 수 있어 교통비를 아끼기 좋아요. 일행끼리 따로 탕을 쓰고 싶다면 전세탕이 있는 다른 료칸을 보세요.</p>
+      </article>
+
+      <article class="ryokan-card">
+        <span class="badge green">중가 · 가족 추천</span>
+        <h3>유후인 바이엔 <small lang="ja">由布院 梅園 GARDEN RESORT</small></h3>
+        <p class="ryokan-price"><span class="num">약 2.9~4.9만 엔</span><small>1인 · 1박 2식 참고가</small></p>
+        <dl class="facts">
+          <div><dt>위치</dt><dd>유후인역 <strong>차 5분</strong> (송영 없음 · 택시 이용)</dd></div>
+          <div><dt>온천</dt><dd><strong>무료 전세탕 2동</strong> (예약 불필요 · 6~10시 / 15~24시) · 별채 일부 객실 노천탕 4실·반노천 1실</dd></div>
+          <div><dt>식사</dt><dd>개별실 <strong>창작 가이세키</strong></dd></div>
+        </dl>
+        <p class="ryokan-note">전세탕이 무료·예약 불필요라 아이 동반 가족이 쓰기 편해요. 역에서 택시로 5분 거리라 짐이 많으면 택시비를 예상해 두세요.</p>
+      </article>
+
+      <article class="ryokan-card">
+        <span class="badge warm">중가 · 소규모 고민가</span>
+        <h3>호테이야 <small lang="ja">湯布院 ほてい屋</small></h3>
+        <p class="ryokan-price"><span class="num">약 3.2~4.3만 엔</span><small>1인 · 1박 2식 참고가</small></p>
+        <dl class="facts">
+          <div><dt>위치</dt><dd>유후인역 도보 21분 · <strong>무료 송영</strong> (역·버스센터 도착 후 전화)</dd></div>
+          <div><dt>온천</dt><dd>13실 중 별채 <strong>11실 노천탕</strong> 딸림 · 무료 전세탕 2곳 (1회 40분 · 15~23시 / 6~9시)</dd></div>
+        </dl>
+        <p class="ryokan-note">도보 21분이라 짐이 있으면 무료 송영을 부르는 게 편해요. 송영은 유후인역·버스센터에 도착한 뒤 전화로 요청하면 돼요.</p>
+      </article>
+
+      <article class="ryokan-card">
+        <span class="badge">호시노 리조트 · 논밭뷰</span>
+        <h3>카이 유후인 <small lang="ja">界 由布院</small></h3>
+        <p class="ryokan-price"><span class="num">약 3.5~5.8만 엔</span><small>1인 · 1박 2식 참고가</small></p>
+        <dl class="facts">
+          <div><dt>위치</dt><dd>유후인역 <strong>택시 10분</strong> · 무료 송영 (사전 예약제 · 좌석 한정)</dd></div>
+          <div><dt>온천</dt><dd>45실 · <strong>노천탕 딸린 객실·별채</strong> 있음</dd></div>
+          <div><dt>식사</dt><dd>반개별실 <strong>가이세키</strong> (17:30 / 19:30 선택)</dd></div>
+        </dl>
+        <p class="ryokan-note">무료 송영은 좌석이 한정돼 있어 미리 예약해야 해요. 저녁 식사 시간도 두 타임 중 고를 수 있으니 예약할 때 정해 두세요.</p>
+      </article>
+
+      <article class="ryokan-card">
+        <span class="badge warm">최고급 · 정통 명숙</span>
+        <h3>카메노이 벳소 <small lang="ja">亀の井別荘</small></h3>
+        <p class="ryokan-price"><span class="num">약 5.4~6.5만 엔</span><small>1인 · 1박 2식 참고가</small></p>
+        <dl class="facts">
+          <div><dt>위치</dt><dd>긴린코 호수 옆 약 1만 평 정원 · 유후인역 <strong>차 5분</strong> · 무료 송영 (10~16시 · 예약 권장)</dd></div>
+          <div><dt>온천</dt><dd>17실 (별채 8실 노천탕) · <strong>대욕장·노천탕 15시~익일 11시</strong></dd></div>
+        </dl>
+        <p class="ryokan-note">긴린코 호수 산책이 목적이면 최적이에요. 송영이 10~16시뿐이라 도착 시간을 그 안에 맞춰야 해요.</p>
+      </article>
+    </div>
+
+    <div class="callout tip" role="note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor"/></svg>
+      <p><strong>예약 전 꼭 확인하세요.</strong> 요금은 1박 2식 기준이지만, 최저가 플랜은 석식이 빠진 식사 제외·조식만 플랜일 수 있어요. 무료 송영은 <b>유후인역 도착 후 전화로 부르는 곳</b>(호테이야 등)과 <b>사전 예약제</b>(카이 유후인 등)가 다르니 체크인 시간과 함께 미리 확인해 두세요.</p>
+    </div>
+
+    <p class="sec-foot">료칸 요금·운영 정보는 2026년 12월 공개 정보 기준 참고가이며, 날짜·객실 타입에 따라 달라져요. 예약 전 료칸 공식 안내에서 최신 요금과 입욕세를 확인해 주세요.</p>
+  </section>
+
 
 
   <p class="foot-note">
-    안내: 교통패스·공항 이동 요금과 호텔 시설·휴관 정보는 2026년 12월 공식 안내 및 공개 검색 결과를 바탕으로 정리했습니다. 환율과 예산 계산은 참고용 추정치이니 실제 예약·출발 전 공식 사이트에서 최신 요금과 운영 여부를 확인해 주세요.
+    안내: 교통패스·공항 이동 요금과 호텔·료칸 시설·휴관 정보는 2026년 12월 공식 안내 및 공개 검색 결과를 바탕으로 정리했습니다. 환율과 예산 계산, 료칸 요금은 참고용 추정치이니 실제 예약·출발 전 공식 사이트에서 최신 요금과 운영 여부를 확인해 주세요.
   </p>
 </div>
 
@@ -1198,7 +1335,13 @@
       area: "hakata",
       areaLabel: "하카타역권",
       name: "JR 큐슈 호텔 블로섬 하카타 센트럴",
-      meta: "하카타구치 도보 2분 · 공항 지하철 5분 · 체크인 14:00",
+      meta: "하카타구치 도보 2분(서19 출구 1분) · 공항 지하철 5분",
+      facts: [
+        { t: "체크인", v: "<strong>14:00</strong> / 체크아웃 11:00" },
+        { t: "대욕장", v: "없음" },
+        { t: "조식", v: "1층 뷔페 06:30~10:00 (LO 09:30) · 투숙객 성인 <strong>2,200엔</strong>" },
+        { t: "객실", v: "19~25㎡" }
+      ],
       note: "유후인·신칸센 아침 일찍 출발할 때 최적. 대욕장은 없지만 역 직결급 접근성.",
       alert: ""
     },
@@ -1206,8 +1349,14 @@
       area: "hakata",
       areaLabel: "하카타역권",
       name: "니시테츠 호텔 크룸 하카타",
-      meta: "하카타구치 도보 4분 · 버스터미널 1분 · 천연온천 대욕장 무료",
-      note: "대욕장 15:00~01:00 / 06:00~09:30 운영. 고속버스 출발과 온천 피로 회복을 동시에 챙기기 좋아요.",
+      meta: "하카타구치 도보 약 4분 · 버스터미널 길 건너 1분",
+      facts: [
+        { t: "체크인", v: "15:00 / 체크아웃 11:00" },
+        { t: "온천", v: "<strong>천연온천 대욕장·반노천탕·사우나 무료</strong> (15:00~01:00, 06:00~09:30)" },
+        { t: "조식", v: "화양 뷔페 2,000엔 또는 코메다 모닝 1,200엔" },
+        { t: "객실", v: "더블 14.6㎡ · 트윈 20.7㎡" }
+      ],
+      note: "고속버스 출발과 온천 피로 회복을 동시에 챙기기 좋아요. 더블은 14.6㎡로 짐이 많으면 트윈(20.7㎡)을 권장해요.",
       alert: ""
     },
     {
@@ -1215,6 +1364,7 @@
       areaLabel: "하카타역권",
       name: "호텔 닛코 후쿠오카",
       meta: "하카타구치 도보 3분(지하도 연결) · 공항 지하철 5분 · 360실",
+      facts: [],
       note: "비 오는 날에도 지하도로 역 이동 가능. 2025년 9월 일부 트윈 객실 개편.",
       alert: ""
     },
@@ -1222,24 +1372,41 @@
       area: "gion",
       areaLabel: "기온역권",
       name: "도미인 하카타 기온",
-      meta: "기온역 3번 출구 도보 1분 · 천연온천 · 무료 야식 소바",
-      note: "2026년 4월 1일 리뉴얼 오픈. 야식 소바 21:30~23:00 무료, 조식 뷔페 2,500엔.",
+      meta: "기온역 3번 출구 도보 1분 · JR 하카타역 도보 10분",
+      facts: [
+        { t: "체크인", v: "15:00 / 체크아웃 11:00" },
+        { t: "온천", v: "<strong>천연온천 대욕장·암반 노천탕·사우나</strong> (15:00~익일 10:00)" },
+        { t: "조식", v: "미즈타키 등 뷔페 06:30~09:30 · <strong>2,500엔</strong>" },
+        { t: "야식", v: "무료 소바 21:30~23:00" }
+      ],
+      note: "2026년 4월 1일 리뉴얼 오픈. 야식 소바가 무료라 저녁을 가볍게 먹은 날에도 든든해요.",
       alert: ""
     },
     {
       area: "gion",
       areaLabel: "기온역권",
       name: "미쓰이 가든 호텔 후쿠오카 기온",
-      meta: "기온역 5번 출구 도보 5분 · 13층 노천탕·사우나 · 조식 2,860엔",
+      meta: "기온역 5번 출구 도보 5분 · 하카타구치 도보 약 7분",
+      facts: [
+        { t: "체크인", v: "15:00 / 체크아웃 11:00" },
+        { t: "대욕장", v: "<strong>13층 대욕장·노천탕·스팀사우나 무료</strong> (15:00~01:00, 05:00~09:00 · 타투 제한 없음)" },
+        { t: "조식", v: "라이브 키친 뷔페 07:00~10:30 · 투숙객 <strong>2,860엔</strong>" }
+      ],
       note: "하카타와 캐널시티·나카스 사이 중간 거점. 라이브 키친 조식 인기가 높아요.",
-      alert: "2027.1.10~15 법정 설비 점검 휴관 공지"
+      alert: "2027.1.10~15 법정 설비 점검 휴관 · 1/10 체크아웃 후 짐 보관 불가"
     },
     {
       area: "tenjin",
       areaLabel: "텐진역권",
       name: "솔라리아 니시테츠 호텔 후쿠오카",
-      meta: "니시테츠 텐진역·버스터미널 직결 · 지하철 텐진역 5분",
-      note: "공항에서 11분. 백화점·쇼핑·야타이 중심 여행에 최적. 17층 조식 3,300엔.",
+      meta: "니시테츠 후쿠오카(텐진)역 직결 · 지하철 텐진역 도보 5분",
+      facts: [
+        { t: "체크인", v: "15:00 / 체크아웃 11:00" },
+        { t: "대욕장", v: "미확인 (예약 전 확인)" },
+        { t: "조식", v: "17층 Red flamma 07:00~10:00 · <strong>3,300엔</strong>" },
+        { t: "객실", v: "더블 22㎡ · 모더레이트 트윈 28.4㎡" }
+      ],
+      note: "공항에서 11분. 백화점·쇼핑·야타이 중심 여행에 최적.",
       alert: ""
     }
   ];
@@ -1248,12 +1415,15 @@
     var list = currentArea === "all" ? hotels : hotels.filter(function(h) { return h.area === currentArea; });
     var el = $("hotelGrid");
     el.innerHTML = list.map(function(h) {
+      var factsHtml = h.facts && h.facts.length ?
+        '<dl class="facts">' + h.facts.map(function(f) { return '<div><dt>' + f.t + '</dt><dd>' + f.v + '</dd></div>'; }).join("") + '</dl>' : "";
       return '<article class="hotel-item">' +
         '<div class="hotel-head">' +
           '<h3 class="hotel-name">' + h.name + '</h3>' +
           '<span class="area-pill ' + h.area + '">' + h.areaLabel + '</span>' +
         '</div>' +
         '<p class="hotel-meta">' + h.meta + '</p>' +
+        factsHtml +
         '<p class="hotel-note">' + h.note + '</p>' +
         (h.alert ? '<span class="tag red">' + h.alert + '</span>' : '') +
       
