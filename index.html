@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>후쿠오카 숙소·패스 비교</title>
+<meta name="description" content="하카타·기온·텐진 거점별 후쿠오카 대표 호텔과 산큐패스·JR 북큐슈 레일패스를 비교하고, 일정에 맞는 가장 저렴한 교통패스 조합을 바로 계산해 보세요.">
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --accent-bg: #EBF5F0;
+    --accent-text: #176B45;
+    --warn-bg: #FEF6E7;
+    --warn-text: #9A5B00;
+    --red-bg: #FDEEEC;
+    --red-text: #B42318;
+    --radius-card: 20px;
+    --radius-inner: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .08);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --accent-bg: rgb(46 184 122 / .16);
+      --accent-text: #6CE0A9;
+      --warn-bg: rgb(245 166 35 / .16);
+      --warn-text: #F8C46C;
+      --red-bg: rgb(240 82 82 / .16);
+      --red-text: #F98080;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    padding: 0 0 calc(32px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 16px 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Disclosure Banner */
+  .disclosure {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--quiet);
+  }
+  .disclosure strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* Header */
+  .hero {
+    padding: 8px 4px 2px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: 26px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .hero p {
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--quiet);
+  }
+
+  /* Card */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 18px;
+  }
+  .card h2 {
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  .card .sub {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--quiet);
+    line-height: 1.45;
+  }
+
+  /* Chips / Segmented Controls */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .chip {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 14px;
+    min-height: 44px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background 150ms ease-out, color 150ms ease-out;
+  }
+  .chip:active { transform: scale(.97); }
+  .chip.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  /* Pass Result Box */
+  .result-box {
+    margin-top: 14px;
+    background: var(--fill);
+    border-radius: var(--radius-inner);
+    padding: 16px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--accent-bg);
+    color: var(--accent-text);
+    margin-bottom: 8px;
+  }
+  .tag.warn {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+  }
+  .tag.red {
+    background: var(--red-bg);
+    color: var(--red-text);
+  }
+  .result-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .result-price {
+    margin: 4px 0 0;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .result-price .unit {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--quiet);
+    margin-left: 4px;
+  }
+  .result-desc {
+    margin: 10px 0 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .result-tip {
+    margin: 10px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--quiet);
+  }
+
+  /* Compare Table */
+  .table-scroll {
+    margin-top: 12px;
+    overflow-x: auto;
+    min-width: 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 480px;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 8px;
+    vertical-align: top;
+  }
+  th {
+    color: var(--quiet);
+    font-weight: 600;
+    font-size: 12.5px;
+  }
+  td:first-child {
+    color: var(--quiet);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  tbody tr + tr td {
+    padding-top: 12px;
+  }
+
+  /* Hotel Grid */
+  .hotel-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  @media (min-width: 720px) {
+    .hotel-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .hotel-item {
+    background: var(--fill);
+    border-radius: var(--radius-inner);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .hotel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .hotel-name {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .hotel-area {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+    white-space: nowrap;
+    padding-top: 2px;
+  }
+  .hotel-meta {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .hotel-note {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--quiet);
+  }
+  .hotel-cta {
+    margin-top: auto;
+    padding-top: 4px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ghost-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--quiet);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  /* Checklist */
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+  }
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 8px 4px;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 120ms ease-out;
+  }
+  .check-row:active { transform: scale(.985); }
+  .check-row input {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border-radius: 7px;
+    border: 1.5px solid var(--quiet);
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    transition: background 140ms ease-out, border-color 140ms ease-out;
+  }
+  .check-row input:checked {
+    background: var(--key);
+    border-color: var(--key);
+  }
+  .check-row input:checked::after {
+    content: "";
+    position: absolute;
+    left: 6.5px;
+    top: 2.5px;
+    width: 6px;
+    height: 11px;
+    border: solid var(--on-key);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .check-label {
+    font-size: 14.5px;
+    line-height: 1.4;
+    color: var(--text);
+  }
+  .check-row input:checked + .check-label {
+    color: var(--quiet);
+    text-decoration: line-through;
+  }
+
+  /* Bottom Action */
+  .action-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .primary-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    border-radius: 14px;
+    background: var(--key);
+    color: var(--on-key);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: transform 120ms ease-out;
+  }
+  .primary-link:active { transform: scale(.97); }
+  .foot-note {
+    font-size: 12px;
+    color: var(--quiet);
+    line-height: 1.5;
+    padding: 0 4px;
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="disclosure">
+    <strong>광고·제휴 안내</strong><br>
+    이 페이지는 제휴 마케팅 활동의 일환으로, 링크를 통해 예약이 완료되면 일정액의 수수료를 제공받습니다.
+  </div>
+
+  <header class="hero">
+    <h1>후쿠오카 숙소 · 교통패스 비교</h1>
+    <p>하카타·기온·텐진 거점별 대표 호텔과 산큐패스·JR 북큐슈 패스를 2026년 12월 공식 기준으로 한눈에 정리했어요.</p>
+  </header>
+
+  <!-- 1. Interactive Pass Finder -->
+  <section class="card">
+    <h2>내 일정엔 어떤 패스가 유리할까?</h2>
+    <p class="sub">동선과 구성을 고르면 가장 저렴한 조합을 바로 계산해 드려요.</p>
+
+    <div class="chips" id="routeChips" role="group" aria-label="여행 동선">
+      <button type="button" class="chip active" data-route="yufuin_only">유후인만 왕복</button>
+      <button type="button" class="chip" data-route="bus_multi">유후인 + 벳푸·구로카와 (버스)</button>
+      <button type="button" class="chip" data-route="jr_multi">유후인노모리 + 구마모토·나가사키 (JR)</button>
+    </div>
+
+    <div class="chips" id="partyChips" role="group" aria-label="인원 구성">
+      <button type="button" class="chip active" data-party="adult">성인만</button>
+      <button type="button" class="chip" data-party="family">어린이 동반 (만 6~11세)</button>
+    </div>
+
+    <div class="result-box" id="passResult"></div>
+  </section>
+
+  <!-- 2. Pass Comparison Table -->
+  <section class="card">
+    <h2>산큐패스 vs JR 북큐슈 레일패스</h2>
+    <p class="sub">2026년 12월 공식 안내 기준 · 성인 1인 요금</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>항목</th>
+            <th>산큐패스 북부큐슈 (디지털)</th>
+            <th>JR 북큐슈 레일패스</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>요금</td>
+            <td>2일권 8,000엔<br>3일권 10,000엔 (종이 12,000엔)</td>
+            <td>3일권 온라인 14,000엔 / 현장 15,000엔<br>5일권 온라인 16,000엔 / 현장 17,000엔</td>
+          </tr>
+          <tr>
+            <td>어린이 할인</td>
+            <td>없음 (성인 요금과 동일)</td>
+            <td>50% 할인 (만 6~11세)</td>
+          </tr>
+          <tr>
+            <td>사용 방식</td>
+            <td>2일권: 3일 내 비연속 2일<br>3일권: 5일 내 비연속 3일</td>
+            <td>개시일부터 3일 / 5일 연속 사용</td>
+          </tr>
+          <tr>
+            <td>포함 노선</td>
+            <td>공항~유후인·벳푸 고속버스, 시내버스 약 99%, 일부 페리</td>
+            <td>유후인노모리·소닉·특급, 규슈·니시큐슈 신칸센</td>
+          </tr>
+          <tr>
+            <td>주의사항</td>
+            <td>JR 열차·지하철 제외, 예약제 고속버스 좌석 별도 예약</td>
+            <td>하카타~고쿠라 산요 신칸센 제외, 무료 지정석 6회 (사전 온라인 예약 시 1,000~1,500엔 별도)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. Hotel Comparison -->
+  <section class="card">
+    <h2>거점별 대표 숙소 비교</h2>
+    <p class="sub">역 출구·공항 이동·대욕장 여부를 먼저 맞춰 보세요. 실제 가격은 날짜별 확인이 필요합니다.</p>
+
+    <div class="chips" id="areaChips" role="group" aria-label="지역 필터">
+      <button type="button" class="chip active" data-area="all">전체 6곳</button>
+      <button type="button" class="chip" data-area="hakata">하카타역권</button>
+      <button type="button" class="chip" data-area="gion">기온역권</button>
+      <button type="button" class="chip" data-area="tenjin">텐진역권</button>
+    </div>
+
+    <div class="hotel-grid" id="hotelGrid"></div>
+  </section>
+
+  <p class="foot-note">
+    안내: 교통패스 요금과 호텔 시설·휴관 정보는 2026년 12월 공식 안내 및 공개 검색 결과를 바탕으로 정리했습니다. 실제 예약·출발 전 공식 사이트에서 최신 요금과 운영 여부를 확인해 주세요.
+  </p>
+</div>
+
+<script>
+(function() {
+  const passData = {
+    yufuin_only: {
+      adult: {
+        badge: "단품 추천",
+        badgeClass: "",
+        title: "고속버스 단품 왕복이 가장 저렴해요",
+        price: "약 6,500",
+        unit: "엔 / 성인 1인",
+        desc: "후쿠오카 ↔ 유후인 고속버스만 왕복하면 산큐패스 2일권(8,000엔)보다 약 1,500엔 아낄 수 있어요.",
+        tip: "예약제 노선이므로 출발 전 고속버스 좌석을 미리 잡아 두는 게 안전해요."
+      },
+      family: {
+        badge: "어린이 동반",
+        badgeClass: "warn",
+        title: "산큐패스 대신 단품 또는 JR 비교 필요",
+        price: "약 6,500",
+        unit: "엔 / 성인 왕복 기준",
+        desc: "산큐패스는 어린이(만 6~11세) 할인이 없어 성인 요금과 똑같이 내야 해요. 유후인만 왕복이면 단품 구매가 훨씬 유리합니다.",
+        tip: "다른 도시까지 기차로 움직인다면 50% 할인되는 JR 북큐슈 레일패스를 검토해 보세요."
+      }
+    },
+    bus_multi: {
+      adult: {
+        badge: "산큐패스 추천",
+        badgeClass: "",
+        title: "산큐패스 북부큐슈 디지털 2~3일권",
+        price: "8,000 ~ 10,000",
+        unit: "엔 / 성인 1인",
+        desc: "유후인·벳푸·구로카와 온천과 시내버스까지 엮는 일정이면 압도적으로 가성비가 좋아요. 디지털권은 비연속으로 쓸 수 있어 온천 숙박일이 껴 있어도 날짜 손해가 적어요.",
+        tip: "한국에서 미리 '이용 시작' 버튼을 누르면 기간이 바로 차감돼요. 현지 첫 버스 탑승 직전에 활성화하세요."
+      },
+      family: {
+        badge: "할인 주의",
+        badgeClass: "warn",
+        title: "성인은 산큐패스, 아이는 JR과 비교해 보세요",
+        price: "8,000 ~ 10,000",
+        unit: "엔 / 1인 (어린이 동일)",
+        desc: "산큐패스는 어린이 할인이 없어요. 버스로만 2~3일 다닐 땐 여전히 편하지만, 기차 이동 비중이 크면 반값 할인되는 JR 패스가 총액에서 유리해질 수 있어요.",
+        tip: "고속버스 사전 좌석 예약 시 산큐패스 소지자도 별도 좌석 예약이 필요합니다."
+      }
+    },
+    jr_multi: {
+      adult: {
+        badge: "JR 패스 추천",
+        badgeClass: "",
+        title: "JR 북큐슈 레일패스 (온라인 사전 구매)",
+        price: "14,000",
+        unit: "엔 / 3일권 온라인",
+        desc: "유후인노모리·소닉 특급열차와 구마모토·나가사키 신칸센까지 타면 현장가(15,000엔)보다 저렴한 공식 온라인 3일권이 유리해요. 5일권은 온라인 16,000엔이에요.",
+        tip: "무료 지정석은 현지 발권 6회까지. 매진 빠른 유후인노모리만 출발 전 온라인 유료 예약(1,500엔)하면 알뜰해요."
+      },
+      family: {
+        badge: "가족 최저가",
+        badgeClass: "",
+        title: "JR 북큐슈 레일패스 (어린이 50% 할인)",
+        price: "21,000",
+        unit: "엔 / 성인1+어린이1 (3일 온라인)",
+        desc: "JR 레일패스는 만 6~11세 어린이 반값(3일 온라인 7,000엔)이 적용돼서 가족 여행에선 산큐패스보다 유리해지기 쉬워요.",
+        tip: "5세 이하 유아는 무료지만 지정석을 따로 쓰려면 어린이 패스/티켓이 필요합니다."
+      }
+    }
+  };
+
+  const hotels = [
+    {
+      area: "hakata",
+      areaLabel: "하카타역권",
+      name: "JR 큐슈 호텔 블로섬 하카타 센트럴",
+      meta: "하카타구치 도보 2분 · 공항 지하철 5분 · 체크인 14:00",
+      note: "유후인·신칸센 아침 일찍 출발할 때 최적. 대욕장은 없지만 역 직결급 접근성.",
+      alert: ""
+    },
+    {
+      area: "hakata",
+      areaLabel: "하카타역권",
+      name: "니시테츠 호텔 크룸 하카타",
+      meta: "하카타구치 도보 4분 · 버스터미널 1분 · 천연온천 대욕장 무료",
+      note: "대욕장 15:00~01:00 / 06:00~09:30 운영. 고속버스 출발과 온천 피로 회복을 동시에 챙기기 좋아요.",
+      alert: ""
+    },
+    {
+      area: "hakata",
+      areaLabel: "하카타역권",
+      name: "호텔 닛코 후쿠오카",
+      meta: "하카타구치 도보 3분(지하도 연결) · 공항 지하철 5분 · 360실",
+      note: "비 오는 날에도 지하도로 역 이동 가능. 2025년 9월 일부 트윈 객실 개편.",
+      alert: ""
+    },
+    {
+      area: "gion",
+      areaLabel: "기온역권",
+      name: "도미인 하카타 기온",
+      meta: "기온역 3번 출구 도보 1분 · 천연온천 · 무료 야식 소바",
+      note: "2026년 4월 1일 리뉴얼 오픈. 야식 소바 21:30~23:00 무료, 조식 뷔페 2,500엔.",
+      alert: ""
+    },
+    {
+      area: "gion",
+      areaLabel: "기온역권",
+      name: "미쓰이 가든 호텔 후쿠오카 기온",
+      meta: "기온역 5번 출구 도보 5분 · 13층 노천탕·사우나 · 조식 2,860엔",
+      note: "하카타와 캐널시티·나카스 사이 중간 거점. 라이브 키친 조식 인기가 높아요.",
+      alert: "2027.1.10~15 법정 설비 점검 휴관 공지"
+    },
+    {
+      area: "tenjin",
+      areaLabel: "텐진역권",
+      name: "솔라리아 니시테츠 호텔 후쿠오카",
+      meta: "니시테츠 텐진역·버스터미널 직결 · 지하철 텐진역 5분",
+      note: "공항에서 11분. 백화점·쇼핑·야타이 중심 여행에 최적. 17층 조식 3,300엔.",
+      alert: ""
+    }
+  ];
+
+  let currentRoute = sessionStorage.getItem("fuk_route") || "yufuin_only";
+  let currentParty = sessionStorage.getItem("fuk_party") || "adult";
+  let currentArea = sessionStorage.getItem("fuk_area") || "all";
+
+  function renderPass() {
+    const d = passData[currentRoute][currentParty];
+    const el = document.getElementById("passResult");
+    el.innerHTML =
+      '<span class="tag ' + d.badgeClass + '">' + d.badge + '</span>' +
+      '<p class="result-title">' + d.title + '</p>' +
+      '<p class="result-price">' + d.price + '<span class="unit">' + d.unit + '</span></p>' +
+      '<p class="result-desc">' + d.desc + '</p>' +
+      '<p class="result-tip">' + d.tip + '</p>';
+  }
+
+  function renderHotels() {
+    const list = currentArea === "all" ? hotels : hotels.filter(h => h.area === currentArea);
+    const el = document.getElementById("hotelGrid");
+    el.innerHTML = list.map(h =>
+      '<article class="hotel-item">' +
+        '<div class="hotel-head">' +
+          '<h3 class="hotel-name">' + h.name + '</h3>' +
+          '<span class="hotel-area">' + h.areaLabel + '</span>' +
+        '</div>' +
+        '<p class="hotel-meta">' + h.meta + '</p>' +
+        '<p class="hotel-note">' + h.note + '</p>' +
+        (h.alert ? '<span class="tag red">' + h.alert + '</span>' : '') +
+      '</article>'
+    ).join("");
+  }
+
+  function setupChips(containerId, dataAttr, getCurrent, setCurrent, onUpdate) {
+    const container = document.getElementById(containerId);
+    const buttons = container.querySelectorAll(".chip");
+    const sync = () => {
+      buttons.forEach(b => b.classList.toggle("active", b.dataset[dataAttr] === getCurrent()));
+    };
+    buttons.forEach(b => {
+      b.addEventListener("click", () => {
+        setCurrent(b.dataset[dataAttr]);
+        sync();
+        onUpdate();
+      });
+    });
+    sync();
+  }
+
+  setupChips("routeChips", "route", () => currentRoute, v => { currentRoute = v; sessionStorage.setItem("fuk_route", v); }, renderPass);
+  setupChips("partyChips", "party", () => currentParty, v => { currentParty = v; sessionStorage.setItem("fuk_party", v); }, renderPass);
+  setupChips("areaChips", "area", () => currentArea, v => { currentArea = v; sessionStorage.setItem("fuk_area", v); }, renderHotels);
+
+  renderPass();
+  renderHotels();
+})();
+</script>
+</body>
+</html>
