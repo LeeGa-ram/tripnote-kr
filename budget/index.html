@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F0E4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1322" media="(prefers-color-scheme: dark)">
+<title>여행 예산 계산기 | 후쿠오카 총예산 계산 — TripNote KR</title>
+<meta name="description" content="출국일·귀국일, 인원, 숙소 일정, 항공권·식비·간식·쇼핑·기념품, 공항 이동·교통패스를 입력하면 후쿠오카 여행 총예산을 원화·엔화로 바로 계산해요. 원화 금액은 천원 단위로 반올림해요.">
+  <meta name="naver-site-verification" content="d50227d1fbfdb21d91ba15f2647f950f249a4ed5" />
+  <meta name="google-site-verification" content="hSW9X9RZtxuUiBmpxr0rcvCM5ANIPtaXh1cYYPrUqUE" />
+  <link rel="canonical" href="https://tripnote-kr.pages.dev/budget/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TripNote KR">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="여행 예산 계산기 | 후쿠오카 총예산 계산 — TripNote KR">
+  <meta property="og:description" content="출국일·귀국일, 인원, 숙소 일정, 항공권·식비·간식·쇼핑·기념품, 공항 이동·교통패스를 입력하면 후쿠오카 여행 총예산을 원화·엔화로 바로 계산해요.">
+  <meta property="og:url" content="https://tripnote-kr.pages.dev/budget/">
+  <meta property="og:image" content="https://tripnote-kr.pages.dev/fukuoka/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="후쿠오카 여행 예산 계산기 — TripNote KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="여행 예산 계산기 | 후쿠오카 총예산 계산 — TripNote KR">
+  <meta name="twitter:description" content="출국일·귀국일과 인원, 숙소 일정, 항공권·식비·쇼핑을 입력하면 원화·엔화 총예산을 항목별로 바로 계산해요.">
+  <meta name="twitter:image" content="https://tripnote-kr.pages.dev/fukuoka/og-image.png">
+  <meta name="twitter:image:alt" content="후쿠오카 여행 예산 계산기 — TripNote KR">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&display=swap">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-65NJ4RTDE1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-65NJ4RTDE1');
+  </script>
+<style>
+  :root {
+    color-scheme: light;
+    --ground: #F6F0E4;
+    --card: #FFFDF7;
+    --fill: #EFE7D6;
+    --fill-2: #E7DDC8;
+    --line: #E1D6BF;
+    --text: #1A2238;
+    --quiet: #525B70;
+    --terracotta: #A8451F;
+    --accent-bg: #F8E4D6;
+    --accent-text: #8A3716;
+    --matcha: #4A6639;
+    --matcha-bg: #E5EED9;
+    --matcha-text: #3B552D;
+    --warn-bg: #FBEFD5;
+    --warn-text: #7A4B00;
+    --red-bg: #FBE4E0;
+    --red-text: #9E2A1E;
+    --blue-bg: #E3E9F6;
+    --blue-text: #2B4373;
+    --key: #1A2745;
+    --on-key: #FBF6EA;
+    --nav-bg: rgba(255, 253, 247, .9);
+    --shadow: 0 18px 40px -30px rgba(26, 34, 56, .45);
+    --seg-hotel: #BF5A2E;
+    --seg-flight: #33529B;
+    --seg-meal: #567B44;
+    --seg-snack: #B8527A;
+    --seg-shop: #B0821C;
+    --seg-souvenir: #5E7F93;
+    --seg-transfer: #26706F;
+    --seg-pass: #74488A;
+    --range-track: #D9CDB6;
+    --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    --font-serif: Hahmlet, "Nanum Myeongjo", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+    --font-num: "Pretendard Variable", Pretendard, system-ui, -apple-system, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --ground: #0E1322;
+      --card: #171E32;
+      --fill: #222B44;
+      --fill-2: #2B3552;
+      --line: #2C3754;
+      --text: #F5F0E4;
+      --quiet: #B4BCCE;
+      --terracotta: #F2A27C;
+      --accent-bg: #3A2A25;
+      --accent-text: #F7B694;
+      --matcha: #A9D19A;
+      --matcha-bg: #22332A;
+      --matcha-text: #A9D19A;
+      --warn-bg: #352C1C;
+      --warn-text: #F4C979;
+      --red-bg: #3A2424;
+      --red-text: #FFA39B;
+      --blue-bg: #22304E;
+      --blue-text: #A9C1F0;
+      --key: #F5F0E4;
+      --on-key: #161F37;
+      --nav-bg: rgba(23, 30, 50, .9);
+      --shadow: 0 18px 40px -28px rgba(0, 0, 0, .65);
+      --seg-hotel: #E8875F;
+      --seg-flight: #7B9EE0;
+      --seg-meal: #8FB77A;
+      --seg-snack: #E58BAE;
+      --seg-shop: #E0B54D;
+      --seg-souvenir: #8FB3C7;
+      --seg-transfer: #5FB8B8;
+      --seg-pass: #B58AC9;
+      --range-track: #2C3754;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+    letter-spacing: -0.012em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    line-height: 1.6;
+    padding: 0 0 env(safe-area-inset-bottom);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+  :focus-visible { outline: 2.5px solid var(--terracotta); outline-offset: 2px; }
+  .num { font-family: var(--font-num); font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; font-weight: 600; letter-spacing: -0.015em; }
+
+  .page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 14px calc(40px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+  @media (min-width: 720px) {
+    .page { padding: 20px 22px calc(48px + env(safe-area-inset-bottom)); gap: 18px; }
+  }
+
+  /* Disclosure */
+  .disclosure {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    line-height: 1.62;
+    letter-spacing: -0.006em;
+    color: var(--quiet);
+  }
+  .disclosure strong { color: var(--text); font-weight: 700; letter-spacing: -0.015em; }
+  .disclosure p { margin: 1px 0 0; }
+
+  /* Affiliate CTA buttons */
+  .cta-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; padding: 8px 14px; border-radius: 12px; background: var(--key); color: var(--on-key); font-size: 13px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; text-align: center; text-decoration: none; transition: transform 120ms ease-out; }
+  .cta-btn:active { transform: scale(.97); }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .cta-row .cta-btn { flex: 1 1 160px; }
+  .hotel-cta .cta-btn, .ryokan-card .cta-btn { width: 100%; }
+  .cta-note { margin: 0; padding-top: 4px; font-size: 11.5px; line-height: 1.5; letter-spacing: -0.005em; color: var(--quiet); }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    background: linear-gradient(140deg, #0F1730 0%, #1C2A52 58%, #273969 100%);
+    color: #F8F3E6;
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -42px rgba(15, 23, 48, .9);
+  }
+  @media (min-width: 820px) {
+    .hero { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); min-height: 372px; }
+  }
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+    padding: 24px 20px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+    min-width: 0;
+  }
+  @media (min-width: 820px) {
+    .hero-copy { padding: 40px 16px 40px 38px; justify-content: center; }
+  }
+  .hanko {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 12.5px;
+    letter-spacing: .1em;
+    line-height: 1.12;
+    color: #F6C79B;
+    border: 1.5px solid rgba(246, 199, 155, .65);
+    border-radius: 8px;
+    padding: 7px 5px 6px 7px;
+  }
+  .hanko span { display: block; }
+  .hero h1 {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: clamp(29px, 4.4vw, 44px);
+    line-height: 1.17;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+    color: #F8F3E6;
+  }
+  .hero h1 em {
+    font-style: normal;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1.03em;
+    letter-spacing: -0.035em;
+    color: #F6C79B;
+  }
+  .hero-lead {
+    margin: 0;
+    max-width: 44ch;
+    font-size: 14px;
+    line-height: 1.72;
+    letter-spacing: -0.012em;
+    color: #C4CBE0;
+  }
+  .hero-stats {
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hero-stats li {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 92px;
+    padding: 8px 12px 9px;
+    border-radius: 12px;
+    background: rgba(248, 243, 230, .08);
+    border: 1px solid rgba(248, 243, 230, .16);
+  }
+  .hero-stats .num { font-size: 25px; font-weight: 700; line-height: 1; letter-spacing: -0.025em; color: #F6C79B; font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; }
+  .hero-stats .stat-label { margin-top: 2px; font-size: 11.5px; font-weight: 500; line-height: 1.4; letter-spacing: -0.005em; color: #BFC6DB; }
+  .hero-art { position: relative; margin: 0; min-height: 208px; min-width: 0; }
+  @media (min-width: 820px) { .hero-art { min-height: 100%; } }
+  .hero-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    align-self: flex-start;
+    min-height: 44px;
+    margin: -10px 0 -6px -6px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(248, 243, 230, .22);
+    background: rgba(248, 243, 230, .06);
+    color: #C4CBE0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    transition: border-color 140ms ease-out, color 140ms ease-out, transform 120ms ease-out;
+  }
+  .home-link:hover { border-color: rgba(246, 199, 155, .55); color: #F6C79B; }
+  .home-link:active { transform: scale(.96); }
+
+  /* Quick nav */
+  .quicknav {
+    position: sticky;
+    top: 8px;
+    z-index: 40;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    min-width: 0;
+  }
+  .quicknav-track {
+    pointer-events: auto;
+    display: flex;
+    gap: 3px;
+    max-width: 100%;
+    padding: 5px;
+    border-radius: 999px;
+    background: var(--nav-bg);
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 30px -20px rgba(15, 23, 48, .55);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .quicknav-track::-webkit-scrollbar { display: none; }
+  .qn-link {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+    transition: background 150ms ease-out, color 150ms ease-out;
+  }
+  .qn-link b {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 11.5px;
+    letter-spacing: .02em;
+    font-variant-numeric: tabular-nums lining-nums;
+    color: var(--terracotta);
+    transition: color 150ms ease-out;
+  }
+  @media (max-width: 559px) {
+    .qn-link { padding: 0 11px; }
+    .qn-link b { display: none; }
+  }
+  .qn-link.is-active { background: var(--key); color: var(--on-key); }
+  .qn-link.is-active b { color: inherit; }
+
+  /* Cards & section heads */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 16px 14px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  @media (min-width: 720px) {
+    .card { padding: 24px 24px 26px; border-radius: 26px; }
+  }
+  .section { scroll-margin-top: 78px; min-width: 0; }
+  .sec-head { display: flex; align-items: flex-start; gap: 11px; min-width: 0; }
+  .sec-num {
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--accent-bg);
+    color: var(--accent-text);
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1;
+    letter-spacing: .02em;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .sec-head-text { min-width: 0; }
+  .card h2 {
+    margin: 1px 0 0;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 19px;
+    line-height: 1.35;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  @media (min-width: 720px) { .card h2 { font-size: 23px; } }
+  .card .sub { margin: 6px 0 0; font-size: 13px; line-height: 1.62; letter-spacing: -0.01em; color: var(--quiet); }
+  @media (min-width: 720px) { .card .sub { font-size: 13.5px; } }
+
+  /* Chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; min-width: 0; }
+  .chip {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+  }
+  .chip:hover { border-color: var(--line); }
+  .chip:active { transform: scale(.97); }
+  .chip.active { background: var(--key); color: var(--on-key); border-color: var(--key); }
+
+  /* Budget calculator */
+  .calc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+  @media (min-width: 940px) {
+    .calc-grid { grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: 22px; align-items: start; }
+  }
+  .calc-controls { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .ctrl { min-width: 0; padding: 11px 12px 12px; border-radius: 16px; background: var(--fill); }
+  .ctrl .chip { background: var(--card); border-color: var(--line); }
+  .ctrl .chip.active { background: var(--key); color: var(--on-key); border-color: var(--key); }
+  .ctrl-label {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 2px 6px;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    color: var(--text);
+  }
+  .ctrl-label small { font-weight: 500; font-size: 11.5px; letter-spacing: -0.005em; color: var(--quiet); }
+  .ctrl > .ctrl-label + .chips,
+  .ctrl > .ctrl-label + .slider-row,
+  .ctrl > .ctrl-label + .money-box,
+  .ctrl > .ctrl-label + .money-grid,
+  .ctrl > .ctrl-label + .steppers { margin-top: 8px; }
+
+  /* Budget trip dates */
+  .date-rows { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; min-width: 0; }
+  .date-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 3px 4px 3px 13px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    transition: border-color 150ms ease-out;
+  }
+  .date-row:focus-within { border-color: var(--terracotta); }
+  .date-k { font-size: 13.5px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; color: var(--text); white-space: nowrap; }
+  .date-input {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    margin: 0;
+    padding: 0 4px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .date-input::-webkit-calendar-picker-indicator { opacity: .55; cursor: pointer; padding: 4px; margin-left: 2px; }
+  .date-input::-webkit-datetime-edit { padding: 0; }
+  .date-input:focus-visible { outline-offset: -1px; }
+  .date-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 9px; min-width: 0; }
+  .date-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 3px 12px 4px;
+    border-radius: 999px;
+    background: var(--key);
+    color: var(--on-key);
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .date-range { font-family: var(--font-num); font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; font-size: 12.5px; font-weight: 500; letter-spacing: -0.005em; color: var(--quiet); }
+  .date-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 8px 0 0;
+    padding: 8px 11px;
+    border-radius: 11px;
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+  }
+  .date-warn {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin: 8px 0 0;
+    padding: 9px 11px;
+    border-radius: 12px;
+    background: var(--red-bg);
+    color: var(--red-text);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: -0.008em;
+  }
+  .date-warn svg { flex: 0 0 auto; width: 17px; height: 17px; margin-top: 1px; }
+  .date-warn span { min-width: 0; }
+
+  .chips-tier { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .chip-tier { flex-direction: column; gap: 1px; min-height: 58px; padding: 8px 4px 9px; border-radius: 14px; }
+  .chip-tier .tier-name { font-size: 12.5px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; text-align: center; }
+  .chip-tier .tier-price { font-family: var(--font-num); font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; font-size: 15px; font-weight: 600; letter-spacing: -0.015em; color: var(--quiet); line-height: 1.2; }
+  .chip-tier.active .tier-price { color: var(--on-key); opacity: .9; }
+
+  .steppers { display: grid; grid-template-columns: repeat(auto-fit, minmax(206px, 1fr)); gap: 8px; }
+  .stepper {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 4px 5px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+  .stepper-name { flex: 1 1 auto; min-width: 0; padding-left: 6px; font-size: 13.5px; font-weight: 600; line-height: 1.25; }
+  .stepper-name small { display: block; font-size: 11px; font-weight: 500; color: var(--quiet); }
+  .child-note { margin: 8px 2px 0; font-size: 11.5px; line-height: 1.58; letter-spacing: -0.005em; color: var(--quiet); }
+  .step-btn {
+    flex: 0 0 auto;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background 150ms ease-out;
+  }
+  .step-btn:active { transform: scale(.93); }
+  .step-btn:disabled { opacity: .38; cursor: default; }
+  .step-val { flex: 0 0 auto; min-width: 26px; text-align: center; font-family: var(--font-num); font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; font-size: 23px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+
+  .slider-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .slider-row input[type=range] { flex: 1 1 auto; min-width: 0; }
+  .slider-out { flex: 0 0 auto; min-width: 78px; text-align: right; font-family: var(--font-num); font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; font-size: 20px; font-weight: 700; letter-spacing: -0.015em; white-space: nowrap; color: var(--text); }
+  input[type=range] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    --p: 50%;
+  }
+  input[type=range]::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--terracotta) 0 var(--p), var(--range-track) var(--p) 100%);
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 26px;
+    height: 26px;
+    margin-top: -9px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 3px solid var(--terracotta);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+  }
+  input[type=range]::-moz-range-track { height: 8px; border-radius: 999px; background: var(--range-track); }
+  input[type=range]::-moz-range-progress { height: 8px; border-radius: 999px; background: var(--terracotta); }
+  input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--card); border: 3px solid var(--terracotta); box-shadow: 0 2px 8px rgba(0, 0, 0, .2); }
+
+  /* Money inputs (no upper limit) */
+  .money-box {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 11px;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    transition: border-color 150ms ease-out;
+  }
+  .money-box:focus-within { border-color: var(--terracotta); }
+  .money-cur { flex: 0 0 auto; font-family: var(--font-num); font-size: 16px; font-weight: 700; letter-spacing: -0.01em; color: var(--quiet); }
+  .money-input {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    text-align: right;
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+  .money-input::-webkit-outer-spin-button,
+  .money-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .money-input:focus, .money-input:focus-visible { outline: none; }
+  .money-input::placeholder { color: var(--quiet); opacity: .6; font-weight: 600; }
+  .money-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; }
+  .money-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .money-label {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 1px 5px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+    color: var(--text);
+  }
+  .money-label small { font-size: 11px; font-weight: 500; letter-spacing: -0.005em; color: var(--quiet); }
+  .money-note { margin: 8px 2px 0; font-size: 11.5px; line-height: 1.58; letter-spacing: -0.005em; color: var(--quiet); }
+
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+  .toggle-row .ctrl-label { margin: 0; }
+  .switch {
+    position: relative;
+    flex: 0 0 auto;
+    width: 58px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .switch::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    top: 10px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--fill-2);
+    transition: background 180ms ease-out;
+  }
+  .switch-knob {
+    position: absolute;
+    left: 5px;
+    top: 13px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--quiet);
+    transition: transform 180ms ease-out, background 180ms ease-out;
+  }
+  .switch.on::before { background: var(--terracotta); }
+  .switch.on .switch-knob { transform: translateX(28px); background: #FFFDF7; }
+
+  .rate-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .rate-eq { font-size: 13.5px; font-weight: 500; letter-spacing: -0.01em; color: var(--quiet); }
+  .rate-input {
+    width: 96px;
+    height: 44px;
+    padding: 0 6px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    text-align: center;
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+  .rate-input::-webkit-outer-spin-button,
+  .rate-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .rate-unit { font-size: 13.5px; font-weight: 500; letter-spacing: -0.01em; color: var(--quiet); }
+  .rate-note { margin: 2px 0 0; font-size: 12px; line-height: 1.55; color: var(--quiet); }
+  .rate-note strong { color: var(--text); }
+  .pass-fit { margin: 8px 0 0; padding: 0 2px; font-size: 12px; line-height: 1.55; letter-spacing: -0.005em; color: var(--quiet); }
+
+  /* Lodging stays */
+  .stay-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; min-width: 0; }
+  .stay-row { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 8px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+  .stay-line-name { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: stretch; min-width: 0; }
+  .stay-input {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    margin: 0;
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: var(--fill);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .stay-input::placeholder { color: var(--quiet); opacity: .78; font-weight: 500; }
+  .stay-input:focus { outline: none; }
+  .stay-input:focus-visible { outline: none; }
+  .stay-line-name .stay-input:focus, .stay-line-name .stay-input:focus-visible { border-color: var(--terracotta); }
+  .stay-input[type=number] { font-family: var(--font-num); font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; text-align: right; padding: 0 2px; }
+  .stay-input[type=number]::-webkit-outer-spin-button,
+  .stay-input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .stay-map {
+    display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    min-height: 44px; padding: 0 10px; border-radius: 11px;
+    background: var(--key); color: var(--on-key);
+    font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em;
+    text-decoration: none; white-space: nowrap;
+    transition: transform 120ms ease-out;
+  }
+  .stay-map:active { transform: scale(.96); }
+  .stay-map svg { width: 14px; height: 14px; flex: 0 0 auto; }
+  .stay-line-nums { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 6px; align-items: end; min-width: 0; }
+  .stay-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .stay-cap { font-size: 11px; font-weight: 600; letter-spacing: -0.005em; color: var(--quiet); padding-left: 2px; white-space: nowrap; line-height: 1.3; }
+  .stay-box { display: flex; align-items: center; gap: 2px; min-width: 0; height: 44px; padding: 0 8px; border-radius: 11px; background: var(--fill); border: 1px solid transparent; }
+  .stay-box:focus-within { border-color: var(--terracotta); }
+  .stay-box .stay-input { height: 40px; padding: 0; background: transparent; border: 0; }
+  .stay-unit { flex: 0 0 auto; font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+  .stay-del {
+    width: 44px; height: 44px; padding: 0;
+    border: 1px solid var(--line); border-radius: 11px;
+    background: var(--card); color: var(--quiet);
+    font-family: inherit; font-size: 11.5px; font-weight: 700; letter-spacing: -0.02em;
+    cursor: pointer; transition: transform 120ms ease-out;
+  }
+  .stay-del:active { transform: scale(.95); }
+  .stay-sub { margin: 0; text-align: right; font-family: var(--font-num); font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; font-size: 12.5px; font-weight: 700; color: var(--text); }
+  .stay-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; min-width: 0; }
+  .stay-add {
+    min-height: 44px; padding: 0 14px; border-radius: 11px;
+    border: 1.5px dashed var(--line); background: transparent; color: var(--text);
+    font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: -0.01em;
+    cursor: pointer; transition: transform 120ms ease-out;
+  }
+  .stay-add:active { transform: scale(.97); }
+  .stay-badge {
+    margin-left: auto;
+    display: inline-flex; align-items: center;
+    min-height: 30px; padding: 4px 11px; border-radius: 999px;
+    background: var(--matcha-bg); color: var(--matcha-text);
+    font-size: 12px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3;
+  }
+  .stay-badge.is-off { background: var(--warn-bg); color: var(--warn-text); }
+  .stay-badge.is-over { background: var(--red-bg); color: var(--red-text); }
+
+  .calc-result { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  .total-card { border-radius: 20px; padding: 17px 16px 15px; background: var(--key); color: var(--on-key); }
+  .total-label { margin: 0; font-size: 12.5px; font-weight: 500; letter-spacing: .01em; opacity: .82; }
+  .total-krw { margin: 8px 0 0; display: flex; align-items: baseline; gap: 6px; font-family: var(--font-num); font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+  .total-krw .cur { font-size: 22px; font-weight: 700; opacity: .85; }
+  .total-krw #totalKrw { font-size: clamp(44px, 11vw, 60px); font-weight: 800; font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; letter-spacing: -0.03em; }
+  .total-sub { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 12.5px; line-height: 1.5; }
+  .total-jpy, .total-per { opacity: .93; }
+  .total-sub strong { font-size: 18px; font-weight: 700; letter-spacing: -0.015em; font-variant-numeric: tabular-nums lining-nums; }
+  .total-sub small { font-size: 12px; opacity: .82; }
+  .share-btn { margin-top: 13px; width: 100%; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--on-key); background: transparent; color: var(--on-key); font-family: var(--font-sans); font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; transition: transform 120ms ease-out, background 140ms ease-out; }
+  .share-btn:active { transform: scale(.98); background: rgba(127, 127, 127, .16); }
+  .share-toast { margin: 8px 0 0; font-size: 12px; line-height: 1.5; text-align: center; opacity: .9; }
+  .share-fallback { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .share-hint { margin: 0; font-size: 12px; line-height: 1.5; opacity: .92; }
+  .share-text { width: 100%; min-height: 96px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text); font-family: var(--font-sans); font-size: 13px; line-height: 1.55; letter-spacing: -0.008em; resize: none; -webkit-user-select: text; user-select: text; }
+
+  .breakdown { border-radius: 18px; padding: 14px 14px 6px; background: var(--fill); }
+  .breakdown-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--fill-2); }
+  .seg { display: block; height: 100%; }
+  .seg-hotel { background: var(--seg-hotel); }
+  .seg-flight { background: var(--seg-flight); }
+  .seg-meal { background: var(--seg-meal); }
+  .seg-snack { background: var(--seg-snack); }
+  .seg-shop { background: var(--seg-shop); }
+  .seg-souvenir { background: var(--seg-souvenir); }
+  .seg-transfer { background: var(--seg-transfer); }
+  .seg-pass { background: var(--seg-pass); }
+  .breakdown-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; }
+  .bd-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); min-width: 0; }
+  .bd-row:first-child { border-top: 0; }
+  .bd-dot { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; }
+  .bd-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .bd-name { font-size: 13.5px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.4; }
+  .bd-hint { font-size: 11.5px; letter-spacing: -0.005em; color: var(--quiet); line-height: 1.5; }
+  .bd-amt { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+  .bd-krw { font-family: var(--font-num); font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; font-size: 19px; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; }
+  .bd-jpy { font-family: var(--font-num); font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; font-size: 13px; font-weight: 600; color: var(--quiet); line-height: 1.2; letter-spacing: -0.01em; }
+  .calc-foot { margin: 0; padding: 0 2px; font-size: 11.5px; line-height: 1.62; letter-spacing: -0.005em; color: var(--quiet); }
+
+  /* Airport transfer */
+  .callout {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    font-size: 13px;
+    line-height: 1.65;
+    letter-spacing: -0.008em;
+  }
+  .callout svg { flex: 0 0 auto; width: 20px; height: 20px; margin-top: 2px; }
+  .callout p { margin: 0; min-width: 0; }
+  .callout strong { font-weight: 700; }
+  .callout b { font-weight: 700; }
+  .filter-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-top: 12px; }
+  .filter-row .chips { margin-top: 0; }
+  .filter-count { margin: 0; font-size: 12px; color: var(--quiet); }
+  .route-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+  @media (min-width: 760px) { .route-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .route-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px 14px 14px;
+    border-radius: 18px;
+    background: var(--fill);
+  }
+  .route-head { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+  .route-icon { flex: 0 0 auto; width: 30px; height: 30px; color: var(--terracotta); }
+  .route-icon svg { width: 100%; height: 100%; display: block; }
+  .route-title-wrap { min-width: 0; }
+  .route-card h3 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.32; letter-spacing: -0.03em; }
+  .route-sub { margin: 3px 0 0; font-size: 12.5px; line-height: 1.45; letter-spacing: -0.01em; color: var(--quiet); }
+  .route-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--quiet);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .badge.warm { border-color: transparent; background: var(--accent-bg); color: var(--accent-text); }
+  .badge.green { border-color: transparent; background: var(--matcha-bg); color: var(--matcha-text); }
+  .route-facts { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+  .route-facts > div { display: flex; gap: 8px; min-width: 0; }
+  .route-facts dt { flex: 0 0 46px; padding-top: 1px; font-size: 12px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.6; color: var(--quiet); }
+  .route-facts dd { flex: 1 1 auto; margin: 0; min-width: 0; font-size: 13.5px; line-height: 1.62; font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; }
+  .route-facts strong { font-weight: 600; }
+  .route-facts .dd-note { font-size: 12px; letter-spacing: -0.005em; color: var(--quiet); }
+  .route-tip { margin: 0; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 12.5px; line-height: 1.62; letter-spacing: -0.008em; color: var(--quiet); }
+  .sec-foot { margin: 14px 0 0; font-size: 12px; line-height: 1.62; letter-spacing: -0.005em; color: var(--quiet); }
+
+  /* Pass finder */
+  .pass-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 14px; }
+  .pass-layout > * { min-width: 0; }
+  @media (min-width: 900px) {
+    .pass-layout { grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); gap: 24px; align-items: start; }
+  }
+  .mini-label { margin: 12px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .01em; color: var(--quiet); }
+  .mini-label:first-child { margin-top: 0; }
+  .pass-finder .chips { margin-top: 7px; }
+  .result-box { margin-top: 14px; padding: 16px; border-radius: 18px; background: var(--fill); }
+  .tag { display: inline-block; margin-bottom: 8px; padding: 4px 9px; border-radius: 999px; background: var(--accent-bg); color: var(--accent-text); font-size: 11.5px; font-weight: 700; }
+  .tag.warn { background: var(--warn-bg); color: var(--warn-text); }
+  .tag.red { background: var(--red-bg); color: var(--red-text); }
+  .result-title { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.42; letter-spacing: -0.03em; }
+  .result-price { margin: 8px 0 0; font-family: var(--font-num); font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; font-size: 38px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+  .result-price .unit { margin-left: 6px; font-family: var(--font-sans); font-size: 13px; font-weight: 500; letter-spacing: -0.005em; color: var(--quiet); }
+  .result-desc { margin: 8px 0 0; font-size: 13.5px; line-height: 1.65; letter-spacing: -0.008em; }
+  .result-tip { margin: 10px 0 0; font-size: 12.5px; line-height: 1.62; letter-spacing: -0.005em; color: var(--quiet); }
+  .sub-h { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.025em; }
+  .sub-h small { display: block; margin-top: 3px; font-size: 12px; font-weight: 500; letter-spacing: -0.005em; color: var(--quiet); }
+  .table-scroll { margin-top: 8px; overflow-x: auto; min-width: 0; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; min-width: 440px; border-collapse: collapse; font-size: 13px; line-height: 1.55; letter-spacing: -0.008em; font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; }
+  thead th { padding: 8px 8px 10px; text-align: left; font-size: 11.5px; font-weight: 600; letter-spacing: .01em; color: var(--quiet); border-bottom: 1.5px solid var(--line); vertical-align: bottom; }
+  tbody td { padding: 11px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody td:first-child { white-space: nowrap; font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--quiet); }
+  thead th:first-child { width: 70px; }
+
+  /* Hotels */
+  .hotel-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 14px; }
+  @media (min-width: 700px) { .hotel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1040px) { .hotel-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .hotel-item { min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 15px 14px 14px; border-radius: 18px; background: var(--fill); }
+  .hotel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .hotel-name { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.38; letter-spacing: -0.03em; }
+  .area-pill { flex: 0 0 auto; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: -0.005em; white-space: nowrap; }
+  .area-pill.hakata { background: var(--blue-bg); color: var(--blue-text); }
+  .area-pill.gion { background: var(--accent-bg); color: var(--accent-text); }
+  .area-pill.tenjin { background: var(--matcha-bg); color: var(--matcha-text); }
+  .hotel-meta { margin: 0; font-size: 13px; line-height: 1.62; }
+  .hotel-note { margin: 0; font-size: 12.5px; line-height: 1.62; letter-spacing: -0.005em; color: var(--quiet); }
+  .hotel-item .tag { margin-bottom: 0; align-self: flex-start; }
+  .hotel-cta { margin-top: auto; padding-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .ghost-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 6px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); color: var(--quiet); font-size: 12px; font-weight: 600; }
+
+  /* Generic fact list (hotels, ryokan) */
+  .facts { margin: 0; display: flex; flex-direction: column; gap: 5px; }
+  .facts > div { display: flex; gap: 8px; min-width: 0; }
+  .facts dt { flex: 0 0 auto; min-width: 44px; padding-top: 1px; font-size: 11.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.62; color: var(--quiet); white-space: nowrap; }
+  .facts dd { flex: 1 1 auto; margin: 0; min-width: 0; font-size: 13px; line-height: 1.62; font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; }
+  .facts strong { font-weight: 600; }
+  .facts .dd-note { font-size: 12px; letter-spacing: -0.005em; color: var(--quiet); }
+
+  /* Yufuin onsen guide */
+  .tank-guide { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 14px; }
+  @media (min-width: 760px) { .tank-guide { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .tank-item { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 12px 13px 13px; border-radius: 16px; background: var(--fill); }
+  .tank-top { display: flex; align-items: center; gap: 8px; }
+  .tank-icon { flex: 0 0 auto; width: 28px; height: 28px; color: var(--terracotta); }
+  .tank-icon svg { width: 100%; height: 100%; display: block; }
+  .tank-item h3 { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.32; letter-spacing: -0.028em; }
+  .tank-item p { margin: 0; padding-left: 36px; font-size: 12.5px; line-height: 1.62; letter-spacing: -0.005em; color: var(--quiet); }
+  .ryokan-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+  @media (min-width: 760px) { .ryokan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ryokan-card { min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 15px 14px 14px; border-radius: 18px; background: var(--fill); }
+  .ryokan-card .badge { align-self: flex-start; }
+  .ryokan-card h3 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.32; letter-spacing: -0.03em; }
+  .ryokan-card h3 small { margin-left: 4px; font-size: 12px; font-weight: 500; color: var(--quiet); }
+  .ryokan-price { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+  .ryokan-price .num { font-size: 25px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+  .ryokan-price small { font-size: 11.5px; letter-spacing: -0.005em; color: var(--quiet); }
+  .ryokan-note { margin: 0; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 12.5px; line-height: 1.62; letter-spacing: -0.005em; color: var(--quiet); }
+  .callout.tip { background: var(--matcha-bg); color: var(--matcha-text); }
+  .callout.tip b, .callout.tip strong { color: inherit; }
+
+  /* Checklist (in-app only) */
+  .checklist-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; min-width: 0; }
+  .checklist-head .sec-head { flex: 1 1 auto; }
+  .check-progress { flex: 0 0 auto; padding: 5px 13px; border-radius: 999px; background: var(--accent-bg); color: var(--accent-text); font-family: var(--font-num); font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+  .checklist { display: flex; flex-direction: column; margin-top: 12px; }
+  .check-row { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 4px; border-top: 1px solid var(--line); cursor: pointer; user-select: none; transition: transform 120ms ease-out; }
+  .check-row:first-child { border-top: 0; }
+  .check-row:active { transform: scale(.985); }
+  .check-row input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    margin: 0;
+    border-radius: 7px;
+    border: 1.5px solid var(--quiet);
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    transition: background 140ms ease-out, border-color 140ms ease-out;
+  }
+  .check-row input:checked { background: var(--key); border-color: var(--key); }
+  .check-row input:checked::after { content: ""; position: absolute; left: 6.5px; top: 2.5px; width: 6px; height: 11px; border: solid var(--on-key); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .check-label { font-size: 14px; line-height: 1.5; letter-spacing: -0.015em; color: var(--text); }
+  .check-row input:checked + .check-label { color: var(--quiet); text-decoration: line-through; }
+  .action-bar { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .primary-link { display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 14px; background: var(--key); color: var(--on-key); text-decoration: none; font-size: 15px; font-weight: 600; letter-spacing: -0.02em; transition: transform 120ms ease-out; }
+  .primary-link:active { transform: scale(.97); }
+
+  .foot-note { margin: 2px 4px 0; font-size: 12px; line-height: 1.62; letter-spacing: -0.005em; color: var(--quiet); }
+
+  /* ===== Guide → Budget hand-off CTAs ===== */
+  .hero-cta {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 14px;
+    background: #F6C79B;
+    color: #16203A;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 14px 30px -18px rgba(246, 199, 155, .85);
+    transition: transform 120ms ease-out, background 150ms ease-out;
+  }
+  .hero-cta:hover { background: #FBD7AE; }
+  .hero-cta:active { transform: scale(.97); }
+  .cta-btn.cta-lg {
+    min-height: 50px;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    cursor: pointer;
+    width: 100%;
+  }
+  @media (min-width: 720px) { .cta-btn.cta-lg { width: auto; padding: 12px 26px; } }
+  button.qn-link { appearance: none; border: 0; background: transparent; font-family: inherit; cursor: pointer; }
+  .qn-link.qn-budget { color: var(--accent-text); background: var(--accent-bg); font-weight: 700; }
+  .qn-link.qn-budget:hover { border-color: var(--line); }
+  .qn-budget span[aria-hidden] { font-size: 14px; line-height: 1; }
+  .budget-cta-card {
+    background: linear-gradient(150deg, var(--card) 0%, var(--card) 56%, var(--accent-bg) 100%);
+    border-color: var(--terracotta);
+    border-width: 1.5px;
+  }
+  .budget-cta-card h2 { margin: 0; font-size: 19px; }
+  @media (min-width: 720px) { .budget-cta-card h2 { font-size: 22px; } }
+  .budget-cta-card .sub { margin: 6px 0 0; font-size: 13px; line-height: 1.65; letter-spacing: -0.01em; color: var(--quiet); }
+  @media (min-width: 720px) { .budget-cta-card .sub { font-size: 13.5px; } }
+  .budget-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+  .budget-cta-note { margin: 8px 0 0; font-size: 11.5px; line-height: 1.5; letter-spacing: -0.005em; color: var(--quiet); }
+
+  /* ===== Budget page header (/budget/) ===== */
+  .hero-links { display: flex; flex-wrap: wrap; gap: 8px; margin: -10px 0 -6px -6px; }
+  .hero-links .home-link { margin: 0; }
+  .budget-hero { display: block; }
+  .budget-hero .hero-copy { padding: 20px 18px 22px; gap: 11px; }
+  @media (min-width: 820px) { .budget-hero .hero-copy { padding: 34px 40px 36px; justify-content: flex-start; } }
+  .city-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+  .city-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.45;
+    color: #C4CBE0;
+    background: rgba(248, 243, 230, .08);
+    border: 1px solid rgba(248, 243, 230, .18);
+  }
+  .city-pill.is-current { color: #F8F3E6; border-color: rgba(246, 199, 155, .55); }
+  .city-pill strong { color: #F6C79B; font-weight: 700; }
+
+</style>
+</head>
+<body>
+<div class="page">
+<!-- VIEW:BUDGET:START -->
+
+  <header class="hero budget-hero">
+    <div class="hero-copy">
+      <div class="hero-links">
+        <a class="home-link" href="../">← TripNote 홈</a>
+        <a class="home-link" id="guideBack" href="../fukuoka/">← 후쿠오카 가이드로</a>
+      </div>
+      <span class="hanko" aria-hidden="true"><span>여행</span><span>예산</span></span>
+      <h1>여행 예산,<br><em>기간부터</em> 한눈에</h1>
+      <p class="hero-lead">출국일·귀국일과 인원, 숙소 일정, 항공권·식비·간식·쇼핑·기념품 금액을 입력하면 여행 기간과 총예산을 원화·엔화로 바로 계산해요. 원화 금액은 천원 단위로 반올림해요.</p>
+      <div class="city-pills" aria-label="도시 기준">
+        <span class="city-pill is-current">현재 기준: <strong id="cityCurrentName">후쿠오카</strong></span>
+        <span class="city-pill">오사카·교토 · 도쿄 · 다낭 준비 중</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Budget Calculator -->
+  <section class="section card" id="budget" aria-labelledby="budgetTitle">
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">01</span>
+      <div class="sec-head-text">
+        <h2 id="budgetTitle">출국일·귀국일 총예산 계산기</h2>
+        <p class="sub">출국일과 귀국일, 인원, 숙소 일정과 항공권·식비·간식·쇼핑·기념품 금액을 제한 없이 입력하면 여행 기간과 총예산을 원화·엔화로 바로 계산해 드려요. 원화 금액은 천원 단위로 반올림해요.</p>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <div class="calc-controls">
+        <div class="ctrl">
+          <span class="ctrl-label" id="lblDates">여행 일정 <small>출국일·귀국일을 고르면 기간을 자동 계산해요</small></span>
+          <div class="date-rows" role="group" aria-labelledby="lblDates">
+            <div class="date-row">
+              <label class="date-k" for="departureInput">출국일</label>
+              <input type="date" id="departureInput" class="date-input" autocomplete="off">
+            </div>
+            <div class="date-row">
+              <label class="date-k" for="returnInput">귀국일</label>
+              <input type="date" id="returnInput" class="date-input" autocomplete="off">
+            </div>
+          </div>
+          <div class="date-summary">
+            <span class="date-badge" id="tripBadge">2박 3일</span>
+            <span class="date-range" id="tripRange"></span>
+          </div>
+          <p class="date-hint" id="dateHint" role="status" aria-live="polite" hidden></p>
+          <p class="date-warn" id="mitsuiWarn" role="note" aria-live="polite" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.2v5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1.2" fill="currentColor"/></svg>
+            <span id="closureWarnText">선택하신 일정이 미쓰이 가든 호텔 후쿠오카 기온 휴관일(2027.1.10~15)과 겹쳐요.</span>
+          </p>
+        </div>
+
+        <div class="ctrl">
+          <span class="ctrl-label" id="lblParty">인원</span>
+          <div class="steppers" role="group" aria-labelledby="lblParty">
+            <div class="stepper">
+              <span class="stepper-name" id="adultName">성인</span>
+              <button type="button" class="step-btn" id="adultMinus" aria-label="성인 한 명 줄이기">−</button>
+              <output class="step-val" id="adultVal" aria-labelledby="adultName">2</output>
+              <button type="button" class="step-btn" id="adultPlus" aria-label="성인 한 명 늘리기">+</button>
+            </div>
+            <div class="stepper">
+              <span class="stepper-name" id="childName">어린이 <small>만 2세~</small></span>
+              <button type="button" class="step-btn" id="childMinus" aria-label="어린이 한 명 줄이기">−</button>
+              <output class="step-val" id="childVal" aria-labelledby="childName">0</output>
+              <button type="button" class="step-btn" id="childPlus" aria-label="어린이 한 명 늘리기">+</button>
+            </div>
+          </div>
+          <p class="child-note" id="childNote">항공권은 만 2세(24개월) 이상부터 성인/소아 좌석 요금이 적용됩니다. 지하철·JR 패스 어린이 반값은 만 6~11세, 만 2~5세는 대부분 무료(지정석 별도).</p>
+        </div>
+
+        <div class="ctrl">
+          <span class="ctrl-label" id="lblStays">숙소 일정 <small>묵을 숙소를 이름·박수·1박 요금(₩)으로 입력해요</small></span>
+          <div class="stay-list" id="stayList" role="group" aria-labelledby="lblStays"></div>
+          <div class="stay-foot">
+            <button type="button" class="stay-add" id="stayAdd">+ 숙소 추가</button>
+            <span class="stay-badge" id="stayBadge" aria-live="polite">총 2박 중 2박 배정 완료</span>
+          </div>
+        </div>
+
+        <div class="ctrl">
+          <label class="ctrl-label" for="flightInput">왕복 항공권 <small>1인당 · 원화 결제 기준 · 천원 단위</small></label>
+          <div class="money-box">
+            <span class="money-cur" aria-hidden="true">₩</span>
+            <input type="number" id="flightInput" class="money-input" inputmode="numeric" min="0" step="1000" value="250000" placeholder="0">
+          </div>
+        </div>
+
+        <div class="ctrl">
+          <span class="ctrl-label" id="lblLiving">식비 · 간식 · 쇼핑 · 기념품 <small>금액 제한 없이 직접 입력해요</small></span>
+          <div class="money-grid" role="group" aria-labelledby="lblLiving">
+            <div class="money-field">
+              <label class="money-label" for="mealInput">식비 <small>1인 1일</small></label>
+              <div class="money-box">
+                <span class="money-cur" aria-hidden="true">¥</span>
+                <input type="number" id="mealInput" class="money-input" inputmode="numeric" min="0" step="1" value="6500" placeholder="0">
+              </div>
+            </div>
+            <div class="money-field">
+              <label class="money-label" for="snackInput">간식·카페 <small>1인 1일</small></label>
+              <div class="money-box">
+                <span class="money-cur" aria-hidden="true">¥</span>
+                <input type="number" id="snackInput" class="money-input" inputmode="numeric" min="0" step="1" value="0" placeholder="0">
+              </div>
+            </div>
+            <div class="money-field">
+              <label class="money-label" for="shopInput">쇼핑 <small>1인 총액</small></label>
+              <div class="money-box">
+                <span class="money-cur" aria-hidden="true">¥</span>
+                <input type="number" id="shopInput" class="money-input" inputmode="numeric" min="0" step="1" value="15000" placeholder="0">
+              </div>
+            </div>
+            <div class="money-field">
+              <label class="money-label" for="souvenirInput">기념품 <small>1인 총액</small></label>
+              <div class="money-box">
+                <span class="money-cur" aria-hidden="true">¥</span>
+                <input type="number" id="souvenirInput" class="money-input" inputmode="numeric" min="0" step="1" value="0" placeholder="0">
+              </div>
+            </div>
+          </div>
+          <p class="money-note">식비·간식은 1인 1일 금액 × 여행 일수, 쇼핑·기념품은 1인 총액으로 계산해요. 0으로 두면 그 항목은 잡히지 않아요.</p>
+        </div>
+
+        <div class="ctrl">
+          <span class="ctrl-label" id="lblTransfer">공항 이동 <small>왕복 기준</small></span>
+          <div class="chips" id="transferChips" role="group" aria-labelledby="lblTransfer">
+            <button type="button" class="chip active" data-transfer="subway" aria-pressed="true">지하철</button>
+            <button type="button" class="chip" data-transfer="busH" aria-pressed="false">버스 · 하카타</button>
+            <button type="button" class="chip" data-transfer="busT" aria-pressed="false">버스 · 텐진</button>
+            <button type="button" class="chip" data-transfer="taxi" aria-pressed="false">택시(추정)</button>
+          </div>
+        </div>
+
+        <div class="ctrl">
+          <div class="toggle-row">
+            <span class="ctrl-label" id="lblPass">교통패스 비용 포함</span>
+            <button type="button" class="switch on" id="passToggle" role="switch" aria-checked="true" aria-labelledby="lblPass"><span class="switch-knob"></span></button>
+          </div>
+          <div class="chips" id="passChips" role="group" aria-label="교통패스 종류">
+            <button type="button" class="chip active" data-pass="sanq2" aria-pressed="true">산큐패스 2일 ¥8,000</button>
+            <button type="button" class="chip" data-pass="sanq3" aria-pressed="false">산큐패스 3일 ¥10,000</button>
+            <button type="button" class="chip" data-pass="jr3" aria-pressed="false">JR 북큐슈 3일 ¥14,000</button>
+            <button type="button" class="chip" data-pass="jr5" aria-pressed="false">JR 북큐슈 5일 ¥16,000</button>
+          </div>
+          <p class="pass-fit" id="passFit" aria-live="polite" hidden></p>
+        </div>
+
+        <div class="ctrl">
+          <label class="ctrl-label" for="rateInput">환율 <small>편집 가능한 추정치</small></label>
+          <div class="rate-row">
+            <span class="rate-eq">100엔 =</span>
+            <input type="number" id="rateInput" class="rate-input" inputmode="numeric" min="1" step="10" value="900" aria-describedby="rateNote">
+            <span class="rate-unit">원</span>
+          </div>
+          <input type="range" id="rateRange" min="600" max="1400" step="10" value="900" aria-label="환율 슬라이더, 100엔당 원화">
+          <p class="rate-note" id="rateNote">기본값 <strong>100엔 = 900원</strong>은 편집용 추정 환율이에요. 실제 환율·카드사 수수료·환전소에 따라 달라집니다.</p>
+        </div>
+      </div>
+
+      <div class="calc-result">
+        <div class="total-card">
+          <p class="total-label" id="totalLabel">2박 3일 · 성인 2명 총예산</p>
+          <p class="total-krw"><span class="cur">₩</span><span id="totalKrw" class="num">0</span></p>
+          <div class="total-sub">
+            <span class="total-jpy">엔화 환산 <strong class="num" id="totalJpy">¥0</strong></span>
+            <span class="total-per">1인당 <strong class="num" id="perPersonKrw">₩0</strong> <small class="num" id="perPersonJpy">(¥0)</small></span>
+          </div>
+          <button type="button" class="share-btn" id="shareBudget">내 예산 결과 공유하기</button>
+          <p class="share-toast" id="shareToast" role="status" aria-live="polite" hidden></p>
+          <div class="share-fallback" id="shareFallback" hidden>
+            <p class="share-hint" id="shareHint">아래 내용을 길게 눌러 복사해 카톡에 붙여넣어 보세요.</p>
+            <textarea class="share-text" id="shareText" readonly rows="6" aria-label="공유할 예산 요약"></textarea>
+          </div>
+        </div>
+        <div class="breakdown">
+          <div class="breakdown-bar" id="breakdownBar" role="img" aria-label="예산 항목별 비중"></div>
+          <ul class="breakdown-list" id="breakdownList"></ul>
+        </div>
+        <p class="calc-foot">숙소는 직접 입력한 1박 요금 기준 · 원화 금액은 천원 단위 반올림 기준(표시된 항목별 금액의 합 = 총액) · 유아(만 2세 미만)는 제외 · 여행자보험·수하물·팁 등은 포함하지 않은 참고용 추정치예요.</p>
+      </div>
+    </div>
+
+    <datalist id="fukuoka-stays">
+      <option value="JR 큐슈 호텔 블로섬 하카타 센트럴"></option>
+      <option value="니시테츠 호텔 크룸 하카타"></option>
+      <option value="호텔 닛코 후쿠오카"></option>
+      <option value="도미인 하카타 기온"></option>
+      <option value="미쓰이 가든 호텔 후쿠오카 기온"></option>
+      <option value="솔라리아 니시테츠 호텔 후쿠오카"></option>
+      <option value="산스이칸"></option>
+      <option value="유후인 바이엔"></option>
+      <option value="호테이야"></option>
+      <option value="카이 유후인"></option>
+      <option value="카메노이 벳소"></option>
+    </datalist>
+  </section>
+
+  <p class="foot-note">
+    안내: 환율과 예산 계산 결과는 편집 가능한 참고용 추정치예요. 항공권·숙소 요금은 예약 시점에 공식 정보를 확인해 주세요.
+  </p>
+
+<!-- VIEW:BUDGET:END -->
+</div>
+
+<script id="budget-script">
+(function() {
+  "use strict";
+
+  function $(id) { return document.getElementById(id); }
+  function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function moneyNum(v) {
+    var n = Number(v);
+    if (!isFinite(n) || n < 0) return 0;
+    return n;
+  }
+  function round1000(n) { return Math.round((Number(n) || 0) / 1000) * 1000; }
+  function storeGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  function escHtml(v) {
+    return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  /* ================= City presets (?city=) ================= */
+  // To add a city, add one entry here (key = ?city= value) — the whole
+  // calculator (datalist presets, default stay, transfer & pass chips,
+  // closure notices, map suffix, share wording) follows it. No rewrite needed.
+  var CITY_PRESETS = {
+    fukuoka: {
+      key: "fukuoka",
+      label: "후쿠오카",
+      mapsSuffix: "후쿠오카",
+      mapDefaultQuery: "후쿠오카 호텔",
+      guideHref: "../fukuoka/",
+      stayPresets: [
+        "JR 큐슈 호텔 블로섬 하카타 센트럴",
+        "니시테츠 호텔 크룸 하카타",
+        "호텔 닛코 후쿠오카",
+        "도미인 하카타 기온",
+        "미쓰이 가든 호텔 후쿠오카 기온",
+        "솔라리아 니시테츠 호텔 후쿠오카",
+        "산스이칸",
+        "유후인 바이엔",
+        "호테이야",
+        "카이 유후인",
+        "카메노이 벳소"
+      ],
+      defaultStay: { name: "JR 큐슈 호텔 블로섬 하카타 센트럴", nights: 2, price: 180000 },
+      transfers: [
+        { key: "subway", label: "지하철", adult: 260, child: 130 },
+        { key: "busH", label: "버스 · 하카타", flat: 380 },
+        { key: "busT", label: "버스 · 텐진", flat: 480 },
+        { key: "taxi", label: "택시(추정)", taxi: 1600 }
+      ],
+      passes: [
+        { key: "sanq2", label: "산큐패스 2일 ¥8,000", name: "산큐패스 2일권", adult: 8000, child: 8000, span: 2 },
+        { key: "sanq3", label: "산큐패스 3일 ¥10,000", name: "산큐패스 3일권", adult: 10000, child: 10000, span: 3 },
+        { key: "jr3", label: "JR 북큐슈 3일 ¥14,000", name: "JR 북큐슈 3일권(온라인)", adult: 14000, child: 7000, span: 3 },
+        { key: "jr5", label: "JR 북큐슈 5일 ¥16,000", name: "JR 북큐슈 5일권(온라인)", adult: 16000, child: 8000, span: 5 }
+      ],
+      closures: [
+        { start: "2027-01-10", end: "2027-01-15", match: ["미쓰이", "mitsui"], label: "미쓰이 가든 호텔 후쿠오카 기온", dates: "2027.1.10~15" }
+      ],
+      defaults: { transfer: "subway", pass: "sanq2" }
+    }
+  };
+  function readCityParam() {
+    var q = "";
+    try { if (typeof location !== "undefined" && location.search) q = String(location.search); } catch (e) {}
+    var m = /[?&]city=([a-zA-Z0-9_-]+)/.exec(q);
+    return m ? m[1].toLowerCase() : "fukuoka";
+  }
+  var cityKey = readCityParam();
+  if (!CITY_PRESETS[cityKey]) cityKey = "fukuoka";
+  var CITY = CITY_PRESETS[cityKey];
+  var PASS_LIST = CITY.passes;
+  var PASS_RULES = {};
+  PASS_LIST.forEach(function(p) { PASS_RULES[p.key] = p; });
+  function findTransfer(key) {
+    for (var i = 0; i < CITY.transfers.length; i++) {
+      if (CITY.transfers[i].key === key) return CITY.transfers[i];
+    }
+    return null;
+  }
+  function chipHtml(attr, key, label, on) {
+    return '<button type="button" class="chip' + (on ? " active" : "") + '" data-' + attr + '="' + key +
+      '" aria-pressed="' + (on ? "true" : "false") + '">' + escHtml(label) + '</button>';
+  }
+
+  /* ================= Date helpers ================= */
+  var MAX_NIGHTS = 30;
+  function pad2(n) { return n < 10 ? "0" + n : String(n); }
+  function isoFromMs(ms) {
+    var d = new Date(ms);
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
+  }
+  function parseISO(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || ""));
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], da = +m[3];
+    var ms = Date.UTC(y, mo - 1, da);
+    var chk = new Date(ms);
+    if (chk.getUTCFullYear() !== y || chk.getUTCMonth() !== mo - 1 || chk.getUTCDate() !== da) return null;
+    return ms;
+  }
+  function addDaysISO(iso, n) { return isoFromMs(parseISO(iso) + n * 86400000); }
+  function defaultTrip() {
+    var now = new Date();
+    var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    var dep = isoFromMs(today + 30 * 86400000);
+    return { dep: dep, ret: addDaysISO(dep, 2) };
+  }
+  function fmtDateDot(iso) {
+    var p = iso.split("-");
+    return p[0] + "." + p[1] + "." + p[2];
+  }
+  function weekdayKo(iso) {
+    var p = iso.split("-");
+    return ["일", "월", "화", "수", "목", "금", "토"][new Date(+p[0], +p[1] - 1, +p[2]).getDay()];
+  }
+
+  /* ================= Stays ================= */
+  var MAX_STAYS = 8;
+  function defaultStays() {
+    return [{ name: CITY.defaultStay.name, nights: clampNights(CITY.defaultStay.nights), price: clampPrice(CITY.defaultStay.price) }];
+  }
+  function clampNights(v) {
+    var n = Math.round(Number(v));
+    if (!isFinite(n)) n = 1;
+    return Math.min(MAX_NIGHTS, Math.max(1, n));
+  }
+  function clampPrice(v) {
+    return round1000(moneyNum(v));
+  }
+  function sanitizeStays(list) {
+    if (!Array.isArray(list)) return null;
+    var out = [];
+    for (var i = 0; i < list.length && out.length < MAX_STAYS; i++) {
+      var r = list[i];
+      if (!r || typeof r !== "object") continue;
+      out.push({
+        name: typeof r.name === "string" ? r.name.slice(0, 60) : "",
+        nights: clampNights(r.nights),
+        price: clampPrice(r.price)
+      });
+    }
+    return out.length ? out : null;
+  }
+  function stayName(st, idx) {
+    var n = String(st && st.name != null ? st.name : "").trim();
+    return n || ("숙소 " + (idx + 1));
+  }
+  function staySubtotal(st) {
+    return clampNights(st.nights) * clampPrice(st.price);
+  }
+  function mapsUrl(name) {
+    var q = String(name || "").trim();
+    q = q ? (q + " " + CITY.mapsSuffix) : CITY.mapDefaultQuery;
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  }
+  var MAP_PIN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.2" fill="currentColor"/></svg>';
+
+  /* ================= State ================= */
+  var budgetDefaults = {
+    dep: "",
+    ret: "",
+    adults: 2,
+    children: 0,
+    stays: null,
+    flightKRW: 250000,
+    mealJPY: 6500,
+    snackJPY: 0,
+    shopJPY: 15000,
+    souvenirJPY: 0,
+    transfer: CITY.defaults.transfer,
+    passOn: true,
+    pass: CITY.defaults.pass,
+    rate: 900
+  };
+  var calcState = Object.assign({}, budgetDefaults);
+  var initialTrip = defaultTrip();
+  calcState.dep = initialTrip.dep;
+  calcState.ret = initialTrip.ret;
+  calcState.stays = defaultStays();
+  var dateNoteMsg = "";
+
+  function validateDates() {
+    var note = "";
+    var depMs = parseISO(calcState.dep);
+    if (depMs === null) {
+      var d = defaultTrip();
+      calcState.dep = d.dep; calcState.ret = d.ret;
+      return "";
+    }
+    var retMs = parseISO(calcState.ret);
+    if (retMs === null) {
+      calcState.ret = addDaysISO(calcState.dep, 2);
+      retMs = parseISO(calcState.ret);
+    }
+    var nights = Math.round((retMs - depMs) / 86400000);
+    if (nights < 1) {
+      calcState.ret = addDaysISO(calcState.dep, 1);
+      note = "귀국일은 출국일 다음 날부터 고를 수 있어요. 최소 1박 2일로 자동 맞췄어요.";
+    } else if (nights > MAX_NIGHTS) {
+      calcState.ret = addDaysISO(calcState.dep, MAX_NIGHTS);
+      note = "최대 " + MAX_NIGHTS + "박까지 계산할 수 있어요. 귀국일을 " + MAX_NIGHTS + "박 뒤로 자동으로 맞췄어요.";
+    }
+    return note;
+  }
+
+  (function loadBudget() {
+    try {
+      var raw = storeGet("fuk_budget");
+      if (!raw) return;
+      var saved = JSON.parse(raw);
+      if (!saved || typeof saved !== "object") return;
+      Object.keys(budgetDefaults).forEach(function(k) {
+        if (typeof saved[k] === typeof budgetDefaults[k]) calcState[k] = saved[k];
+      });
+      calcState.stays = sanitizeStays(calcState.stays) || defaultStays();
+      if (!PASS_RULES[calcState.pass]) calcState.pass = CITY.defaults.pass;
+      if (!findTransfer(calcState.transfer)) calcState.transfer = CITY.defaults.transfer;
+      calcState.adults = Math.min(6, Math.max(1, Math.round(calcState.adults)));
+      calcState.children = Math.min(4, Math.max(0, Math.round(calcState.children)));
+      var savedRate = Number(calcState.rate);
+      calcState.rate = (isFinite(savedRate) && savedRate > 0) ? Math.round(savedRate) : budgetDefaults.rate;
+      calcState.flightKRW = round1000(moneyNum(calcState.flightKRW));
+      calcState.mealJPY = Math.round(moneyNum(calcState.mealJPY));
+      calcState.snackJPY = Math.round(moneyNum(calcState.snackJPY));
+      calcState.shopJPY = Math.round(moneyNum(calcState.shopJPY));
+      calcState.souvenirJPY = Math.round(moneyNum(calcState.souvenirJPY));
+      validateDates();
+    } catch (e) {}
+  })();
+
+  function persistBudget() {
+    try { storeSet("fuk_budget", JSON.stringify(calcState)); } catch (e) {}
+  }
+
+  /* ================= Passes ================= */
+  function bestPassFor(days) {
+    var exact = null, cover = null, longest = null;
+    PASS_LIST.forEach(function(p) {
+      if (p.span === days && (!exact || p.adult < exact.adult)) exact = p;
+      if (!longest || p.span > longest.span || (p.span === longest.span && p.adult < longest.adult)) longest = p;
+      if (p.span >= days && (!cover || p.span < cover.span || (p.span === cover.span && p.adult < cover.adult))) cover = p;
+    });
+    return exact || cover || longest;
+  }
+
+  function passFitNote(days, key) {
+    var p = PASS_RULES[key];
+    if (!p) return "";
+    var best = bestPassFor(days);
+    if (days <= p.span) {
+      if (days === p.span) return "일정 " + days + "일에 딱 맞는 패스예요 (" + p.name + ").";
+      return "일정 " + days + "일을 모두 덮어요 (" + p.name + " · " + p.span + "일권).";
+    }
+    if (best && best.key === key) {
+      return best.span + "일권이 가장 긴 패스라 " + (days - p.span) + "일은 따로 내야 해요.";
+    }
+    return "선택한 패스는 " + p.span + "일까지라 " + (days - p.span) + "일은 따로 내야 해요. 일정 " + days + "일에는 " +
+      best.name + " ¥" + fmt(best.adult) + (best.span >= days ? "이 가장 잘 맞아요." : "이 가장 길어요 (그래도 " + (days - best.span) + "일은 별도).");
+  }
+
+  function computeBudget(s) {
+    var depMs = parseISO(s.dep);
+    var retMs = parseISO(s.ret);
+    var nights = (depMs !== null && retMs !== null) ? Math.round((retMs - depMs) / 86400000) : 2;
+    if (!(nights >= 1)) nights = 2;
+    if (nights > MAX_NIGHTS) nights = MAX_NIGHTS;
+    var days = nights + 1;
+    var adults = s.adults;
+    var children = s.children;
+    var party = adults + children;
+    var rateNum = Number(s.rate);
+    var rate = (isFinite(rateNum) && rateNum > 0) ? rateNum : budgetDefaults.rate;
+    var stays = s.stays || [];
+    var lodgingKrw = 0;
+    var stayHints = [];
+    stays.forEach(function(st, i) {
+      var n = clampNights(st.nights);
+      var p = clampPrice(st.price);
+      lodgingKrw += n * p;
+      stayHints.push(stayName(st, i) + " · " + n + "박 × ₩" + fmt(p));
+    });
+    lodgingKrw = round1000(lodgingKrw);
+    var flightUnit = round1000(moneyNum(s.flightKRW));
+    var flightKrw = round1000(flightUnit * party);
+    var mealJpy = Math.round(moneyNum(s.mealJPY)) * party * days;
+    var snackJpy = Math.round(moneyNum(s.snackJPY)) * party * days;
+    var shopJpy = Math.round(moneyNum(s.shopJPY)) * party;
+    var souvenirJpy = Math.round(moneyNum(s.souvenirJPY)) * party;
+    var hotelJpy = lodgingKrw / (rate / 100);
+    var flightJpy = flightKrw / (rate / 100);
+    var transferJpy = 0;
+    var transferHint = "";
+    var transfer = findTransfer(s.transfer) || CITY.transfers[0];
+    if (typeof transfer.flat === "number") {
+      transferJpy = party * transfer.flat * 2;
+      transferHint = "¥" + fmt(transfer.flat) + " × " + party + "명 × 왕복";
+    } else if (typeof transfer.taxi === "number") {
+      var cars = Math.ceil(party / 4);
+      transferJpy = cars * transfer.taxi * 2;
+      transferHint = "¥" + fmt(transfer.taxi) + " × " + cars + "대 × 왕복 (추정)";
+    } else {
+      transferJpy = (adults * transfer.adult + children * transfer.child) * 2;
+      transferHint = "성인 ¥" + fmt(transfer.adult) + " · 어린이(만 6~11세) ¥" + fmt(transfer.child) + " × 왕복";
+    }
+    var passJpy = 0;
+    var passHint = "포함 안 함";
+    if (s.passOn) {
+      var p = PASS_RULES[s.pass] || PASS_LIST[0];
+      passJpy = p.adult * adults + p.child * children;
+      passHint = p.name + " · 성인 ¥" + fmt(p.adult) + (children > 0 ? " · 어린이(만 6~11세) ¥" + fmt(p.child) : "");
+    }
+    var cats = [
+      { key: "hotel", label: "숙박", jpy: hotelJpy, krwFixed: lodgingKrw, hint: stayHints.length ? stayHints.join(" + ") : "입력한 숙소 없음" },
+      { key: "flight", label: "항공권", jpy: flightJpy, krwFixed: flightKrw, hint: "₩" + fmt(flightUnit) + " × " + party + "명 (왕복)" },
+      { key: "meal", label: "식비", jpy: mealJpy, hint: "¥" + fmt(moneyNum(s.mealJPY)) + " × " + party + "명 × " + days + "일" },
+      { key: "snack", label: "간식·카페", jpy: snackJpy, hint: "¥" + fmt(moneyNum(s.snackJPY)) + " × " + party + "명 × " + days + "일" },
+      { key: "shop", label: "쇼핑", jpy: shopJpy, hint: "¥" + fmt(moneyNum(s.shopJPY)) + " × " + party + "명" },
+      { key: "souvenir", label: "기념품", jpy: souvenirJpy, hint: "¥" + fmt(moneyNum(s.souvenirJPY)) + " × " + party + "명" },
+      { key: "transfer", label: "공항 이동", jpy: transferJpy, hint: transferHint },
+      { key: "pass", label: "교통패스", jpy: passJpy, hint: passHint }
+    ];
+    var totalJpy = 0;
+    var totalKrw = 0;
+    cats.forEach(function(c) {
+      c.krw = typeof c.krwFixed === "number" ? c.krwFixed : round1000(c.jpy * rate / 100);
+      totalJpy += c.jpy;
+      totalKrw += c.krw;
+    });
+    return {
+      nights: nights,
+      days: days,
+      party: party,
+      cats: cats,
+      totalJpy: Math.round(totalJpy),
+      totalKrw: totalKrw
+    };
+  }
+
+  /* ================= Stays UI ================= */
+  function stayRowHtml(st, idx, total) {
+    var name = String(st.name || "");
+    return '<div class="stay-row" data-idx="' + idx + '">' +
+      '<div class="stay-line-name">' +
+        '<input class="stay-input stay-name" type="text" list="fukuoka-stays" placeholder="숙소 이름 검색 · 입력" autocomplete="off" aria-label="숙소 이름" value="' + escHtml(name) + '">' +
+        '<a class="stay-map" href="' + escHtml(mapsUrl(name)) + '" target="_blank" rel="noopener noreferrer" aria-label="이 숙소를 구글 지도에서 찾기">' + MAP_PIN_SVG + '<span>지도</span></a>' +
+      '</div>' +
+      '<div class="stay-line-nums">' +
+        '<label class="stay-field"><span class="stay-cap">박수</span><span class="stay-box"><input class="stay-input stay-nights" type="number" inputmode="numeric" min="1" max="30" step="1" value="' + clampNights(st.nights) + '" aria-label="묵는 박수"><span class="stay-unit">박</span></span></label>' +
+        '<label class="stay-field"><span class="stay-cap">1박 요금(₩)</span><span class="stay-box"><span class="stay-unit">₩</span><input class="stay-input stay-price" type="number" inputmode="numeric" min="0" step="1000" placeholder="0" value="' + clampPrice(st.price) + '" aria-label="1박 요금(원)"></span></label>' +
+        '<button type="button" class="stay-del" aria-label="이 숙소 삭제"' + (total >= 2 ? '' : ' hidden') + '>삭제</button>' +
+      '</div>' +
+      '<p class="stay-sub">소계 ₩' + fmt(staySubtotal(st)) + '</p>' +
+    '</div>';
+  }
+  function renderStays() {
+    var el = $("stayList");
+    if (!el) return;
+    el.innerHTML = calcState.stays.map(function(st, i) { return stayRowHtml(st, i, calcState.stays.length); }).join("");
+  }
+  function stayRowEl(idx) {
+    var list = $("stayList");
+    if (!list) return null;
+    var rows = list.querySelectorAll(".stay-row");
+    return rows[idx] || null;
+  }
+  function updateStayRow(idx) {
+    var st = calcState.stays[idx];
+    var row = stayRowEl(idx);
+    if (!st || !row) return;
+    var sub = row.querySelectorAll(".stay-sub")[0];
+    if (sub) sub.textContent = "소계 ₩" + fmt(staySubtotal(st));
+    var map = row.querySelectorAll(".stay-map")[0];
+    if (map) map.setAttribute("href", mapsUrl(st.name));
+    var del = row.querySelectorAll(".stay-del")[0];
+    if (del) del.hidden = calcState.stays.length < 2;
+  }
+  function updateStayBadge(tripNights) {
+    var assigned = 0;
+    calcState.stays.forEach(function(st) { assigned += clampNights(st.nights); });
+    var el = $("stayBadge");
+    if (!el) return;
+    var cls = "stay-badge", txt;
+    if (assigned === tripNights) {
+      txt = "총 " + tripNights + "박 중 " + assigned + "박 배정 완료";
+    } else if (assigned < tripNights) {
+      txt = "총 " + tripNights + "박 중 " + assigned + "박 배정 · " + (tripNights - assigned) + "박 남음";
+      cls += " is-off";
+    } else {
+      txt = "총 " + tripNights + "박 중 " + assigned + "박 배정 · " + (assigned - tripNights) + "박 초과";
+      cls += " is-over";
+    }
+    el.setAttribute("class", cls);
+    el.textContent = txt;
+  }
+  function syncStaysUI(r) {
+    calcState.stays.forEach(function(st, i) {
+      var row = stayRowEl(i);
+      if (!row) return;
+      var sub = row.querySelectorAll(".stay-sub")[0];
+      if (sub) sub.textContent = "소계 ₩" + fmt(staySubtotal(st));
+      var map = row.querySelectorAll(".stay-map")[0];
+      if (map) map.setAttribute("href", mapsUrl(st.name));
+      var del = row.querySelectorAll(".stay-del")[0];
+      if (del) del.hidden = calcState.stays.length < 2;
+      var nameIn = row.querySelectorAll(".stay-name")[0];
+      if (nameIn && document.activeElement !== nameIn && nameIn.value !== st.name) nameIn.value = st.name;
+      var nightsIn = row.querySelectorAll(".stay-nights")[0];
+      if (nightsIn && document.activeElement !== nightsIn && nightsIn.value !== String(st.nights)) nightsIn.value = String(st.nights);
+      var priceIn = row.querySelectorAll(".stay-price")[0];
+      if (priceIn && document.activeElement !== priceIn && priceIn.value !== String(st.price)) priceIn.value = String(st.price);
+    });
+    updateStayBadge(r.nights);
+  }
+  function activeClosure(s) {
+    var closes = CITY.closures || [];
+    for (var i = 0; i < closes.length; i++) {
+      var c = closes[i];
+      if (!(s.dep <= c.end && s.ret >= c.start)) continue;
+      for (var j = 0; j < (s.stays || []).length; j++) {
+        var n = String(s.stays[j].name || "").toLowerCase();
+        for (var k = 0; k < c.match.length; k++) {
+          if (n.indexOf(String(c.match[k]).toLowerCase()) !== -1) return c;
+        }
+      }
+    }
+    return null;
+  }
+
+  /* ================= Rendering ================= */
+  function fillRange(input) {
+    if (!input) return;
+    var min = Number(input.min);
+    var max = Number(input.max);
+    var val = Number(input.value);
+    var pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+    pct = Math.max(0, Math.min(100, pct));
+    input.style.setProperty("--p", pct + "%");
+  }
+
+  function syncMoneyField(id, value) {
+    var el = $(id);
+    if (el && document.activeElement !== el && el.value !== String(value)) el.value = String(value);
+  }
+
+  function renderBudget() {
+    var s = calcState;
+    var r = computeBudget(s);
+    var planLabel = r.nights + "박 " + r.days + "일";
+    var partyParts = ["성인 " + s.adults + "명"];
+    if (s.children > 0) partyParts.push("어린이 " + s.children + "명");
+
+    $("tripBadge").textContent = planLabel;
+    $("tripRange").textContent = fmtDateDot(s.dep) + " (" + weekdayKo(s.dep) + ") ~ " + fmtDateDot(s.ret) + " (" + weekdayKo(s.ret) + ")";
+    var depEl = $("departureInput");
+    var retEl = $("returnInput");
+    if (depEl.value !== s.dep) depEl.value = s.dep;
+    if (retEl.value !== s.ret) retEl.value = s.ret;
+    var hintEl = $("dateHint");
+    hintEl.textContent = dateNoteMsg;
+    hintEl.hidden = !dateNoteMsg;
+    var warnEl = $("mitsuiWarn");
+    if (warnEl) {
+      var closure = activeClosure(s);
+      warnEl.hidden = !closure;
+      var txtEl = $("closureWarnText");
+      if (closure && txtEl) txtEl.textContent = "선택하신 일정이 " + closure.label + " 휴관일(" + closure.dates + ")과 겹쳐요.";
+    }
+
+    $("totalLabel").textContent = planLabel + " · " + partyParts.join(" · ") + " 총예산";
+    $("totalKrw").textContent = fmt(r.totalKrw);
+    $("totalJpy").textContent = "¥" + fmt(r.totalJpy);
+    $("perPersonKrw").textContent = "₩" + fmt(round1000(r.totalKrw / r.party));
+    $("perPersonJpy").textContent = "(¥" + fmt(r.totalJpy / r.party) + ")";
+
+    $("breakdownBar").innerHTML = r.cats.map(function(c) {
+      if (c.krw <= 0) return "";
+      var pct = (c.krw / r.totalKrw * 100).toFixed(3);
+      return '<span class="seg seg-' + c.key + '" style="width:' + pct + '%"></span>';
+    }).join("");
+
+    $("breakdownList").innerHTML = r.cats.map(function(c) {
+      return '<li class="bd-row">' +
+        '<span class="bd-dot seg-' + c.key + '" aria-hidden="true"></span>' +
+        '<span class="bd-main"><span class="bd-name">' + c.label + '</span><span class="bd-hint">' + escHtml(c.hint) + '</span></span>' +
+        '<span class="bd-amt"><span class="bd-krw">₩' + fmt(c.krw) + '</span><span class="bd-jpy">¥' + fmt(c.jpy) + '</span></span>' +
+      '</li>';
+    }).join("");
+
+    $("adultVal").textContent = s.adults;
+    $("childVal").textContent = s.children;
+    $("adultMinus").disabled = s.adults <= 1;
+    $("adultPlus").disabled = s.adults >= 6;
+    $("childMinus").disabled = s.children <= 0;
+    $("childPlus").disabled = s.children >= 4;
+
+    syncMoneyField("flightInput", s.flightKRW);
+    syncMoneyField("mealInput", s.mealJPY);
+    syncMoneyField("snackInput", s.snackJPY);
+    syncMoneyField("shopInput", s.shopJPY);
+    syncMoneyField("souvenirInput", s.souvenirJPY);
+
+    var rateRange = $("rateRange");
+    rateRange.value = s.rate;
+    fillRange(rateRange);
+    var rateInput = $("rateInput");
+    if (document.activeElement !== rateInput && rateInput.value !== String(s.rate)) rateInput.value = String(s.rate);
+
+    var toggle = $("passToggle");
+    toggle.classList.toggle("on", s.passOn);
+    toggle.setAttribute("aria-checked", s.passOn ? "true" : "false");
+    $("passChips").hidden = !s.passOn;
+    var passFit = $("passFit");
+    passFit.hidden = !s.passOn;
+    passFit.textContent = s.passOn ? passFitNote(r.days, s.pass) : "";
+
+    syncStaysUI(r);
+    syncChips("transferChips", "transfer", s.transfer);
+    syncChips("passChips", "pass", s.pass);
+  }
+
+  function applyBudgetChange() {
+    persistBudget();
+    renderBudget();
+  }
+
+  /* ================= Events ================= */
+  function syncChips(containerId, attr, value) {
+    var box = $(containerId);
+    if (!box) return;
+    each(box.querySelectorAll(".chip"), function(b) {
+      var on = b.dataset[attr] === value;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function bindChips(containerId, attr, onPick) {
+    var box = $(containerId);
+    if (!box) return;
+    box.addEventListener("click", function(ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest(".chip") : null;
+      if (!btn || !box.contains(btn)) return;
+      onPick(btn.dataset[attr]);
+    });
+  }
+
+  function onDateChange(which) {
+    var el = which === "dep" ? $("departureInput") : $("returnInput");
+    if (!el) return;
+    var prev = which === "dep" ? calcState.dep : calcState.ret;
+    if (parseISO(el.value) === null) { el.value = prev; return; }
+    // A picker choice can fire change more than once with the same value; ignore
+    // the repeat so the auto-adjust notice from the first event stays visible.
+    if (el.value === prev) return;
+    if (which === "dep") calcState.dep = el.value; else calcState.ret = el.value;
+    dateNoteMsg = validateDates();
+    applyBudgetChange();
+  }
+  $("departureInput").addEventListener("change", function() { onDateChange("dep"); });
+  $("returnInput").addEventListener("change", function() { onDateChange("ret"); });
+  function stayIdxFromEvent(ev) {
+    var t = ev && ev.target;
+    var row = t && t.closest ? t.closest(".stay-row") : null;
+    return row ? Number(row.getAttribute("data-idx")) : -1;
+  }
+  var stayListEl = $("stayList");
+  if (stayListEl) {
+    stayListEl.addEventListener("input", function(ev) {
+      var t = ev.target || {};
+      var idx = stayIdxFromEvent(ev);
+      var st = calcState.stays[idx];
+      if (!st) return;
+      var cls = String(t.getAttribute ? (t.getAttribute("class") || "") : "");
+      if (cls.indexOf("stay-name") !== -1) {
+        st.name = String(t.value || "").slice(0, 60);
+        updateStayRow(idx);
+        applyBudgetChange();
+      } else if (cls.indexOf("stay-nights") !== -1) {
+        if (t.value === "" || !isFinite(Number(t.value))) return;
+        st.nights = clampNights(t.value);
+        updateStayRow(idx);
+        applyBudgetChange();
+      } else if (cls.indexOf("stay-price") !== -1) {
+        if (t.value === "" || !isFinite(Number(t.value))) return;
+        st.price = clampPrice(t.value);
+        updateStayRow(idx);
+        applyBudgetChange();
+      }
+    });
+    stayListEl.addEventListener("change", function(ev) {
+      var t = ev.target || {};
+      var idx = stayIdxFromEvent(ev);
+      var st = calcState.stays[idx];
+      if (!st) return;
+      var cls = String(t.getAttribute ? (t.getAttribute("class") || "") : "");
+      if (cls.indexOf("stay-nights") !== -1) {
+        var n = (t.value === "" || !isFinite(Number(t.value))) ? st.nights : clampNights(t.value);
+        st.nights = n;
+        if (t.value !== String(n)) t.value = String(n);
+        updateStayRow(idx);
+        applyBudgetChange();
+      } else if (cls.indexOf("stay-price") !== -1) {
+        var p = (t.value === "" || !isFinite(Number(t.value))) ? st.price : clampPrice(t.value);
+        st.price = p;
+        if (t.value !== String(p)) t.value = String(p);
+        updateStayRow(idx);
+        applyBudgetChange();
+      }
+    });
+    stayListEl.addEventListener("click", function(ev) {
+      var mapLink = ev.target && ev.target.closest ? ev.target.closest(".stay-map") : null;
+      if (mapLink) {
+        var mIdx = stayIdxFromEvent(ev);
+        var mSt = calcState.stays[mIdx];
+        if (mSt) trackGa("map_click", { stay_name: stayName(mSt, mIdx), city: cityKey });
+        return;
+      }
+      var btn = ev.target && ev.target.closest ? ev.target.closest(".stay-del") : null;
+      if (!btn || calcState.stays.length <= 1) return;
+      var idx = stayIdxFromEvent(ev);
+      if (idx < 0) return;
+      calcState.stays.splice(idx, 1);
+      renderStays();
+      applyBudgetChange();
+    });
+  }
+  $("stayAdd").addEventListener("click", function() {
+    if (calcState.stays.length >= MAX_STAYS) return;
+    var tripNights = computeBudget(calcState).nights;
+    var assigned = 0;
+    calcState.stays.forEach(function(st) { assigned += clampNights(st.nights); });
+    var remain = tripNights - assigned;
+    calcState.stays.push({ name: "", nights: remain > 0 ? remain : 1, price: 0 });
+    trackGa("stay_add", { stay_count: calcState.stays.length, city: cityKey });
+    renderStays();
+    applyBudgetChange();
+    var inputs = $("stayList").querySelectorAll(".stay-name");
+    var last = inputs[inputs.length - 1];
+    if (last && typeof last.focus === "function") { try { last.focus(); } catch (e) {} }
+  });
+  bindChips("transferChips", "transfer", function(v) {
+    if (!findTransfer(v)) return;
+    calcState.transfer = v; applyBudgetChange();
+  });
+  bindChips("passChips", "pass", function(v) {
+    if (!PASS_RULES[v]) return;
+    calcState.pass = v; applyBudgetChange();
+  });
+
+  $("adultMinus").addEventListener("click", function() { calcState.adults = Math.max(1, calcState.adults - 1); applyBudgetChange(); });
+  $("adultPlus").addEventListener("click", function() { calcState.adults = Math.min(6, calcState.adults + 1); applyBudgetChange(); });
+  $("childMinus").addEventListener("click", function() { calcState.children = Math.max(0, calcState.children - 1); applyBudgetChange(); });
+  $("childPlus").addEventListener("click", function() { calcState.children = Math.min(4, calcState.children + 1); applyBudgetChange(); });
+
+  function bindMoneyInput(id, key, krw) {
+    var el = $(id);
+    if (!el) return;
+    function normalize(raw) {
+      return krw ? round1000(moneyNum(raw)) : Math.round(moneyNum(raw));
+    }
+    el.addEventListener("input", function() {
+      if (this.value === "") { calcState[key] = 0; applyBudgetChange(); return; }
+      var v = Number(this.value);
+      if (!isFinite(v)) return;
+      calcState[key] = normalize(v);
+      applyBudgetChange();
+    });
+    el.addEventListener("change", function() {
+      var v = calcState[key];
+      if (this.value !== "" && isFinite(Number(this.value))) {
+        v = normalize(this.value);
+        calcState[key] = v;
+      }
+      this.value = String(v);
+      applyBudgetChange();
+    });
+  }
+  bindMoneyInput("flightInput", "flightKRW", true);
+  bindMoneyInput("mealInput", "mealJPY", false);
+  bindMoneyInput("snackInput", "snackJPY", false);
+  bindMoneyInput("shopInput", "shopJPY", false);
+  bindMoneyInput("souvenirInput", "souvenirJPY", false);
+
+  $("rateRange").addEventListener("input", function() { calcState.rate = Number(this.value); applyBudgetChange(); });
+
+  $("rateInput").addEventListener("input", function() {
+    var v = Number(this.value);
+    if (!isFinite(v) || this.value === "" || v <= 0) return;
+    calcState.rate = Math.round(v);
+    applyBudgetChange();
+  });
+  $("rateInput").addEventListener("change", function() {
+    var v = Number(this.value);
+    if (!isFinite(v) || this.value === "" || v <= 0) v = calcState.rate;
+    calcState.rate = Math.max(1, Math.round(v));
+    this.value = String(calcState.rate);
+    applyBudgetChange();
+  });
+
+  $("passToggle").addEventListener("click", function() {
+    calcState.passOn = !calcState.passOn;
+    applyBudgetChange();
+  });
+
+  /* ================= Share budget result ================= */
+  var SITE_URL = "https://tripnote-kr.pages.dev/budget/";
+  var shareToastTimer = null;
+  function budgetShareText() {
+    var s = calcState;
+    var r = computeBudget(s);
+    var planLabel = r.nights + "박 " + r.days + "일";
+    var dateRange = fmtDateDot(s.dep) + " ~ " + fmtDateDot(s.ret);
+    var party = "성인 " + s.adults + "명" + (s.children > 0 ? " · 어린이 " + s.children + "명" : "");
+    var stayParts = (s.stays || []).map(function(st, i) {
+      var n = clampNights(st.nights);
+      return stayName(st, i) + "(" + n + "박 ₩" + fmt(n * clampPrice(st.price)) + ")";
+    });
+    var itemParts = [];
+    r.cats.forEach(function(c) {
+      if ((c.key === "snack" || c.key === "souvenir") && c.krw <= 0) return;
+      itemParts.push(c.label + " ₩" + fmt(c.krw));
+    });
+    return CITY.label + " " + dateRange + " (" + planLabel + ") · " + party + "\n" +
+      "숙소: " + (stayParts.length ? stayParts.join(" + ") : "미입력") + "\n" +
+      "내역: " + itemParts.join(" · ") + "\n" +
+      "총예산 ₩" + fmt(r.totalKrw) + " (¥" + fmt(r.totalJpy) + ") · 1인당 ₩" + fmt(round1000(r.totalKrw / r.party)) + " (¥" + fmt(r.totalJpy / r.party) + ")\n" +
+      "※ 원화 금액은 천원 단위 반올림 기준 · 환율·항공권·숙소 요금은 편집 가능한 참고용 추정치예요.\n" +
+      "예산 계산기 직접 해보기 → " + SITE_URL;
+  }
+  function showShareToast(msg) {
+    var toast = $("shareToast");
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.hidden = false;
+    if (typeof setTimeout === "function") {
+      try { clearTimeout(shareToastTimer); } catch (e) {}
+      shareToastTimer = setTimeout(function() { toast.hidden = true; }, 3500);
+    }
+  }
+  function legacyCopyShare(text) {
+    try {
+      if (document.createElement && document.body && document.body.appendChild) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        if (ta.select) ta.select();
+        var ok = false;
+        try { ok = !!(document.execCommand && document.execCommand("copy")); } catch (e) {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+    } catch (e) {}
+    return false;
+  }
+  function showShareFallback(text, copied) {
+    var box = $("shareFallback");
+    var ta = $("shareText");
+    var hint = $("shareHint");
+    if (box) box.hidden = false;
+    if (ta) ta.value = text;
+    if (hint) hint.textContent = copied
+      ? "복사가 안 되면 아래 내용을 길게 눌러 직접 복사해 보세요."
+      : "아래 내용을 길게 눌러 복사해 카톡에 붙여넣어 보세요.";
+    if (ta && ta.focus) { try { ta.focus(); if (ta.select) ta.select(); } catch (e) {} }
+  }
+  function copyShareText(text) {
+    if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        var p = navigator.clipboard.writeText(text);
+        if (p && p.then) {
+          p.then(function() {
+            showShareToast("복사했어요! 카톡에 붙여넣어 보세요");
+            showShareFallback(text, true);
+          }, function() {
+            var ok = legacyCopyShare(text);
+            showShareToast(ok ? "복사했어요! 카톡에 붙여넣어 보세요" : "아래 내용을 길게 눌러 복사해 주세요");
+            showShareFallback(text, ok);
+          });
+        } else {
+          showShareToast("복사했어요! 카톡에 붙여넣어 보세요");
+          showShareFallback(text, true);
+        }
+        return;
+      } catch (e) {}
+    }
+    var ok = legacyCopyShare(text);
+    showShareToast(ok ? "복사했어요! 카톡에 붙여넣어 보세요" : "아래 내용을 길게 눌러 복사해 주세요");
+    showShareFallback(text, ok);
+  }
+  var shareBtn = $("shareBudget");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", function() {
+      var rGa = computeBudget(calcState);
+      trackGa("budget_share", {
+        nights: rGa.nights,
+        adults: calcState.adults,
+        children: calcState.children,
+        total_krw: rGa.totalKrw,
+        city: cityKey
+      });
+      var text = budgetShareText();
+      shareBtn.dataset.shareText = text;
+      if (typeof navigator !== "undefined" && navigator.share) {
+        try {
+          var res = navigator.share({ title: CITY.label + " 여행 예산 계산", text: text });
+          if (res && res.then) {
+            res.then(function() { showShareToast("공유했어요!"); }, function(err) {
+              if (err && err.name === "AbortError") return;
+              copyShareText(text);
+            });
+          }
+          return;
+        } catch (e) {}
+      }
+      copyShareText(text);
+    });
+  }
+
+  /* ================= GA4 event tracking (public build; no-op offline) ================= */
+  function trackGa(name, params) {
+    if (typeof gtag !== "function") return;
+    try { gtag("event", name, params || {}); } catch (e) {}
+  }
+  var guideBackEl = $("guideBack");
+  if (guideBackEl) {
+    guideBackEl.addEventListener("click", function() {
+      trackGa("guide_back", { city: cityKey });
+    });
+  }
+
+  /* ================= Init ================= */
+  (function applyCityUi() {
+    var nameEl = $("cityCurrentName");
+    if (nameEl) nameEl.textContent = CITY.label;
+    var backEl = $("guideBack");
+    if (backEl) {
+      if (String(backEl.tagName).toUpperCase() === "A") backEl.setAttribute("href", CITY.guideHref);
+      backEl.textContent = "← " + CITY.label + " 가이드로";
+    }
+    var dl = $("fukuoka-stays");
+    if (dl) dl.innerHTML = CITY.stayPresets.map(function(n) { return '<option value="' + escHtml(n) + '"></option>'; }).join("");
+    var tbox = $("transferChips");
+    if (tbox) tbox.innerHTML = CITY.transfers.map(function(t) { return chipHtml("transfer", t.key, t.label, t.key === CITY.defaults.transfer); }).join("");
+    var pbox = $("passChips");
+    if (pbox) pbox.innerHTML = CITY.passes.map(function(p) { return chipHtml("pass", p.key, p.label, p.key === CITY.defaults.pass); }).join("");
+  })();
+  renderStays();
+  renderBudget();
+})();
+</script>
+</body>
+</html>

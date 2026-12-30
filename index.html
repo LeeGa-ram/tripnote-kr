@@ -9,13 +9,13 @@
 <meta name="naver-site-verification" content="d50227d1fbfdb21d91ba15f2647f950f249a4ed5" />
 <meta name="google-site-verification" content="hSW9X9RZtxuUiBmpxr0rcvCM5ANIPtaXh1cYYPrUqUE" />
 <title>TripNote KR | 직접 계산하고 비교하는 여행 가이드</title>
-<meta name="description" content="도시별 여행 예산 계산기, 공항 이동, 교통패스, 숙소·료칸을 한 페이지에 정리한 TripNote KR 여행 가이드 허브. 후쿠오카 가이드를 지금 볼 수 있어요.">
+<meta name="description" content="여행 예산 계산기와 도시별 공항 이동·교통패스·숙소 비교 가이드를 정리한 TripNote KR 여행 허브. 후쿠오카 가이드와 예산 계산기를 지금 볼 수 있어요.">
 <link rel="canonical" href="https://tripnote-kr.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TripNote KR">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="TripNote KR | 직접 계산하고 비교하는 여행 가이드">
-<meta property="og:description" content="후쿠오카 공항 이동·교통패스·숙소 6곳·유후인 료칸 5곳·2박3일/3박4일 예산 계산기를 한 페이지에. 오사카·교토, 도쿄, 다낭·호이안 가이드도 준비 중이에요.">
+<meta property="og:description" content="출국일·귀국일로 총예산을 계산하는 여행 예산 계산기와 후쿠오카 공항 이동·교통패스·숙소 6곳·유후인 료칸 5곳 가이드. 오사카·교토, 도쿄, 다낭·호이안도 준비 중이에요.">
 <meta property="og:url" content="https://tripnote-kr.pages.dev/">
 <meta property="og:image" content="https://tripnote-kr.pages.dev/og-image.png">
 <meta property="og:image:type" content="image/png">
@@ -24,7 +24,7 @@
 <meta property="og:image:alt" content="TripNote KR — 직접 계산하고 비교하는 여행 가이드">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TripNote KR | 직접 계산하고 비교하는 여행 가이드">
-<meta name="twitter:description" content="도시별 여행 예산 계산기·공항 이동·교통패스·숙소 비교를 한 페이지에. 지금은 후쿠오카 가이드를 볼 수 있어요.">
+<meta name="twitter:description" content="여행 예산 계산기와 도시별 공항 이동·교통패스·숙소 비교를 한 곳에. 지금은 후쿠오카 가이드와 예산 계산기를 볼 수 있어요.">
 <meta name="twitter:image" content="https://tripnote-kr.pages.dev/og-image.png">
 <meta name="twitter:image:alt" content="TripNote KR — 직접 계산하고 비교하는 여행 가이드">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8451F'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Georgia,serif' font-weight='700' text-anchor='middle' fill='%23F8F3E6'%3ET%3C/text%3E%3C/svg%3E">
@@ -422,6 +422,55 @@
   }
   .city-card.is-soon .city-desc { font-size: 12.5px; }
 
+  /* Budget calculator card */
+  .budget-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    padding: 18px 16px 16px;
+    border-radius: 22px;
+    background: linear-gradient(140deg, #0F1730 0%, #1C2A52 58%, #273969 100%);
+    border: 1px solid rgba(246, 199, 155, .38);
+    color: #F8F3E6;
+    text-decoration: none;
+    box-shadow: 0 26px 54px -38px rgba(15, 23, 48, .9);
+    transition: transform 140ms ease-out, border-color 140ms ease-out;
+  }
+  @media (min-width: 720px) { .budget-card { padding: 24px 26px 22px; } }
+  a.budget-card:hover { border-color: rgba(246, 199, 155, .85); }
+  a.budget-card:active { transform: scale(.99); }
+  .budget-card-head { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+  .budget-emoji { flex: 0 0 auto; font-size: 30px; line-height: 1.1; }
+  .budget-card-title { flex: 1 1 auto; min-width: 0; }
+  .budget-card h2 {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 21px;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+    color: #F8F3E6;
+  }
+  @media (min-width: 720px) { .budget-card h2 { font-size: 25px; } }
+  .budget-card .sub { margin: 5px 0 0; font-size: 13px; line-height: 1.65; letter-spacing: -0.008em; color: #C4CBE0; }
+  .budget-card .city-arrow { color: #F6C79B; margin-top: 4px; }
+  .budget-card .city-tags li {
+    background: rgba(248, 243, 230, .08);
+    border-color: rgba(248, 243, 230, .18);
+    color: #C4CBE0;
+  }
+  .budget-card .city-cta {
+    background: #F6C79B;
+    color: #16203A;
+    margin-top: 2px;
+    min-height: 48px;
+    padding: 12px 20px;
+    font-size: 15px;
+    align-self: stretch;
+  }
+  @media (min-width: 720px) { .budget-card .city-cta { align-self: flex-start; padding: 12px 24px; } }
+
   /* Principles */
   .principles {
     list-style: none;
@@ -468,7 +517,7 @@
         <p class="brand">TripNote<b>KR</b></p>
       </div>
       <h1>직접 계산하고<br><em>비교하는</em> 여행 가이드</h1>
-      <p class="hero-lead">도시별 여행 예산 계산기와 공식 안내 기준 비교표를 한 페이지에 정리했어요. 지금은 후쿠오카 가이드를 볼 수 있고, 오사카·교토, 도쿄, 다낭·호이안이 차례로 준비 중이에요.</p>
+      <p class="hero-lead">여행 예산 계산기로 출국일·귀국일 총예산을 바로 계산하고, 도시별 가이드에서 공항 이동·교통패스·숙소를 비교해요. 지금은 후쿠오카 가이드와 예산 계산기를 볼 수 있고, 오사카·교토, 도쿄, 다낭·호이안이 차례로 준비 중이에요.</p>
       <ul class="hero-stats" aria-label="핵심 요약">
         <li><span class="num">1곳</span><span class="stat-label">지금 열린 도시 가이드</span></li>
         <li><span class="num">4개 도시</span><span class="stat-label">허브 로드맵</span></li>
@@ -567,12 +616,32 @@
     </figure>
   </header>
 
+  <section class="section" aria-labelledby="budgetHubTitle">
+    <a class="budget-card" href="./budget/?city=fukuoka" aria-label="여행 예산 계산기 열기">
+      <div class="budget-card-head">
+        <span class="budget-emoji" aria-hidden="true">🧮</span>
+        <div class="budget-card-title">
+          <h2 id="budgetHubTitle">여행 예산 계산기</h2>
+          <p class="sub">출국일·귀국일, 인원, 숙소 일정, 항공권·식비·쇼핑을 입력하면 여행 기간과 총예산을 원화·엔화로 바로 계산해요.</p>
+        </div>
+        <span class="city-arrow" aria-hidden="true">→</span>
+      </div>
+      <ul class="city-tags" aria-label="예산 계산기 기능">
+        <li>출국일·귀국일 기간 자동 계산</li>
+        <li>숙소 여러 곳 나눠 입력</li>
+        <li>공항 이동·교통패스 반영</li>
+        <li>천원 단위 반올림</li>
+      </ul>
+      <span class="city-cta">🧮 예산 계산기 열기 <span aria-hidden="true">→</span></span>
+    </a>
+  </section>
+
   <section class="section card" aria-labelledby="citiesTitle">
     <div class="sec-head">
       <span class="sec-num" aria-hidden="true">01</span>
       <div class="sec-head-text">
         <h2 id="citiesTitle">도시별 여행 가이드</h2>
-        <p class="sub">도시마다 예산 계산기·공항 이동·교통패스·숙소 비교를 한 페이지에 담아요.</p>
+        <p class="sub">도시마다 공항 이동·교통패스·숙소 비교를 한 페이지에 담고, 예산은 전용 계산기에서 계산해요.</p>
       </div>
     </div>
 
@@ -586,9 +655,8 @@
           <span class="city-hanko" aria-hidden="true"><span>후쿠</span><span>오카</span></span>
           <h3>후쿠오카</h3>
         </div>
-        <p class="city-desc">공항 이동 · 산큐패스/JR 북큐슈 · 시내 호텔 6곳 · 유후인 료칸 5곳 · 2박3일/3박4일 예산 계산기</p>
+        <p class="city-desc">공항 이동 · 산큐패스/JR 북큐슈 교통패스 · 시내 호텔 6곳 · 유후인 료칸 5곳</p>
         <ul class="city-tags" aria-label="후쿠오카 가이드 구성">
-          <li>총예산 계산기</li>
           <li>공항 이동</li>
           <li>교통패스 비교</li>
           <li>시내 호텔 6곳</li>
@@ -644,7 +712,7 @@
       </li>
       <li>
         <strong>직접 바꿔 보는 계산기</strong>
-        <p>기간·인원·숙소 등급·환율을 바꾸면 예산이 바로 다시 계산돼요. 모든 예산은 편집 가능한 추정치예요.</p>
+        <p>기간·인원·숙소 일정·환율을 바꾸면 예산이 바로 다시 계산돼요. 모든 예산은 편집 가능한 추정치예요.</p>
       </li>
       <li>
         <strong>제휴 링크는 분명하게</strong>
@@ -657,15 +725,22 @@
   <p class="foot-brand">TripNote KR <span>— 직접 계산하고 비교하는 여행 가이드</span></p>
 </div>
 <script>
-  // GA4: city_open when a live city card is clicked
+  // GA4: city_open on a live city card, budget_open on the standalone calculator card
   document.addEventListener("click", function(ev) {
     var t = ev && ev.target;
     var a = t && t.closest ? t.closest("a") : null;
-    if (!a || !a.classList || !a.classList.contains("city-card")) return;
-    var href = String(a.getAttribute("href") || "");
-    if (href.indexOf("fukuoka") === -1) return;
-    if (typeof gtag !== "function") return;
-    try { gtag("event", "city_open", { city: "fukuoka" }); } catch (e) {}
+    if (!a || !a.classList) return;
+    if (a.classList.contains("city-card")) {
+      var href = String(a.getAttribute("href") || "");
+      if (href.indexOf("fukuoka") === -1) return;
+      if (typeof gtag !== "function") return;
+      try { gtag("event", "city_open", { city: "fukuoka" }); } catch (e) {}
+      return;
+    }
+    if (a.classList.contains("budget-card")) {
+      if (typeof gtag !== "function") return;
+      try { gtag("event", "budget_open", { city: "fukuoka", source: "hub" }); } catch (e) {}
+    }
   });
 </script>
 </body>
