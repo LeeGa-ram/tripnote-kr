@@ -1098,6 +1098,80 @@
   .city-pill strong { color: #F6C79B; font-weight: 700; }
 
 </style>
+<style id="guide-only-css">
+  /* ===== Guide-only: quick-nav short labels + route builder (03 코스·루트) ===== */
+  .qn-link .qn-short { display: none; }
+  @media (max-width: 559px) {
+    .qn-link { padding: 0 8px; gap: 4px; }
+    .qn-link b { display: none; }
+    .qn-link .qn-full { display: none; }
+    .qn-link .qn-short { display: inline; }
+    .qn-link.qn-budget { gap: 4px; }
+  }
+  /* ===== Route builder (03 코스·루트) ===== */
+  .rt-note { margin: 10px 0 0; font-size: 12px; line-height: 1.62; letter-spacing: -0.005em; color: var(--quiet); }
+  .rt-note strong { color: var(--text); font-weight: 700; }
+  .rt-presets { margin-top: 7px; }
+  .rt-regions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 14px; }
+  @media (min-width: 760px) { .rt-regions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .rt-region { min-width: 0; margin: 0; padding: 12px 12px 13px; border: 0; border-radius: 16px; background: var(--fill); }
+  .rt-region-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 7px; margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.025em; color: var(--text); }
+  .rt-region-title small { font-size: 11.5px; font-weight: 500; letter-spacing: -0.005em; color: var(--quiet); }
+  .rt-spot-list { display: flex; flex-direction: column; gap: 6px; margin-top: 9px; }
+  .rt-spot { position: relative; display: flex; align-items: flex-start; gap: 9px; min-width: 0; min-height: 48px; padding: 7px 10px 8px 8px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); cursor: pointer; -webkit-user-select: none; user-select: none; transition: border-color 150ms ease-out, background 150ms ease-out, transform 120ms ease-out; }
+  .rt-spot:active { transform: scale(.99); }
+  .rt-spot.is-picked { border-color: var(--terracotta); background: var(--accent-bg); }
+  .rt-spot input {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    margin: 2px 0 0;
+    border-radius: 7px;
+    border: 1.5px solid var(--quiet);
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    transition: background 140ms ease-out, border-color 140ms ease-out;
+  }
+  .rt-spot input:checked { background: var(--key); border-color: var(--key); }
+  .rt-spot input:checked::after { content: ""; position: absolute; left: 6.5px; top: 2.5px; width: 6px; height: 11px; border: solid var(--on-key); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .rt-spot-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .rt-spot-name { font-size: 13.5px; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: var(--text); }
+  .rt-spot-desc { font-size: 11.5px; line-height: 1.5; letter-spacing: -0.005em; color: var(--quiet); }
+  .rt-spot-from { font-size: 11.5px; line-height: 1.5; letter-spacing: -0.005em; color: var(--quiet); font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; }
+  .rt-region-note { margin: 9px 0 0; padding-top: 9px; border-top: 1px dashed var(--line); font-size: 11.5px; line-height: 1.62; letter-spacing: -0.005em; color: var(--quiet); }
+  .rt-region-note a { color: var(--accent-text); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+  .rt-result { margin-top: 14px; padding: 14px 13px 13px; border-radius: 18px; background: var(--fill); min-width: 0; }
+  @media (min-width: 720px) { .rt-result { padding: 18px 18px 16px; } }
+  .rt-result-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; min-width: 0; }
+  .rt-result-title { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.4; letter-spacing: -0.025em; }
+  .rt-count { display: inline-flex; align-items: center; min-height: 26px; padding: 2px 10px; border-radius: 999px; background: var(--accent-bg); color: var(--accent-text); font-size: 12px; font-weight: 700; letter-spacing: -0.005em; white-space: nowrap; }
+  .rt-result-sub { flex-basis: 100%; margin: 0; font-size: 11.5px; line-height: 1.55; letter-spacing: -0.005em; color: var(--quiet); }
+  .rt-empty { margin: 10px 0 0; padding: 12px; border-radius: 12px; background: var(--card); border: 1px dashed var(--line); font-size: 12.5px; line-height: 1.6; color: var(--quiet); }
+  .rt-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; }
+  .rt-stop { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 10px 11px; border-radius: 13px; background: var(--card); border: 1px solid var(--line); }
+  .rt-stop-num { flex: 0 0 auto; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--key); color: var(--on-key); font-size: 13.5px; font-weight: 700; line-height: 1; }
+  .rt-stop-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .rt-stop-name { font-size: 14px; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; }
+  .rt-stop-region { font-size: 11px; line-height: 1.4; letter-spacing: -0.005em; color: var(--quiet); }
+  .rt-leg { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 6px; padding: 4px 8px 4px 15px; min-height: 30px; font-size: 11.5px; line-height: 1.45; letter-spacing: -0.005em; color: var(--quiet); }
+  .rt-leg-arrow { color: var(--terracotta); font-weight: 700; font-size: 13px; line-height: 1; }
+  .rt-leg-mode { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; background: var(--blue-bg); color: var(--blue-text); font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .rt-leg-time { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; }
+  .rt-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .rt-maps-btn { flex: 1 1 220px; min-height: 48px; padding: 10px 16px; font-size: 14px; font-weight: 700; }
+  .rt-maps-btn.is-disabled { opacity: .45; cursor: not-allowed; pointer-events: none; }
+  .rt-sub-btn { appearance: none; -webkit-appearance: none; display: inline-flex; align-items: center; justify-content: center; flex: 0 1 auto; min-height: 44px; padding: 8px 13px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; transition: transform 120ms ease-out; }
+  .rt-sub-btn:active { transform: scale(.97); }
+  .rt-helper { margin: 8px 0 0; font-size: 12px; line-height: 1.55; letter-spacing: -0.005em; color: var(--quiet); }
+  .rt-toast { margin: 6px 0 0; font-size: 12px; line-height: 1.5; font-weight: 600; color: var(--matcha-text); }
+  .rt-copy-fallback { margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+  .rt-copy-hint { margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--quiet); }
+  .rt-copy-text { width: 100%; min-width: 0; min-height: 110px; padding: 10px 11px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text); font-family: var(--font-sans); font-size: 12.5px; line-height: 1.55; letter-spacing: -0.008em; resize: none; -webkit-user-select: text; user-select: text; }
+</style>
 </head>
 <body>
 <div class="page">
@@ -1217,10 +1291,11 @@
 
   <nav class="quicknav" aria-label="섹션 바로가기">
     <div class="quicknav-track">
-      <a class="qn-link" href="#airport" data-target="airport"><b>01</b>공항 이동</a>
-      <a class="qn-link" href="#passes" data-target="passes"><b>02</b>교통패스</a>
-      <a class="qn-link" href="#hotels" data-target="hotels"><b>03</b>시내 숙소</a>
-      <a class="qn-link" href="#yufuin" data-target="yufuin"><b>04</b>유후인</a>
+      <a class="qn-link" href="#airport" data-target="airport"><b>01</b><span class="qn-full">공항 이동</span><span class="qn-short">공항</span></a>
+      <a class="qn-link" href="#passes" data-target="passes"><b>02</b><span class="qn-full">교통패스</span><span class="qn-short">패스</span></a>
+      <a class="qn-link" href="#route" data-target="route"><b>03</b><span class="qn-full">코스·루트</span><span class="qn-short">코스</span></a>
+      <a class="qn-link" href="#hotels" data-target="hotels"><b>04</b><span class="qn-full">시내 숙소</span><span class="qn-short">숙소</span></a>
+      <a class="qn-link" href="#yufuin" data-target="yufuin"><b>05</b><span class="qn-full">유후인</span><span class="qn-short">유후인</span></a>
       <a class="qn-link qn-budget" href="../budget/?city=fukuoka" data-budget-source="nav"><span aria-hidden="true">🧮</span><span class="qn-budget-full">예산 계산기</span><span class="qn-budget-short">예산</span></a>
     </div>
   </nav>
@@ -1401,10 +1476,167 @@
     </div>
   </section>
 
-  <!-- 4. Hotel Comparison -->
-  <section class="section card" id="hotels" aria-labelledby="hotelsTitle">
+  <!-- 4. Route Builder (03 코스·루트) -->
+  <section class="section card" id="route" aria-labelledby="routeTitle">
     <div class="sec-head">
       <span class="sec-num" aria-hidden="true">03</span>
+      <div class="sec-head-text">
+        <h2 id="routeTitle">코스·루트 빌더</h2>
+        <p class="sub">권역별 스팟을 고르면 추천 순서대로 코스를 짜고, 구글지도 길찾기 링크까지 바로 만들어 드려요.</p>
+      </div>
+    </div>
+
+    <p class="mini-label" id="lblRoutePreset">원클릭 추천 코스</p>
+    <div class="chips rt-presets" id="rtPresets" role="group" aria-labelledby="lblRoutePreset">
+      <button type="button" class="chip" data-preset="city" aria-pressed="false">시내 핵심 반나절</button>
+      <button type="button" class="chip" data-preset="dazaifu" aria-pressed="false">다자이후 반나절</button>
+      <button type="button" class="chip" data-preset="yufuin" aria-pressed="false">유후인·벳푸 당일치기</button>
+    </div>
+
+    <p class="rt-note"><strong>참고 소요시간</strong> 기준이에요. 실제 시간은 시간대·환승·도로 상황에 따라 달라질 수 있어요.</p>
+
+    <div class="rt-regions" id="rtSpotGroups">
+      <div class="rt-region" role="group" aria-labelledby="rtRegionCity">
+        <h3 class="rt-region-title" id="rtRegionCity">시내 핵심 <small>하카타·텐진 주변</small></h3>
+        <div class="rt-spot-list">
+          <label class="rt-spot" id="rtSpot_hakata" for="rtCheck-hakata">
+            <input type="checkbox" class="rt-check" id="rtCheck-hakata" data-spot="hakata">
+            <span class="rt-spot-body">
+              <span class="rt-spot-name">하카타역</span>
+              <span class="rt-spot-desc">후쿠오카 여행의 관문. 지하철·버스·특급열차가 모두 모여요.</span>
+              <span class="rt-spot-from">공항 지하철 약 5분 · 텐진 지하철 약 5분</span>
+            </span>
+          </label>
+          <label class="rt-spot" id="rtSpot_canal" for="rtCheck-canal">
+            <input type="checkbox" class="rt-check" id="rtCheck-canal" data-spot="canal">
+            <span class="rt-spot-body">
+              <span class="rt-spot-name">캐널시티 하카타</span>
+              <span class="rt-spot-desc">운하·분수쇼·쇼핑몰이 한곳에 모인 대형 복합시설.</span>
+              <span class="rt-spot-from">하카타역 도보 약 10~13분 · 버스 약 5분</span>
+            </span>
+          </label>
+          <label class="rt-spot" id="rtSpot_ohori" for="rtCheck-ohori">
+            <input type="checkbox" class="rt-check" id="rtCheck-ohori" data-spot="ohori">
+            <span class="rt-spot-body">
+              <span class="rt-spot-name">오호리공원</span>
+              <span class="rt-spot-desc">넓은 연못과 산책로, 일본 정원이 있는 도심 공원.</span>
+              <span class="rt-spot-from">하카타역 지하철 약 10분 · 텐진 지하철 약 4분 (도보 약 7분)</span>
+            </span>
+          </label>
+          <label class="rt-spot" id="rtSpot_tenjin" for="rtCheck-tenjin">
+            <input type="checkbox" class="rt-check" id="rtCheck-tenjin" data-spot="tenjin">
+            <span class="rt-spot-body">
+              <span class="rt-spot-name">텐진/야타이 거리</span>
+              <span class="rt-spot-desc">백화점·쇼핑 거리와 저녁 야타이 노점이 모인 번화가.</span>
+              <span class="rt-spot-from">하카타역 지하철 약 5분 · 공항 지하철 약 11분</span>
+            </span>
+          </label>
+          <label class="rt-spot" id="rtSpot_momochi" for="rtCheck-momochi">
+            <input type="checkbox" class="rt-check" id="rtCheck-momochi" data-spot="momochi">
+            <span class="rt-spot-body">
+              <span class="rt-spot-name">모모치 해변(후쿠오카 타워)</span>
+              <span class="rt-spot-desc">인공 해변과 후쿠오카 타워가 마주 보는 바닷가.</span>
+              <span class="rt-spot-from">텐진 버스 약 15~20분 · 하카타역 버스 약 25분</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div class="rt-region" role="group" aria-labelledby="rtRegionNearby">
+        <h3 class="rt-region-title" id="rtRegionNearby">근교 반나절 <small>다자이후·야나가와</small></h3>
+        <div class="rt-spot-list">
+          <label class="rt-spot" id="rtSpot_dazaifu" for="rtCheck-dazaifu">
+            <input type="checkbox" class="rt-check" id="rtCheck-dazaifu" data-spot="dazaifu">
+            <span class="rt-spot-body">
+              <span class="rt-spot-name">다자이후 텐만구</span>
+              <span class="rt-spot-desc">학문의 신을 모신 신사. 참배길 우메가에모치가 유명해요.</span>
+              <span class="rt-spot-from">텐진 니시테츠 약 30분 · 하카타역 약 45분</span>
+            </span>
+          </label>
+          <label class="rt-spot" id="rtSpot_yanagawa" for="rtCheck-yanagawa">
+            <input type="checkbox" class="rt-check" id="rtCheck-yanagawa" data-spot="yanagawa">
+            <span class="rt-spot-body">
+              <span class="rt-spot-name">야나가와(뱃놀이)</span>
+              <span class="rt-spot-desc">운하 뱃놀이와 장어 요리로 알려진 수향 마을.</span>
+              <span class="rt-spot-from">텐진 니시테츠 약 50분 · 하카타역 약 1시간 5분</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div class="rt-region" role="group" aria-labelledby="rtRegionOnsen">
+        <h3 class="rt-region-title" id="rtRegionOnsen">온천 소도시 <small>유후인·벳푸</small></h3>
+        <div class="rt-spot-list">
+          <label class="rt-spot" id="rtSpot_yufuin" for="rtCheck-yufuin">
+            <input type="checkbox" class="rt-check" id="rtCheck-yufuin" data-spot="yufuin">
+            <span class="rt-spot-body">
+              <span class="rt-spot-name">유후인(긴린코 호수·유노츠보 거리)</span>
+              <span class="rt-spot-desc">긴린코 호수와 유노츠보 거리, 료칸 온천 마을.</span>
+              <span class="rt-spot-from">하카타역 특급 약 2시간 15분 · 텐진 고속버스 약 2시간 25분</span>
+            </span>
+          </label>
+          <label class="rt-spot" id="rtSpot_beppu" for="rtCheck-beppu">
+            <input type="checkbox" class="rt-check" id="rtCheck-beppu" data-spot="beppu">
+            <span class="rt-spot-body">
+              <span class="rt-spot-name">벳푸(지옥온천)</span>
+              <span class="rt-spot-desc">해지옥·혈지옥 등 지옥온천을 도는 온천 도시.</span>
+              <span class="rt-spot-from">하카타역 특급 소닉 약 2시간 · 텐진 하카타 경유 약 2시간 15분</span>
+            </span>
+          </label>
+        </div>
+        <p class="rt-region-note">유후인은 <a href="https://myrealt.rip/1MMPe10" target="_blank" rel="sponsored noopener noreferrer">유후인 1일 버스투어 보기 →</a>로 하루에 묶어 돌 수 있어요. 이동 패스는 <a href="#passes">교통패스 비교</a>에서 확인하세요.</p>
+      </div>
+
+      <div class="rt-region" role="group" aria-labelledby="rtRegionOther">
+        <h3 class="rt-region-title" id="rtRegionOther">기타 근교 <small>이토시마·모지코</small></h3>
+        <div class="rt-spot-list">
+          <label class="rt-spot" id="rtSpot_itoshima" for="rtCheck-itoshima">
+            <input type="checkbox" class="rt-check" id="rtCheck-itoshima" data-spot="itoshima">
+            <span class="rt-spot-body">
+              <span class="rt-spot-name">이토시마(사쿠라이 후타미가우라)</span>
+              <span class="rt-spot-desc">바다 위 부부바위와 카페 거리.</span>
+              <span class="rt-spot-from">텐진 고속버스 약 55분 · 하카타역 버스 약 1시간 10분</span>
+            </span>
+          </label>
+          <label class="rt-spot" id="rtSpot_mojiko" for="rtCheck-mojiko">
+            <input type="checkbox" class="rt-check" id="rtCheck-mojiko" data-spot="mojiko">
+            <span class="rt-spot-body">
+              <span class="rt-spot-name">모지코 레트로(기타큐슈)</span>
+              <span class="rt-spot-desc">근대 건축 거리와 해협 전망이 있는 항구 마을.</span>
+              <span class="rt-spot-from">하카타역 JR 약 1시간 30분 · 신칸센 환승 약 40분</span>
+            </span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="rt-result" id="routeResult" aria-live="polite">
+      <div class="rt-result-head">
+        <h3 class="rt-result-title">내 추천 루트</h3>
+        <span class="rt-count" id="routeCount">0곳 선택</span>
+        <p class="rt-result-sub">고른 스팟을 추천 동선 순서로 정리했어요 · 참고 소요시간</p>
+      </div>
+      <div id="routeStops"></div>
+      <div class="rt-actions">
+        <a class="cta-btn rt-maps-btn is-disabled" id="routeMapsLink" role="button" aria-disabled="true" target="_blank" rel="noopener noreferrer">구글지도에서 이 루트 열기 →</a>
+        <button type="button" class="rt-sub-btn" id="routeCopyBtn">루트 텍스트 복사</button>
+        <button type="button" class="rt-sub-btn" id="routeResetBtn">선택 초기화</button>
+      </div>
+      <p class="rt-helper" id="routeHelper">2곳 이상 선택하면 루트 링크가 만들어져요</p>
+      <p class="rt-toast" id="routeToast" role="status" aria-live="polite" hidden></p>
+      <div class="rt-copy-fallback" id="routeCopyFallback" hidden>
+        <p class="rt-copy-hint" id="routeCopyHint">아래 내용을 길게 눌러 복사해 카톡에 붙여넣어 보세요.</p>
+        <textarea class="rt-copy-text" id="routeCopyText" readonly rows="7" aria-label="복사할 루트 텍스트"></textarea>
+      </div>
+    </div>
+
+    <p class="sec-foot">소요시간은 공개된 2026년 12월 시점 안내를 바탕으로 한 참고 소요시간이에요. 환승·대기 시간과 도로 상황에 따라 달라질 수 있으니 출발 전 최신 운행 정보를 확인해 주세요.</p>
+  </section>
+
+  <!-- 5. Hotel Comparison -->
+  <section class="section card" id="hotels" aria-labelledby="hotelsTitle">
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">04</span>
       <div class="sec-head-text">
         <h2 id="hotelsTitle">거점별 대표 숙소 비교</h2>
         <p class="sub">역 출구·공항 이동·대욕장 여부를 먼저 맞춰 보세요. 실제 가격은 날짜별 확인이 필요합니다.</p>
@@ -1421,10 +1653,10 @@
     <div class="hotel-grid" id="hotelGrid"></div>
   </section>
 
-  <!-- 5. Yufuin Ryokan & Onsen Guide -->
+  <!-- 6. Yufuin Ryokan & Onsen Guide -->
   <section class="section card" id="yufuin" aria-labelledby="yufuinTitle">
     <div class="sec-head">
-      <span class="sec-num" aria-hidden="true">04</span>
+      <span class="sec-num" aria-hidden="true">05</span>
       <div class="sec-head-text">
         <h2 id="yufuinTitle">유후인 료칸 · 온천 가이드</h2>
         <p class="sub">2026년 12월 공개 정보 기준 · 1박 2식(2인 1실) 1인 참고가. 주말·성수기는 1.5~2배 오르고 입욕세는 별도예요.</p>
@@ -1842,6 +2074,329 @@
     navSections.forEach(function(sec) { spy.observe(sec); });
   }
 
+  /* ================= Route builder (03 코스·루트) ================= */
+  var rtSpots = [
+    { id: "hakata", name: "하카타역", region: "city", regionLabel: "시내 핵심", desc: "후쿠오카 여행의 관문. 지하철·버스·특급열차가 모두 모여요.", from: "공항 지하철 약 5분 · 텐진 지하철 약 5분", query: "하카타역 후쿠오카" },
+    { id: "canal", name: "캐널시티 하카타", region: "city", regionLabel: "시내 핵심", desc: "운하·분수쇼·쇼핑몰이 한곳에 모인 대형 복합시설.", from: "하카타역 도보 약 10~13분 · 버스 약 5분", query: "캐널시티 하카타" },
+    { id: "ohori", name: "오호리공원", region: "city", regionLabel: "시내 핵심", desc: "넓은 연못과 산책로, 일본 정원이 있는 도심 공원.", from: "하카타역 지하철 약 10분 · 텐진 지하철 약 4분 (도보 약 7분)", query: "오호리 공원 후쿠오카" },
+    { id: "tenjin", name: "텐진/야타이 거리", region: "city", regionLabel: "시내 핵심", desc: "백화점·쇼핑 거리와 저녁 야타이 노점이 모인 번화가.", from: "하카타역 지하철 약 5분 · 공항 지하철 약 11분", query: "텐진역 후쿠오카" },
+    { id: "momochi", name: "모모치 해변(후쿠오카 타워)", region: "city", regionLabel: "시내 핵심", desc: "인공 해변과 후쿠오카 타워가 마주 보는 바닷가.", from: "텐진 버스 약 15~20분 · 하카타역 버스 약 25분", query: "후쿠오카 타워 모모치 해변" },
+    { id: "dazaifu", name: "다자이후 텐만구", region: "nearby", regionLabel: "근교 반나절", desc: "학문의 신을 모신 신사. 참배길 우메가에모치가 유명해요.", from: "텐진 니시테츠 약 30분 · 하카타역 약 45분", query: "다자이후 텐만구 후쿠오카" },
+    { id: "yanagawa", name: "야나가와(뱃놀이)", region: "nearby", regionLabel: "근교 반나절", desc: "운하 뱃놀이와 장어 요리로 알려진 수향 마을.", from: "텐진 니시테츠 약 50분 · 하카타역 약 1시간 5분", query: "야나가와 뱃놀이" },
+    { id: "yufuin", name: "유후인(긴린코 호수·유노츠보 거리)", region: "onsen", regionLabel: "온천 소도시", desc: "긴린코 호수와 유노츠보 거리, 료칸 온천 마을.", from: "하카타역 특급 약 2시간 15분 · 텐진 고속버스 약 2시간 25분", query: "긴린코 호수 유후인" },
+    { id: "beppu", name: "벳푸(지옥온천)", region: "onsen", regionLabel: "온천 소도시", desc: "해지옥·혈지옥 등 지옥온천을 도는 온천 도시.", from: "하카타역 특급 소닉 약 2시간 · 텐진 하카타 경유 약 2시간 15분", query: "벳푸 지옥온천 해지옥" },
+    { id: "itoshima", name: "이토시마(사쿠라이 후타미가우라)", region: "other", regionLabel: "기타 근교", desc: "바다 위 부부바위와 카페 거리.", from: "텐진 고속버스 약 55분 · 하카타역 버스 약 1시간 10분", query: "사쿠라이 후타미가우라" },
+    { id: "mojiko", name: "모지코 레트로(기타큐슈)", region: "other", regionLabel: "기타 근교", desc: "근대 건축 거리와 해협 전망이 있는 항구 마을.", from: "하카타역 JR 약 1시간 30분 · 신칸센 환승 약 40분", query: "모지코 레트로 기타큐슈" }
+  ];
+  var rtSpotById = {};
+  each(rtSpots, function(s) { rtSpotById[s.id] = s; });
+
+  var rtPresets = {
+    city: ["hakata", "canal", "ohori", "tenjin"],
+    dazaifu: ["tenjin", "dazaifu", "yanagawa"],
+    yufuin: ["hakata", "yufuin", "beppu"]
+  };
+
+  var rtLegs = {
+    "hakata>canal": { mode: "버스", time: "약 5분 (도보 약 13분)" },
+    "hakata>ohori": { mode: "지하철", time: "약 10분 (+ 도보 약 7분)" },
+    "hakata>tenjin": { mode: "지하철", time: "약 5분" },
+    "hakata>momochi": { mode: "버스", time: "약 25분" },
+    "canal>ohori": { mode: "버스", time: "약 20분" },
+    "canal>tenjin": { mode: "버스", time: "약 10분" },
+    "canal>momochi": { mode: "버스", time: "약 25~30분" },
+    "ohori>tenjin": { mode: "지하철", time: "약 4분 (+ 도보 약 7분)" },
+    "ohori>momochi": { mode: "버스", time: "약 16~20분" },
+    "tenjin>momochi": { mode: "버스", time: "약 15~20분" },
+    "dazaifu>yanagawa": { mode: "니시테츠", time: "약 45분 (후쓰카이치 환승)" },
+    "yufuin>beppu": { mode: "특급·버스", time: "특급 유후 약 1시간 · 버스 약 53분" },
+    "itoshima>mojiko": { mode: "버스·JR", time: "약 2시간 (하카타 경유)" },
+    "hakata>dazaifu": { mode: "지하철·니시테츠", time: "약 45분" },
+    "hakata>yanagawa": { mode: "지하철·니시테츠", time: "약 1시간 5분" },
+    "tenjin>dazaifu": { mode: "니시테츠", time: "약 30분" },
+    "tenjin>yanagawa": { mode: "니시테츠", time: "약 50분" },
+    "canal>dazaifu": { mode: "지하철·니시테츠", time: "약 45분" },
+    "canal>yanagawa": { mode: "지하철·니시테츠", time: "약 1시간 5분" },
+    "ohori>dazaifu": { mode: "지하철·니시테츠", time: "약 45~50분" },
+    "ohori>yanagawa": { mode: "지하철·니시테츠", time: "약 1시간 5분" },
+    "momochi>dazaifu": { mode: "버스·니시테츠", time: "약 55분" },
+    "momochi>yanagawa": { mode: "버스·니시테츠", time: "약 1시간 15분" },
+    "hakata>yufuin": { mode: "특급", time: "약 2시간 15분 (고속버스 약 2시간 25분)" },
+    "hakata>beppu": { mode: "특급", time: "약 1시간 50분~2시간 10분 (소닉)" },
+    "tenjin>yufuin": { mode: "고속버스", time: "약 2시간 25분" },
+    "tenjin>beppu": { mode: "지하철·특급", time: "약 2시간 15분" },
+    "canal>yufuin": { mode: "지하철·특급", time: "약 2시간 30분" },
+    "canal>beppu": { mode: "지하철·특급", time: "약 2시간 20분" },
+    "ohori>yufuin": { mode: "지하철·특급", time: "약 2시간 35분" },
+    "ohori>beppu": { mode: "지하철·특급", time: "약 2시간 25분" },
+    "momochi>yufuin": { mode: "버스·특급", time: "약 3시간~3시간 20분" },
+    "momochi>beppu": { mode: "버스·특급", time: "약 2시간 50분" },
+    "hakata>itoshima": { mode: "버스", time: "약 1시간 10분" },
+    "hakata>mojiko": { mode: "JR", time: "약 1시간 30분 (신칸센 환승 약 40분)" },
+    "tenjin>itoshima": { mode: "버스", time: "약 55분" },
+    "tenjin>mojiko": { mode: "지하철·JR", time: "약 1시간 40분" },
+    "canal>itoshima": { mode: "버스", time: "약 1시간 10분" },
+    "canal>mojiko": { mode: "지하철·JR", time: "약 1시간 40분" },
+    "ohori>itoshima": { mode: "지하철·버스", time: "약 1시간" },
+    "ohori>mojiko": { mode: "지하철·JR", time: "약 1시간 40분" },
+    "momochi>itoshima": { mode: "지하철·버스", time: "약 45분" },
+    "momochi>mojiko": { mode: "지하철·JR", time: "약 2시간" },
+    "dazaifu>yufuin": { mode: "니시테츠·특급", time: "약 2시간 45분 (하카타 경유)" },
+    "dazaifu>beppu": { mode: "니시테츠·특급", time: "약 2시간 40분 (하카타 경유)" },
+    "yanagawa>yufuin": { mode: "니시테츠·특급", time: "약 3시간 10분 (하카타 경유)" },
+    "yanagawa>beppu": { mode: "니시테츠·특급", time: "약 3시간 (하카타 경유)" },
+    "dazaifu>itoshima": { mode: "니시테츠·버스", time: "약 1시간 40분" },
+    "dazaifu>mojiko": { mode: "지하철·JR", time: "약 2시간" },
+    "yanagawa>itoshima": { mode: "니시테츠·버스", time: "약 2시간" },
+    "yanagawa>mojiko": { mode: "니시테츠·JR", time: "약 2시간 20분" },
+    "yufuin>itoshima": { mode: "특급·버스", time: "약 3시간 40분 (하카타 경유)" },
+    "yufuin>mojiko": { mode: "특급·JR", time: "약 2시간 50분 (벳푸·고쿠라 경유)" },
+    "beppu>itoshima": { mode: "특급·버스", time: "약 3시간 20분 (하카타 경유)" },
+    "beppu>mojiko": { mode: "특급·JR", time: "약 1시간 50분 (고쿠라 경유)" }
+  };
+
+  var rtPicked = {};
+  (function rtRestore() {
+    var saved = storeGet("fuk_spots") || "";
+    if (!saved) return;
+    each(saved.split(","), function(id) {
+      if (rtSpotById[id]) rtPicked[id] = true;
+    });
+  })();
+
+  function rtLegInfo(fromId, toId) {
+    return rtLegs[fromId + ">" + toId] || { mode: "이동", time: "약 20분 (현지에서 확인)" };
+  }
+
+  function rtSelected() {
+    var out = [];
+    each(rtSpots, function(s) { if (rtPicked[s.id]) out.push(s); });
+    return out;
+  }
+
+  function rtSave() {
+    var ids = [];
+    each(rtSpots, function(s) { if (rtPicked[s.id]) ids.push(s.id); });
+    storeSet("fuk_spots", ids.join(","));
+  }
+
+  function rtMapsUrl(stops) {
+    var url = "https://www.google.com/maps/dir/?api=1" +
+      "&origin=" + encodeURIComponent(stops[0].query) +
+      "&destination=" + encodeURIComponent(stops[stops.length - 1].query);
+    if (stops.length > 2) {
+      var mids = [];
+      for (var i = 1; i < stops.length - 1; i++) mids.push(encodeURIComponent(stops[i].query));
+      url += "&waypoints=" + mids.join("|");
+    }
+    return url + "&travelmode=transit";
+  }
+
+  function rtRouteText(stops) {
+    var lines = ["[후쿠오카 추천 루트 · " + stops.length + "곳]"];
+    if (!stops.length) {
+      lines.push("아직 고른 스팟이 없어요. 가이드에서 스팟을 골라 보세요.");
+      return lines.join("\n");
+    }
+    for (var i = 0; i < stops.length; i++) {
+      lines.push((i + 1) + ". " + stops[i].name);
+      if (i < stops.length - 1) {
+        var leg = rtLegInfo(stops[i].id, stops[i + 1].id);
+        lines.push("   ↓ " + leg.mode + " " + leg.time);
+      }
+    }
+    if (stops.length >= 2) lines.push("지도: " + rtMapsUrl(stops));
+    else lines.push("2곳 이상 고르면 구글지도 루트 링크가 만들어져요");
+    lines.push("※ 소요시간은 참고 소요시간이에요 · 출발 전 최신 운행 정보를 확인하세요.");
+    return lines.join("\n");
+  }
+
+  function rtMatchPreset(ids) {
+    if (!ids.length) return null;
+    var key = ids.slice().sort().join(",");
+    var found = null;
+    Object.keys(rtPresets).forEach(function(k) {
+      if (rtPresets[k].slice().sort().join(",") === key) found = k;
+    });
+    return found;
+  }
+
+  function renderRoute() {
+    var stops = rtSelected();
+    var ids = stops.map(function(s) { return s.id; });
+
+    each(rtSpots, function(s) {
+      var inp = $("rtCheck-" + s.id);
+      var on = !!rtPicked[s.id];
+      if (inp) inp.checked = on;
+      var lab = $("rtSpot_" + s.id);
+      if (lab) lab.classList.toggle("is-picked", on);
+    });
+
+    var count = $("routeCount");
+    if (count) count.textContent = stops.length + "곳 선택";
+
+    syncChips("rtPresets", "preset", rtMatchPreset(ids));
+
+    var stopsEl = $("routeStops");
+    if (stopsEl) {
+      if (!stops.length) {
+        stopsEl.innerHTML = '<p class="rt-empty">아직 고른 스팟이 없어요. 위에서 스팟을 고르거나 <strong>원클릭 추천 코스</strong>를 눌러 보세요.</p>';
+      } else {
+        var html = '<ol class="rt-list">';
+        for (var i = 0; i < stops.length; i++) {
+          if (i > 0) {
+            var leg = rtLegInfo(stops[i - 1].id, stops[i].id);
+            html += '<li class="rt-leg"><span class="rt-leg-arrow" aria-hidden="true">↓</span><span class="rt-leg-mode">' + leg.mode + '</span><span class="rt-leg-time">' + leg.time + '</span></li>';
+          }
+          html += '<li class="rt-stop">' +
+            '<span class="rt-stop-num num" aria-hidden="true">' + (i + 1) + '</span>' +
+            '<span class="rt-stop-body">' +
+              '<span class="rt-stop-name">' + stops[i].name + '</span>' +
+              '<span class="rt-stop-region">' + stops[i].regionLabel + '</span>' +
+            '</span>' +
+          '</li>';
+        }
+        html += '</ol>';
+        stopsEl.innerHTML = html;
+      }
+    }
+
+    var mapsLink = $("routeMapsLink");
+    var helper = $("routeHelper");
+    if (mapsLink) {
+      if (stops.length >= 2) {
+        mapsLink.setAttribute("href", rtMapsUrl(stops));
+        mapsLink.removeAttribute("aria-disabled");
+        mapsLink.classList.remove("is-disabled");
+      } else {
+        mapsLink.removeAttribute("href");
+        mapsLink.setAttribute("aria-disabled", "true");
+        mapsLink.classList.add("is-disabled");
+      }
+    }
+    if (helper) helper.hidden = stops.length >= 2;
+
+    var text = rtRouteText(stops);
+    var copyBtn = $("routeCopyBtn");
+    if (copyBtn) copyBtn.dataset.routeText = text;
+    var fb = $("routeCopyFallback");
+    var ta = $("routeCopyText");
+    if (ta && fb && !fb.hidden) ta.value = text;
+  }
+
+  var rtGroups = $("rtSpotGroups");
+  if (rtGroups) {
+    rtGroups.addEventListener("change", function(ev) {
+      var t = ev && ev.target;
+      var id = t && t.getAttribute ? t.getAttribute("data-spot") : null;
+      if (!id || !rtSpotById[id]) return;
+      rtPicked[id] = !!t.checked;
+      rtSave();
+      renderRoute();
+    });
+  }
+
+  bindChips("rtPresets", "preset", function(v) {
+    var ids = rtPresets[v];
+    if (!ids) return;
+    rtPicked = {};
+    each(ids, function(id) { rtPicked[id] = true; });
+    rtSave();
+    renderRoute();
+    trackGa("route_preset", { preset: v, city: "fukuoka" });
+  });
+
+  var rtMapsLink = $("routeMapsLink");
+  if (rtMapsLink) {
+    rtMapsLink.addEventListener("click", function(ev) {
+      var stops = rtSelected();
+      if (stops.length < 2) {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        return;
+      }
+      trackGa("route_open_maps", { spot_count: stops.length, city: "fukuoka" });
+    });
+  }
+
+  function rtShowCopyFallback(text, copied) {
+    var box = $("routeCopyFallback");
+    var ta = $("routeCopyText");
+    var hint = $("routeCopyHint");
+    if (box) box.hidden = false;
+    if (ta) ta.value = text;
+    if (hint) hint.textContent = copied
+      ? "복사가 안 되면 아래 내용을 길게 눌러 직접 복사해 보세요."
+      : "아래 내용을 길게 눌러 복사해 카톡에 붙여넣어 보세요.";
+    if (ta && ta.focus) { try { ta.focus(); if (ta.select) ta.select(); } catch (e) {} }
+  }
+  function rtLegacyCopy(text) {
+    try {
+      if (document.createElement && document.body && document.body.appendChild) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        if (ta.select) ta.select();
+        var ok = false;
+        try { ok = !!(document.execCommand && document.execCommand("copy")); } catch (e) {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+    } catch (e) {}
+    return false;
+  }
+  function rtCopyToClipboard(text) {
+    var toast = $("routeToast");
+    function showToast(msg) { if (toast) { toast.textContent = msg; toast.hidden = false; } }
+    if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        var p = navigator.clipboard.writeText(text);
+        if (p && p.then) {
+          p.then(function() {
+            showToast("복사했어요! 카톡에 붙여넣어 보세요");
+            rtShowCopyFallback(text, true);
+          }, function() {
+            var ok = rtLegacyCopy(text);
+            showToast(ok ? "복사했어요! 카톡에 붙여넣어 보세요" : "아래 내용을 길게 눌러 복사해 주세요");
+            rtShowCopyFallback(text, ok);
+          });
+        } else {
+          showToast("복사했어요! 카톡에 붙여넣어 보세요");
+          rtShowCopyFallback(text, true);
+        }
+        return;
+      } catch (e) {}
+    }
+    var ok = rtLegacyCopy(text);
+    showToast(ok ? "복사했어요! 카톡에 붙여넣어 보세요" : "아래 내용을 길게 눌러 복사해 주세요");
+    rtShowCopyFallback(text, ok);
+  }
+
+  var rtCopyBtn = $("routeCopyBtn");
+  if (rtCopyBtn) {
+    rtCopyBtn.addEventListener("click", function() {
+      var text = rtRouteText(rtSelected());
+      rtCopyBtn.dataset.routeText = text;
+      rtCopyToClipboard(text);
+    });
+  }
+
+  var rtResetBtn = $("routeResetBtn");
+  if (rtResetBtn) {
+    rtResetBtn.addEventListener("click", function() {
+      rtPicked = {};
+      rtSave();
+      renderRoute();
+      var fb = $("routeCopyFallback");
+      if (fb) fb.hidden = true;
+      var toast = $("routeToast");
+      if (toast) toast.hidden = true;
+    });
+  }
+
 
 
   /* ================= GA4 event tracking (public build; no-op offline) ================= */
@@ -1881,6 +2436,7 @@
   renderPass();
   renderHotels();
   applyAirportFilter();
+  renderRoute();
 })();
 </script>
 </body>
