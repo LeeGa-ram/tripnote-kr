@@ -663,6 +663,78 @@
   .rate-note strong { color: var(--text); }
   .pass-fit { margin: 8px 0 0; padding: 0 2px; font-size: 12px; line-height: 1.55; letter-spacing: -0.005em; color: var(--quiet); }
 
+  /* Lodging stays */
+  .stay-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; min-width: 0; }
+  .stay-row { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 8px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+  .stay-line-name { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: stretch; min-width: 0; }
+  .stay-input {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    margin: 0;
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: var(--fill);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .stay-input::placeholder { color: var(--quiet); opacity: .78; font-weight: 500; }
+  .stay-input:focus { outline: none; }
+  .stay-input:focus-visible { outline: none; }
+  .stay-line-name .stay-input:focus, .stay-line-name .stay-input:focus-visible { border-color: var(--terracotta); }
+  .stay-input[type=number] { font-family: var(--font-num); font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; text-align: right; padding: 0 2px; }
+  .stay-input[type=number]::-webkit-outer-spin-button,
+  .stay-input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .stay-map {
+    display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    min-height: 44px; padding: 0 10px; border-radius: 11px;
+    background: var(--key); color: var(--on-key);
+    font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em;
+    text-decoration: none; white-space: nowrap;
+    transition: transform 120ms ease-out;
+  }
+  .stay-map:active { transform: scale(.96); }
+  .stay-map svg { width: 14px; height: 14px; flex: 0 0 auto; }
+  .stay-line-nums { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 6px; align-items: end; min-width: 0; }
+  .stay-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .stay-cap { font-size: 11px; font-weight: 600; letter-spacing: -0.005em; color: var(--quiet); padding-left: 2px; white-space: nowrap; line-height: 1.3; }
+  .stay-box { display: flex; align-items: center; gap: 2px; min-width: 0; height: 44px; padding: 0 8px; border-radius: 11px; background: var(--fill); border: 1px solid transparent; }
+  .stay-box:focus-within { border-color: var(--terracotta); }
+  .stay-box .stay-input { height: 40px; padding: 0; background: transparent; border: 0; }
+  .stay-unit { flex: 0 0 auto; font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+  .stay-del {
+    width: 44px; height: 44px; padding: 0;
+    border: 1px solid var(--line); border-radius: 11px;
+    background: var(--card); color: var(--quiet);
+    font-family: inherit; font-size: 11.5px; font-weight: 700; letter-spacing: -0.02em;
+    cursor: pointer; transition: transform 120ms ease-out;
+  }
+  .stay-del:active { transform: scale(.95); }
+  .stay-sub { margin: 0; text-align: right; font-family: var(--font-num); font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; font-size: 12.5px; font-weight: 700; color: var(--text); }
+  .stay-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; min-width: 0; }
+  .stay-add {
+    min-height: 44px; padding: 0 14px; border-radius: 11px;
+    border: 1.5px dashed var(--line); background: transparent; color: var(--text);
+    font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: -0.01em;
+    cursor: pointer; transition: transform 120ms ease-out;
+  }
+  .stay-add:active { transform: scale(.97); }
+  .stay-badge {
+    margin-left: auto;
+    display: inline-flex; align-items: center;
+    min-height: 30px; padding: 4px 11px; border-radius: 999px;
+    background: var(--matcha-bg); color: var(--matcha-text);
+    font-size: 12px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3;
+  }
+  .stay-badge.is-off { background: var(--warn-bg); color: var(--warn-text); }
+  .stay-badge.is-over { background: var(--red-bg); color: var(--red-text); }
+
   .calc-result { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
   .total-card { border-radius: 20px; padding: 17px 16px 15px; background: var(--key); color: var(--on-key); }
   .total-label { margin: 0; font-size: 12.5px; font-weight: 500; letter-spacing: .01em; opacity: .82; }
@@ -1050,11 +1122,11 @@
         </div>
 
         <div class="ctrl">
-          <span class="ctrl-label" id="lblHotel">숙소 등급 <small>2인 1실 · 1박 요금 기준</small></span>
-          <div class="chips chips-tier" id="hotelChips" role="group" aria-labelledby="lblHotel">
-            <button type="button" class="chip chip-tier" data-hotel="value" aria-pressed="false"><span class="tier-name">실속 비즈니스</span><span class="tier-price">¥11,000</span></button>
-            <button type="button" class="chip chip-tier active" data-hotel="std" aria-pressed="true"><span class="tier-name">스탠더드</span><span class="tier-price">¥18,000</span></button>
-            <button type="button" class="chip chip-tier" data-hotel="premium" aria-pressed="false"><span class="tier-name">프리미엄</span><span class="tier-price">¥32,000</span></button>
+          <span class="ctrl-label" id="lblStays">숙소 일정 <small>묵을 숙소를 이름·박수·1박 요금(₩)으로 입력해요</small></span>
+          <div class="stay-list" id="stayList" role="group" aria-labelledby="lblStays"></div>
+          <div class="stay-foot">
+            <button type="button" class="stay-add" id="stayAdd">+ 숙소 추가</button>
+            <span class="stay-badge" id="stayBadge" aria-live="polite">총 2박 중 2박 배정 완료</span>
           </div>
         </div>
 
@@ -1137,9 +1209,23 @@
           <div class="breakdown-bar" id="breakdownBar" role="img" aria-label="예산 항목별 비중"></div>
           <ul class="breakdown-list" id="breakdownList"></ul>
         </div>
-        <p class="calc-foot">2인 1실 기준 · 유아(만 2세 미만)는 제외 · 여행자보험·수하물·팁 등은 포함하지 않은 참고용 추정치예요.</p>
+        <p class="calc-foot">숙소는 직접 입력한 1박 요금 기준 · 유아(만 2세 미만)는 제외 · 여행자보험·수하물·팁 등은 포함하지 않은 참고용 추정치예요.</p>
       </div>
     </div>
+
+    <datalist id="fukuoka-stays">
+      <option value="JR 큐슈 호텔 블로섬 하카타 센트럴"></option>
+      <option value="니시테츠 호텔 크룸 하카타"></option>
+      <option value="호텔 닛코 후쿠오카"></option>
+      <option value="도미인 하카타 기온"></option>
+      <option value="미쓰이 가든 호텔 후쿠오카 기온"></option>
+      <option value="솔라리아 니시테츠 호텔 후쿠오카"></option>
+      <option value="산스이칸"></option>
+      <option value="유후인 바이엔"></option>
+      <option value="호테이야"></option>
+      <option value="카이 유후인"></option>
+      <option value="카메노이 벳소"></option>
+    </datalist>
   </section>
 
   <!-- 2. Airport Transfer -->
@@ -1723,8 +1809,6 @@
   });
 
   /* ================= Budget calculator ================= */
-  var HOTEL_RATES = { value: 11000, std: 18000, premium: 32000 };
-  var HOTEL_LABELS = { value: "실속 비즈니스", std: "스탠더드", premium: "프리미엄" };
   var PASS_RULES = {
     sanq2: { label: "산큐패스 2일권", adult: 8000, child: 8000, span: 2 },
     sanq3: { label: "산큐패스 3일권", adult: 10000, child: 10000, span: 3 },
@@ -1763,12 +1847,57 @@
     return ["일", "월", "화", "수", "목", "금", "토"][new Date(+p[0], +p[1] - 1, +p[2]).getDay()];
   }
 
+  var MAX_STAYS = 8;
+  function escHtml(v) {
+    return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function defaultStays() {
+    return [{ name: "JR 큐슈 호텔 블로섬 하카타 센트럴", nights: 2, price: 180000 }];
+  }
+  function clampNights(v) {
+    var n = Math.round(Number(v));
+    if (!isFinite(n)) n = 1;
+    return Math.min(MAX_NIGHTS, Math.max(1, n));
+  }
+  function clampPrice(v) {
+    var p = Math.round(Number(v));
+    if (!isFinite(p)) p = 0;
+    return Math.min(5000000, Math.max(0, p));
+  }
+  function sanitizeStays(list) {
+    if (!Array.isArray(list)) return null;
+    var out = [];
+    for (var i = 0; i < list.length && out.length < MAX_STAYS; i++) {
+      var r = list[i];
+      if (!r || typeof r !== "object") continue;
+      out.push({
+        name: typeof r.name === "string" ? r.name.slice(0, 60) : "",
+        nights: clampNights(r.nights),
+        price: clampPrice(r.price)
+      });
+    }
+    return out.length ? out : null;
+  }
+  function stayName(st, idx) {
+    var n = String(st && st.name != null ? st.name : "").trim();
+    return n || ("숙소 " + (idx + 1));
+  }
+  function staySubtotal(st) {
+    return clampNights(st.nights) * clampPrice(st.price);
+  }
+  function mapsUrl(name) {
+    var q = String(name || "").trim();
+    q = q ? (q + " 후쿠오카") : "후쿠오카 호텔";
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  }
+  var MAP_PIN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.2" fill="currentColor"/></svg>';
+
   var budgetDefaults = {
     dep: "",
     ret: "",
     adults: 2,
     children: 0,
-    hotel: "std",
+    stays: null,
     flightKRW: 250000,
     mealJPY: 6500,
     shopJPY: 15000,
@@ -1781,6 +1910,7 @@
   var initialTrip = defaultTrip();
   calcState.dep = initialTrip.dep;
   calcState.ret = initialTrip.ret;
+  calcState.stays = defaultStays();
   var dateNoteMsg = "";
 
   function validateDates() {
@@ -1816,7 +1946,7 @@
       Object.keys(budgetDefaults).forEach(function(k) {
         if (typeof saved[k] === typeof budgetDefaults[k]) calcState[k] = saved[k];
       });
-      if (!HOTEL_RATES[calcState.hotel]) calcState.hotel = "std";
+      calcState.stays = sanitizeStays(calcState.stays) || defaultStays();
       if (!PASS_RULES[calcState.pass]) calcState.pass = "sanq2";
       if (["subway", "busH", "busT", "taxi"].indexOf(calcState.transfer) === -1) calcState.transfer = "subway";
       calcState.adults = Math.min(6, Math.max(1, Math.round(calcState.adults)));
@@ -1859,8 +1989,16 @@
     var adults = s.adults;
     var children = s.children;
     var party = adults + children;
-    var rooms = Math.max(1, Math.ceil(party / 2));
-    var hotelJpy = rooms * HOTEL_RATES[s.hotel] * nights;
+    var stays = s.stays || [];
+    var lodgingKrw = 0;
+    var stayHints = [];
+    stays.forEach(function(st, i) {
+      var n = clampNights(st.nights);
+      var p = clampPrice(st.price);
+      lodgingKrw += n * p;
+      stayHints.push(stayName(st, i) + " · " + n + "박 × ₩" + fmt(p));
+    });
+    var hotelJpy = lodgingKrw / (s.rate / 100);
     var flightJpy = s.flightKRW * party / (s.rate / 100);
     var mealJpy = s.mealJPY * party * days;
     var shopJpy = s.shopJPY * party;
@@ -1888,7 +2026,7 @@
       passHint = p.label + " · 성인 ¥" + fmt(p.adult) + (children > 0 ? " · 어린이(만 6~11세) ¥" + fmt(p.child) : "");
     }
     var cats = [
-      { key: "hotel", label: "숙박", jpy: hotelJpy, hint: HOTEL_LABELS[s.hotel] + " · ¥" + fmt(HOTEL_RATES[s.hotel]) + " × " + rooms + "실 × " + nights + "박" },
+      { key: "hotel", label: "숙박", jpy: hotelJpy, krwFixed: lodgingKrw, hint: stayHints.length ? stayHints.join(" + ") : "입력한 숙소 없음" },
       { key: "flight", label: "항공", jpy: flightJpy, hint: "₩" + fmt(s.flightKRW) + " × " + party + "명 (왕복)" },
       { key: "meal", label: "식비·간식", jpy: mealJpy, hint: "¥" + fmt(s.mealJPY) + " × " + party + "명 × " + days + "일" },
       { key: "shop", label: "쇼핑·기념품", jpy: shopJpy, hint: "¥" + fmt(s.shopJPY) + " × " + party + "명" },
@@ -1898,7 +2036,7 @@
     var totalJpy = 0;
     var totalKrw = 0;
     cats.forEach(function(c) {
-      c.krw = Math.round(c.jpy * s.rate / 100);
+      c.krw = typeof c.krwFixed === "number" ? c.krwFixed : Math.round(c.jpy * s.rate / 100);
       totalJpy += c.jpy;
       totalKrw += c.krw;
     });
@@ -1906,11 +2044,92 @@
       nights: nights,
       days: days,
       party: party,
-      rooms: rooms,
       cats: cats,
       totalJpy: Math.round(totalJpy),
       totalKrw: totalKrw
     };
+  }
+
+  function stayRowHtml(st, idx, total) {
+    var name = String(st.name || "");
+    return '<div class="stay-row" data-idx="' + idx + '">' +
+      '<div class="stay-line-name">' +
+        '<input class="stay-input stay-name" type="text" list="fukuoka-stays" placeholder="숙소 이름 검색 · 입력" autocomplete="off" aria-label="숙소 이름" value="' + escHtml(name) + '">' +
+        '<a class="stay-map" href="' + escHtml(mapsUrl(name)) + '" target="_blank" rel="noopener noreferrer" aria-label="이 숙소를 구글 지도에서 찾기">' + MAP_PIN_SVG + '<span>지도</span></a>' +
+      '</div>' +
+      '<div class="stay-line-nums">' +
+        '<label class="stay-field"><span class="stay-cap">박수</span><span class="stay-box"><input class="stay-input stay-nights" type="number" inputmode="numeric" min="1" max="30" step="1" value="' + clampNights(st.nights) + '" aria-label="묵는 박수"><span class="stay-unit">박</span></span></label>' +
+        '<label class="stay-field"><span class="stay-cap">1박 요금(₩)</span><span class="stay-box"><span class="stay-unit">₩</span><input class="stay-input stay-price" type="number" inputmode="numeric" min="0" max="5000000" step="10000" value="' + clampPrice(st.price) + '" aria-label="1박 요금(원)"></span></label>' +
+        '<button type="button" class="stay-del" aria-label="이 숙소 삭제"' + (total >= 2 ? '' : ' hidden') + '>삭제</button>' +
+      '</div>' +
+      '<p class="stay-sub">소계 ₩' + fmt(staySubtotal(st)) + '</p>' +
+    '</div>';
+  }
+  function renderStays() {
+    var el = $("stayList");
+    if (!el) return;
+    el.innerHTML = calcState.stays.map(function(st, i) { return stayRowHtml(st, i, calcState.stays.length); }).join("");
+  }
+  function stayRowEl(idx) {
+    var list = $("stayList");
+    if (!list) return null;
+    var rows = list.querySelectorAll(".stay-row");
+    return rows[idx] || null;
+  }
+  function updateStayRow(idx) {
+    var st = calcState.stays[idx];
+    var row = stayRowEl(idx);
+    if (!st || !row) return;
+    var sub = row.querySelectorAll(".stay-sub")[0];
+    if (sub) sub.textContent = "소계 ₩" + fmt(staySubtotal(st));
+    var map = row.querySelectorAll(".stay-map")[0];
+    if (map) map.setAttribute("href", mapsUrl(st.name));
+    var del = row.querySelectorAll(".stay-del")[0];
+    if (del) del.hidden = calcState.stays.length < 2;
+  }
+  function updateStayBadge(tripNights) {
+    var assigned = 0;
+    calcState.stays.forEach(function(st) { assigned += clampNights(st.nights); });
+    var el = $("stayBadge");
+    if (!el) return;
+    var cls = "stay-badge", txt;
+    if (assigned === tripNights) {
+      txt = "총 " + tripNights + "박 중 " + assigned + "박 배정 완료";
+    } else if (assigned < tripNights) {
+      txt = "총 " + tripNights + "박 중 " + assigned + "박 배정 · " + (tripNights - assigned) + "박 남음";
+      cls += " is-off";
+    } else {
+      txt = "총 " + tripNights + "박 중 " + assigned + "박 배정 · " + (assigned - tripNights) + "박 초과";
+      cls += " is-over";
+    }
+    el.setAttribute("class", cls);
+    el.textContent = txt;
+  }
+  function syncStaysUI(r) {
+    calcState.stays.forEach(function(st, i) {
+      var row = stayRowEl(i);
+      if (!row) return;
+      var sub = row.querySelectorAll(".stay-sub")[0];
+      if (sub) sub.textContent = "소계 ₩" + fmt(staySubtotal(st));
+      var map = row.querySelectorAll(".stay-map")[0];
+      if (map) map.setAttribute("href", mapsUrl(st.name));
+      var del = row.querySelectorAll(".stay-del")[0];
+      if (del) del.hidden = calcState.stays.length < 2;
+      var nameIn = row.querySelectorAll(".stay-name")[0];
+      if (nameIn && document.activeElement !== nameIn && nameIn.value !== st.name) nameIn.value = st.name;
+      var nightsIn = row.querySelectorAll(".stay-nights")[0];
+      if (nightsIn && document.activeElement !== nightsIn && nightsIn.value !== String(st.nights)) nightsIn.value = String(st.nights);
+      var priceIn = row.querySelectorAll(".stay-price")[0];
+      if (priceIn && document.activeElement !== priceIn && priceIn.value !== String(st.price)) priceIn.value = String(st.price);
+    });
+    updateStayBadge(r.nights);
+  }
+  function hasMitsuiStay(stays) {
+    for (var i = 0; i < stays.length; i++) {
+      var n = String(stays[i].name || "").toLowerCase();
+      if (n.indexOf("미쓰이") !== -1 || n.indexOf("mitsui") !== -1) return true;
+    }
+    return false;
   }
 
   function fillRange(input) {
@@ -1939,7 +2158,7 @@
     var hintEl = $("dateHint");
     hintEl.textContent = dateNoteMsg;
     hintEl.hidden = !dateNoteMsg;
-    $("mitsuiWarn").hidden = !(s.dep <= MITSUI_CLOSED.end && s.ret >= MITSUI_CLOSED.start);
+    $("mitsuiWarn").hidden = !(s.dep <= MITSUI_CLOSED.end && s.ret >= MITSUI_CLOSED.start && hasMitsuiStay(s.stays));
 
     $("totalLabel").textContent = planLabel + " · " + partyParts.join(" · ") + " 총예산";
     $("totalKrw").textContent = fmt(r.totalKrw);
@@ -1956,7 +2175,7 @@
     $("breakdownList").innerHTML = r.cats.map(function(c) {
       return '<li class="bd-row">' +
         '<span class="bd-dot seg-' + c.key + '" aria-hidden="true"></span>' +
-        '<span class="bd-main"><span class="bd-name">' + c.label + '</span><span class="bd-hint">' + c.hint + '</span></span>' +
+        '<span class="bd-main"><span class="bd-name">' + c.label + '</span><span class="bd-hint">' + escHtml(c.hint) + '</span></span>' +
         '<span class="bd-amt"><span class="bd-krw">₩' + fmt(c.krw) + '</span><span class="bd-jpy">¥' + fmt(c.jpy) + '</span></span>' +
       '</li>';
     }).join("");
@@ -1996,7 +2215,7 @@
     passFit.hidden = !s.passOn;
     passFit.textContent = s.passOn ? passFitNote(r.days, s.pass) : "";
 
-    syncChips("hotelChips", "hotel", s.hotel);
+    syncStaysUI(r);
     syncChips("transferChips", "transfer", s.transfer);
     syncChips("passChips", "pass", s.pass);
   }
@@ -2020,9 +2239,77 @@
   }
   $("departureInput").addEventListener("change", function() { onDateChange("dep"); });
   $("returnInput").addEventListener("change", function() { onDateChange("ret"); });
-  bindChips("hotelChips", "hotel", function(v) {
-    if (!HOTEL_RATES[v]) return;
-    calcState.hotel = v; applyBudgetChange();
+  function stayIdxFromEvent(ev) {
+    var t = ev && ev.target;
+    var row = t && t.closest ? t.closest(".stay-row") : null;
+    return row ? Number(row.getAttribute("data-idx")) : -1;
+  }
+  var stayListEl = $("stayList");
+  if (stayListEl) {
+    stayListEl.addEventListener("input", function(ev) {
+      var t = ev.target || {};
+      var idx = stayIdxFromEvent(ev);
+      var st = calcState.stays[idx];
+      if (!st) return;
+      var cls = String(t.getAttribute ? (t.getAttribute("class") || "") : "");
+      if (cls.indexOf("stay-name") !== -1) {
+        st.name = String(t.value || "").slice(0, 60);
+        updateStayRow(idx);
+        applyBudgetChange();
+      } else if (cls.indexOf("stay-nights") !== -1) {
+        if (t.value === "" || !isFinite(Number(t.value))) return;
+        st.nights = clampNights(t.value);
+        updateStayRow(idx);
+        applyBudgetChange();
+      } else if (cls.indexOf("stay-price") !== -1) {
+        if (t.value === "" || !isFinite(Number(t.value))) return;
+        st.price = clampPrice(t.value);
+        updateStayRow(idx);
+        applyBudgetChange();
+      }
+    });
+    stayListEl.addEventListener("change", function(ev) {
+      var t = ev.target || {};
+      var idx = stayIdxFromEvent(ev);
+      var st = calcState.stays[idx];
+      if (!st) return;
+      var cls = String(t.getAttribute ? (t.getAttribute("class") || "") : "");
+      if (cls.indexOf("stay-nights") !== -1) {
+        var n = (t.value === "" || !isFinite(Number(t.value))) ? st.nights : clampNights(t.value);
+        st.nights = n;
+        if (t.value !== String(n)) t.value = String(n);
+        updateStayRow(idx);
+        applyBudgetChange();
+      } else if (cls.indexOf("stay-price") !== -1) {
+        var p = (t.value === "" || !isFinite(Number(t.value))) ? st.price : clampPrice(t.value);
+        st.price = p;
+        if (t.value !== String(p)) t.value = String(p);
+        updateStayRow(idx);
+        applyBudgetChange();
+      }
+    });
+    stayListEl.addEventListener("click", function(ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest(".stay-del") : null;
+      if (!btn || calcState.stays.length <= 1) return;
+      var idx = stayIdxFromEvent(ev);
+      if (idx < 0) return;
+      calcState.stays.splice(idx, 1);
+      renderStays();
+      applyBudgetChange();
+    });
+  }
+  $("stayAdd").addEventListener("click", function() {
+    if (calcState.stays.length >= MAX_STAYS) return;
+    var tripNights = computeBudget(calcState).nights;
+    var assigned = 0;
+    calcState.stays.forEach(function(st) { assigned += clampNights(st.nights); });
+    var remain = tripNights - assigned;
+    calcState.stays.push({ name: "", nights: remain > 0 ? remain : 1, price: 0 });
+    renderStays();
+    applyBudgetChange();
+    var inputs = $("stayList").querySelectorAll(".stay-name");
+    var last = inputs[inputs.length - 1];
+    if (last && typeof last.focus === "function") { try { last.focus(); } catch (e) {} }
   });
   bindChips("transferChips", "transfer", function(v) {
     if (["subway", "busH", "busT", "taxi"].indexOf(v) === -1) return;
@@ -2072,7 +2359,12 @@
     var planLabel = r.nights + "박 " + r.days + "일";
     var dateRange = fmtDateDot(s.dep) + " ~ " + fmtDateDot(s.ret);
     var party = "성인 " + s.adults + "명" + (s.children > 0 ? " · 어린이 " + s.children + "명" : "");
-    return "후쿠오카 " + dateRange + " (" + planLabel + ") · " + party + " · " + HOTEL_LABELS[s.hotel] + " 숙소 기준\n" +
+    var stayParts = (s.stays || []).map(function(st, i) {
+      var n = clampNights(st.nights);
+      return stayName(st, i) + "(" + n + "박 ₩" + fmt(n * clampPrice(st.price)) + ")";
+    });
+    return "후쿠오카 " + dateRange + " (" + planLabel + ") · " + party + "\n" +
+      "숙소: " + (stayParts.length ? stayParts.join(" + ") : "미입력") + "\n" +
       "총예산 ₩" + fmt(r.totalKrw) + " (¥" + fmt(r.totalJpy) + ") · 1인당 ₩" + fmt(r.totalKrw / r.party) + " (¥" + fmt(r.totalJpy / r.party) + ")\n" +
       "※ 환율·항공권·숙소 요금은 편집 가능한 참고용 추정치예요.\n" +
       "예산 계산기 직접 해보기 → " + SITE_URL;
@@ -2196,6 +2488,7 @@
   renderPass();
   renderHotels();
   applyAirportFilter();
+  renderStays();
   renderBudget();
 })();
 </script>
