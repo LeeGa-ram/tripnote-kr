@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://leega-ram.github.io/fukuoka-guide/sitemap.xml

@@ -8,6 +8,23 @@
 <meta name="theme-color" content="#0E1322" media="(prefers-color-scheme: dark)">
 <title>후쿠오카 숙소·패스 비교｜공항 이동·2박3일 총예산 계산 (2026.12)</title>
 <meta name="description" content="후쿠오카 공항에서 하카타·텐진 이동법, 2박3일·3박4일 총예산 계산기, 산큐패스·JR 북큐슈 패스 비교, 하카타·기온·텐진 대표 숙소 6곳을 2026년 12월 기준으로 한눈에 정리했어요.">
+  <link rel="canonical" href="https://leega-ram.github.io/fukuoka-guide/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="후쿠오카 숙소·패스 비교">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="후쿠오카 숙소·패스 비교｜공항 이동·2박3일 총예산 계산 (2026.12)">
+  <meta property="og:description" content="후쿠오카 공항 이동법, 2박3일·3박4일 총예산 계산기, 산큐패스·JR 북큐슈 패스 비교, 하카타·기온·텐진 숙소 6곳과 유후인 료칸 5곳을 한눈에 정리했어요.">
+  <meta property="og:url" content="https://leega-ram.github.io/fukuoka-guide/">
+  <meta property="og:image" content="https://leega-ram.github.io/fukuoka-guide/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="후쿠오카 여행 예산·숙소·교통패스 비교 가이드">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="후쿠오카 숙소·패스 비교｜공항 이동·2박3일 총예산 계산 (2026.12)">
+  <meta name="twitter:description" content="공항 이동, 2박3일·3박4일 총예산 계산기, 산큐패스 vs JR 북큐슈 레일패스, 하카타·기온·텐진 숙소 6곳, 유후인 료칸 5곳을 한 페이지에.">
+  <meta name="twitter:image" content="https://leega-ram.github.io/fukuoka-guide/og-image.png">
+  <meta name="twitter:image:alt" content="후쿠오카 여행 예산·숙소·교통패스 비교 가이드">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -139,6 +156,14 @@
   }
   .disclosure strong { color: var(--text); font-weight: 700; letter-spacing: -0.015em; }
   .disclosure p { margin: 1px 0 0; }
+
+  /* Affiliate CTA buttons */
+  .cta-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; padding: 8px 14px; border-radius: 12px; background: var(--key); color: var(--on-key); font-size: 13px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; text-align: center; text-decoration: none; transition: transform 120ms ease-out; }
+  .cta-btn:active { transform: scale(.97); }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .cta-row .cta-btn { flex: 1 1 160px; }
+  .hotel-cta .cta-btn, .ryokan-card .cta-btn { width: 100%; }
+  .cta-note { margin: 0; padding-top: 4px; font-size: 11.5px; line-height: 1.5; letter-spacing: -0.005em; color: var(--quiet); }
 
   /* Hero */
   .hero {
@@ -531,6 +556,12 @@
   .total-jpy, .total-per { opacity: .93; }
   .total-sub strong { font-size: 18px; font-weight: 700; letter-spacing: -0.015em; font-variant-numeric: tabular-nums lining-nums; }
   .total-sub small { font-size: 12px; opacity: .82; }
+  .share-btn { margin-top: 13px; width: 100%; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--on-key); background: transparent; color: var(--on-key); font-family: var(--font-sans); font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; transition: transform 120ms ease-out, background 140ms ease-out; }
+  .share-btn:active { transform: scale(.98); background: rgba(127, 127, 127, .16); }
+  .share-toast { margin: 8px 0 0; font-size: 12px; line-height: 1.5; text-align: center; opacity: .9; }
+  .share-fallback { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .share-hint { margin: 0; font-size: 12px; line-height: 1.5; opacity: .92; }
+  .share-text { width: 100%; min-height: 96px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text); font-family: var(--font-sans); font-size: 13px; line-height: 1.55; letter-spacing: -0.008em; resize: none; -webkit-user-select: text; user-select: text; }
 
   .breakdown { border-radius: 18px; padding: 14px 14px 6px; background: var(--fill); }
   .breakdown-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--fill-2); }
@@ -727,9 +758,9 @@
 <body>
 <div class="page">
 
-  <div class="disclosure">
+  <div class="disclosure" role="note" aria-label="광고·제휴 안내">
     <strong>광고·제휴 안내</strong>
-    <p>이 페이지는 제휴 마케팅 활동의 일환으로, 링크를 통해 예약이 완료되면 일정액의 수수료를 제공받습니다.</p>
+    <p>이 페이지의 일부 링크는 마이리얼트립 마케팅 파트너 활동의 일환으로, 예약·구매 시 일정액의 수수료를 제공받습니다. 상품 가격·운영 정보는 예약 시점에 마이리얼트립에서 최신 내용을 확인해 주세요.</p>
   </div>
 
   <header class="hero">
@@ -961,6 +992,12 @@
             <span class="total-jpy">엔화 환산 <strong class="num" id="totalJpy">¥0</strong></span>
             <span class="total-per">1인당 <strong class="num" id="perPersonKrw">₩0</strong> <small class="num" id="perPersonJpy">(¥0)</small></span>
           </div>
+          <button type="button" class="share-btn" id="shareBudget">내 예산 결과 공유하기</button>
+          <p class="share-toast" id="shareToast" role="status" aria-live="polite" hidden></p>
+          <div class="share-fallback" id="shareFallback" hidden>
+            <p class="share-hint" id="shareHint">아래 내용을 길게 눌러 복사해 카톡에 붙여넣어 보세요.</p>
+            <textarea class="share-text" id="shareText" readonly rows="4" aria-label="공유할 예산 요약"></textarea>
+          </div>
         </div>
         <div class="breakdown">
           <div class="breakdown-bar" id="breakdownBar" role="img" aria-label="예산 항목별 비중"></div>
@@ -1138,6 +1175,11 @@
             </tbody>
           </table>
         </div>
+        <div class="cta-row" aria-label="마이리얼트립 패스·버스 예약 링크">
+          <a class="cta-btn" href="https://myrealt.rip/1MMPR69" target="_blank" rel="sponsored noopener noreferrer">산큐패스 최저가 확인 →</a>
+          <a class="cta-btn" href="https://myrealt.rip/1MMNMcd" target="_blank" rel="sponsored noopener noreferrer">JR 북큐슈 레일패스 확인 →</a>
+          <a class="cta-btn" href="https://myrealt.rip/1MMPe10" target="_blank" rel="sponsored noopener noreferrer">유후인 1일 버스투어 보기 →</a>
+        </div>
       </div>
     </div>
   </section>
@@ -1207,6 +1249,7 @@
           <div><dt>식사</dt><dd>조·석식 <strong>뷔페</strong> (가이세키 아님)</dd></div>
         </dl>
         <p class="ryokan-note">역에서 걸어갈 수 있어 교통비를 아끼기 좋아요. 일행끼리 따로 탕을 쓰고 싶다면 전세탕이 있는 다른 료칸을 보세요.</p>
+        <a class="cta-btn" href="https://myrealt.rip/1MMQgc7" target="_blank" rel="sponsored noopener noreferrer">마이리얼트립 최저가 확인 →</a>
       </article>
 
       <article class="ryokan-card">
@@ -1219,6 +1262,7 @@
           <div><dt>식사</dt><dd>개별실 <strong>창작 가이세키</strong></dd></div>
         </dl>
         <p class="ryokan-note">전세탕이 무료·예약 불필요라 아이 동반 가족이 쓰기 편해요. 역에서 택시로 5분 거리라 짐이 많으면 택시비를 예상해 두세요.</p>
+        <a class="cta-btn" href="https://myrealt.rip/1MMRA06" target="_blank" rel="sponsored noopener noreferrer">마이리얼트립 최저가 확인 →</a>
       </article>
 
       <article class="ryokan-card">
@@ -1230,6 +1274,7 @@
           <div><dt>온천</dt><dd>13실 중 별채 <strong>11실 노천탕</strong> 딸림 · 무료 전세탕 2곳 (1회 40분 · 15~23시 / 6~9시)</dd></div>
         </dl>
         <p class="ryokan-note">도보 21분이라 짐이 있으면 무료 송영을 부르는 게 편해요. 송영은 유후인역·버스센터에 도착한 뒤 전화로 요청하면 돼요.</p>
+        <a class="cta-btn" href="https://myrealt.rip/1MMRM60" target="_blank" rel="sponsored noopener noreferrer">마이리얼트립 최저가 확인 →</a>
       </article>
 
       <article class="ryokan-card">
@@ -1242,6 +1287,7 @@
           <div><dt>식사</dt><dd>반개별실 <strong>가이세키</strong> (17:30 / 19:30 선택)</dd></div>
         </dl>
         <p class="ryokan-note">무료 송영은 좌석이 한정돼 있어 미리 예약해야 해요. 저녁 식사 시간도 두 타임 중 고를 수 있으니 예약할 때 정해 두세요.</p>
+        <a class="cta-btn" href="https://myrealt.rip/1MMRd71" target="_blank" rel="sponsored noopener noreferrer">마이리얼트립 최저가 확인 →</a>
       </article>
 
       <article class="ryokan-card">
@@ -1253,6 +1299,7 @@
           <div><dt>온천</dt><dd>17실 (별채 8실 노천탕) · <strong>대욕장·노천탕 15시~익일 11시</strong></dd></div>
         </dl>
         <p class="ryokan-note">긴린코 호수 산책이 목적이면 최적이에요. 송영이 10~16시뿐이라 도착 시간을 그 안에 맞춰야 해요.</p>
+        <p class="cta-note">마이리얼트립에서는 판매 상품을 찾지 못한 숙소예요 (2026.12 기준). 공식 사이트나 다른 예약 채널에서 확인해 주세요.</p>
       </article>
     </div>
 
@@ -1352,6 +1399,23 @@
   if (currentParty !== "adult" && currentParty !== "family") currentParty = "adult";
   if (["all", "hakata", "gion", "tenjin"].indexOf(currentArea) === -1) currentArea = "all";
 
+  var PASS_LINKS = {
+    sanq: { label: "산큐패스 최저가 확인", url: "https://myrealt.rip/1MMPR69" },
+    jr: { label: "JR 북큐슈 레일패스 확인", url: "https://myrealt.rip/1MMNMcd" },
+    tour: { label: "유후인 1일 버스투어 보기", url: "https://myrealt.rip/1MMPe10" }
+  };
+  function passCtaKeys(route, party) {
+    if (route === "jr_multi") return ["jr", "sanq"];
+    if (route === "bus_multi") return ["sanq", "jr"];
+    return party === "family" ? ["tour", "jr"] : ["tour", "sanq"];
+  }
+  function passCtaHtml(route, party) {
+    return '<div class="cta-row">' + passCtaKeys(route, party).map(function(k) {
+      var p = PASS_LINKS[k];
+      return '<a class="cta-btn" href="' + p.url + '" target="_blank" rel="sponsored noopener noreferrer">' + p.label + ' →</a>';
+    }).join("") + '</div>';
+  }
+
   function renderPass() {
     var d = passData[currentRoute][currentParty];
     var el = $("passResult");
@@ -1360,7 +1424,8 @@
       '<p class="result-title">' + d.title + '</p>' +
       '<p class="result-price">' + d.price + '<span class="unit">' + d.unit + '</span></p>' +
       '<p class="result-desc">' + d.desc + '</p>' +
-      '<p class="result-tip">' + d.tip + '</p>';
+      '<p class="result-tip">' + d.tip + '</p>' +
+      passCtaHtml(currentRoute, currentParty);
   }
 
   var hotels = [
@@ -1376,7 +1441,8 @@
         { t: "객실", v: "19~25㎡" }
       ],
       note: "유후인·신칸센 아침 일찍 출발할 때 최적. 대욕장은 없지만 역 직결급 접근성.",
-      alert: ""
+      alert: "",
+      link: "https://myrealt.rip/1MMPg10"
     },
     {
       area: "hakata",
@@ -1390,7 +1456,8 @@
         { t: "객실", v: "더블 14.6㎡ · 트윈 20.7㎡" }
       ],
       note: "고속버스 출발과 온천 피로 회복을 동시에 챙기기 좋아요. 더블은 14.6㎡로 짐이 많으면 트윈(20.7㎡)을 권장해요.",
-      alert: ""
+      alert: "",
+      link: "https://myrealt.rip/1MMPs89"
     },
     {
       area: "hakata",
@@ -1399,7 +1466,8 @@
       meta: "하카타구치 도보 3분(지하도 연결) · 공항 지하철 5분 · 360실",
       facts: [],
       note: "비 오는 날에도 지하도로 역 이동 가능. 2025년 9월 일부 트윈 객실 개편.",
-      alert: ""
+      alert: "",
+      link: "https://myrealt.rip/1MMQI5b"
     },
     {
       area: "gion",
@@ -1413,7 +1481,8 @@
         { t: "야식", v: "무료 소바 21:30~23:00" }
       ],
       note: "2026년 4월 1일 리뉴얼 오픈. 야식 소바가 무료라 저녁을 가볍게 먹은 날에도 든든해요.",
-      alert: ""
+      alert: "",
+      link: "https://myrealt.rip/1MMPzc8"
     },
     {
       area: "gion",
@@ -1426,7 +1495,8 @@
         { t: "조식", v: "라이브 키친 뷔페 07:00~10:30 · 투숙객 <strong>2,860엔</strong>" }
       ],
       note: "하카타와 캐널시티·나카스 사이 중간 거점. 라이브 키친 조식 인기가 높아요.",
-      alert: "2027.1.10~15 법정 설비 점검 휴관 · 1/10 체크아웃 후 짐 보관 불가"
+      alert: "2027.1.10~15 법정 설비 점검 휴관 · 1/10 체크아웃 후 짐 보관 불가",
+      link: "https://myrealt.rip/1MMNq27"
     },
     {
       area: "tenjin",
@@ -1440,7 +1510,8 @@
         { t: "객실", v: "더블 22㎡ · 모더레이트 트윈 28.4㎡" }
       ],
       note: "공항에서 11분. 백화점·쇼핑·야타이 중심 여행에 최적.",
-      alert: ""
+      alert: "",
+      link: "https://myrealt.rip/1MMQD47"
     }
   ];
 
@@ -1459,7 +1530,7 @@
         factsHtml +
         '<p class="hotel-note">' + h.note + '</p>' +
         (h.alert ? '<span class="tag red">' + h.alert + '</span>' : '') +
-      
+        (h.link ? '<div class="hotel-cta"><a class="cta-btn" href="' + h.link + '" target="_blank" rel="sponsored noopener noreferrer">마이리얼트립 최저가 확인 →</a></div>' : '') +
         '</article>';
     }).join("");
   }
@@ -1753,6 +1824,103 @@
     calcState.passOn = !calcState.passOn;
     applyBudgetChange();
   });
+
+  /* ================= Share budget result ================= */
+  var SITE_URL = "https://leega-ram.github.io/fukuoka-guide/";
+  var shareToastTimer = null;
+  function budgetShareText() {
+    var s = calcState;
+    var r = computeBudget(s);
+    var planLabel = s.plan === "2n3d" ? "2박 3일" : "3박 4일";
+    var party = "성인 " + s.adults + "명" + (s.children > 0 ? " · 어린이 " + s.children + "명" : "");
+    return "후쿠오카 " + planLabel + " · " + party + " · " + HOTEL_LABELS[s.hotel] + " 숙소 기준\n" +
+      "총예산 ₩" + fmt(r.totalKrw) + " (¥" + fmt(r.totalJpy) + ") · 1인당 ₩" + fmt(r.totalKrw / r.party) + " (¥" + fmt(r.totalJpy / r.party) + ")\n" +
+      "※ 환율·항공권·숙소 요금은 편집 가능한 참고용 추정치예요.\n" +
+      "예산 계산기 직접 해보기 → " + SITE_URL;
+  }
+  function showShareToast(msg) {
+    var toast = $("shareToast");
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.hidden = false;
+    if (typeof setTimeout === "function") {
+      try { clearTimeout(shareToastTimer); } catch (e) {}
+      shareToastTimer = setTimeout(function() { toast.hidden = true; }, 3500);
+    }
+  }
+  function legacyCopyShare(text) {
+    try {
+      if (document.createElement && document.body && document.body.appendChild) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        if (ta.select) ta.select();
+        var ok = false;
+        try { ok = !!(document.execCommand && document.execCommand("copy")); } catch (e) {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+    } catch (e) {}
+    return false;
+  }
+  function showShareFallback(text, copied) {
+    var box = $("shareFallback");
+    var ta = $("shareText");
+    var hint = $("shareHint");
+    if (box) box.hidden = false;
+    if (ta) ta.value = text;
+    if (hint) hint.textContent = copied
+      ? "복사가 안 되면 아래 내용을 길게 눌러 직접 복사해 보세요."
+      : "아래 내용을 길게 눌러 복사해 카톡에 붙여넣어 보세요.";
+    if (ta && ta.focus) { try { ta.focus(); if (ta.select) ta.select(); } catch (e) {} }
+  }
+  function copyShareText(text) {
+    if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        var p = navigator.clipboard.writeText(text);
+        if (p && p.then) {
+          p.then(function() {
+            showShareToast("복사했어요! 카톡에 붙여넣어 보세요");
+            showShareFallback(text, true);
+          }, function() {
+            var ok = legacyCopyShare(text);
+            showShareToast(ok ? "복사했어요! 카톡에 붙여넣어 보세요" : "아래 내용을 길게 눌러 복사해 주세요");
+            showShareFallback(text, ok);
+          });
+        } else {
+          showShareToast("복사했어요! 카톡에 붙여넣어 보세요");
+          showShareFallback(text, true);
+        }
+        return;
+      } catch (e) {}
+    }
+    var ok = legacyCopyShare(text);
+    showShareToast(ok ? "복사했어요! 카톡에 붙여넣어 보세요" : "아래 내용을 길게 눌러 복사해 주세요");
+    showShareFallback(text, ok);
+  }
+  var shareBtn = $("shareBudget");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", function() {
+      var text = budgetShareText();
+      shareBtn.dataset.shareText = text;
+      if (typeof navigator !== "undefined" && navigator.share) {
+        try {
+          var res = navigator.share({ title: "후쿠오카 여행 예산 계산", text: text });
+          if (res && res.then) {
+            res.then(function() { showShareToast("공유했어요!"); }, function(err) {
+              if (err && err.name === "AbortError") return;
+              copyShareText(text);
+            });
+          }
+          return;
+        } catch (e) {}
+      }
+      copyShareText(text);
+    });
+  }
 
   /* ================= Quick nav active state ================= */
   var navLinks = document.querySelectorAll(".qn-link");
