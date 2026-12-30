@@ -11,7 +11,7 @@
 - **광고·제휴 안내 (공정위 대가성 문구)**: 페이지 상단에 확정 문구로 표기합니다 — "이 페이지의 일부 링크는 마이리얼트립 마케팅 파트너 활동의 일환으로, 예약·구매 시 일정액의 수수료를 제공받습니다." 모든 제휴 링크는 `target="_blank" rel="sponsored noopener noreferrer"` 속성을 사용합니다.
 - **SEO·소셜 공유**: `canonical`, `meta description`, Open Graph(`og:title`·`og:description`·`og:url`·`og:image` 1200×630), `twitter:card=summary_large_image`, `robots.txt`, `sitemap.xml`, `og-image.png` 포함.
 
-순수 HTML/CSS/JS 단일 파일(`index.html`)로, GitHub Pages에서 별도 빌드 없이 서빙됩니다. 타이포그래피는 Pretendard(본문·제목·숫자·가격, tabular-nums), Hahmlet(한자 스탬프·강조) 웹폰트를 불러오며, 라이트/다크 모드를 지원합니다.
+순수 HTML/CSS/JS 단일 파일(`index.html`)로, GitHub Pages에서 별도 빌드 없이 서빙됩니다. 타이포그래피는 Pretendard(본문·제목·숫자·가격, tabular-nums), Hahmlet(스탬프·섹션 번호·강조) 웹폰트를 불러오며, 라이트/다크 모드를 지원합니다. 페이지에는 한자·가나가 전혀 쓰이지 않습니다(섹션 표식은 01~06 숫자, 히어로 스탬프는 '후쿠오카').
 
 ## 파일 구성
 

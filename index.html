@@ -194,20 +194,21 @@
   }
   .hanko {
     display: inline-flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 1px;
     font-family: var(--font-serif);
     font-weight: 600;
-    font-size: 15px;
-    letter-spacing: .14em;
-    line-height: 1;
+    font-size: 12.5px;
+    letter-spacing: .1em;
+    line-height: 1.12;
     color: #F6C79B;
     border: 1.5px solid rgba(246, 199, 155, .65);
     border-radius: 8px;
-    padding: 9px 6px 6px 9px;
-    writing-mode: vertical-rl;
-    text-orientation: upright;
+    padding: 7px 5px 6px 7px;
   }
+  .hanko span { display: block; }
   .hero h1 {
     margin: 0;
     font-family: var(--font-sans);
@@ -304,7 +305,9 @@
   .qn-link b {
     font-family: var(--font-serif);
     font-weight: 600;
-    font-size: 13px;
+    font-size: 11.5px;
+    letter-spacing: .02em;
+    font-variant-numeric: tabular-nums lining-nums;
     color: var(--terracotta);
     transition: color 150ms ease-out;
   }
@@ -329,7 +332,7 @@
   }
   .section { scroll-margin-top: 78px; min-width: 0; }
   .sec-head { display: flex; align-items: flex-start; gap: 11px; min-width: 0; }
-  .sec-kanji {
+  .sec-num {
     flex: 0 0 auto;
     width: 42px;
     height: 42px;
@@ -341,9 +344,10 @@
     color: var(--accent-text);
     font-family: var(--font-serif);
     font-weight: 600;
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1;
-    letter-spacing: 0;
+    letter-spacing: .02em;
+    font-variant-numeric: tabular-nums lining-nums;
   }
   .sec-head-text { min-width: 0; }
   .card h2 {
@@ -707,7 +711,6 @@
   .tank-icon { flex: 0 0 auto; width: 28px; height: 28px; color: var(--terracotta); }
   .tank-icon svg { width: 100%; height: 100%; display: block; }
   .tank-item h3 { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.32; letter-spacing: -0.028em; }
-  .tank-item h3 small { display: inline; margin-left: 4px; font-size: 11.5px; font-weight: 500; color: var(--quiet); }
   .tank-item p { margin: 0; padding-left: 36px; font-size: 12.5px; line-height: 1.62; letter-spacing: -0.005em; color: var(--quiet); }
   .ryokan-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
   @media (min-width: 760px) { .ryokan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -765,7 +768,7 @@
 
   <header class="hero">
     <div class="hero-copy">
-      <span class="hanko" aria-hidden="true">福岡</span>
+      <span class="hanko" aria-hidden="true"><span>후쿠</span><span>오카</span></span>
       <h1>후쿠오카 여행,<br><em>예산과 동선</em>을 한눈에</h1>
       <p class="hero-lead">2026년 12월 공식 안내 기준. 공항에서 하카타·텐진까지 가는 법, 2박3일·3박4일 총예산, 교통패스 비교, 거점별 숙소 6곳을 한 페이지에 정리했어요.</p>
       <ul class="hero-stats" aria-label="핵심 요약">
@@ -870,18 +873,18 @@
 
   <nav class="quicknav" aria-label="섹션 바로가기">
     <div class="quicknav-track">
-      <a class="qn-link" href="#budget" data-target="budget"><b>予算</b>예산</a>
-      <a class="qn-link" href="#airport" data-target="airport"><b>空港</b>공항 이동</a>
-      <a class="qn-link" href="#passes" data-target="passes"><b>交通</b>교통패스</a>
-      <a class="qn-link" href="#hotels" data-target="hotels"><b>宿</b>숙소</a>
-      <a class="qn-link" href="#yufuin" data-target="yufuin"><b>温泉</b>유후인</a>
+      <a class="qn-link" href="#budget" data-target="budget"><b>01</b>예산</a>
+      <a class="qn-link" href="#airport" data-target="airport"><b>02</b>공항 이동</a>
+      <a class="qn-link" href="#passes" data-target="passes"><b>03</b>교통패스</a>
+      <a class="qn-link" href="#hotels" data-target="hotels"><b>04</b>숙소</a>
+      <a class="qn-link" href="#yufuin" data-target="yufuin"><b>05</b>유후인</a>
     </div>
   </nav>
 
   <!-- 1. Budget Calculator -->
   <section class="section card" id="budget" aria-labelledby="budgetTitle">
     <div class="sec-head">
-      <span class="sec-kanji" aria-hidden="true">予算</span>
+      <span class="sec-num" aria-hidden="true">01</span>
       <div class="sec-head-text">
         <h2 id="budgetTitle">2박3일 · 3박4일 총예산 계산기</h2>
         <p class="sub">기간·인원·숙소 등급만 고르면 항공·숙박·식비·쇼핑·공항 이동·교통패스를 합산해 원화와 엔화로 바로 보여 드려요.</p>
@@ -1011,7 +1014,7 @@
   <!-- 2. Airport Transfer -->
   <section class="section card" id="airport" aria-labelledby="airportTitle">
     <div class="sec-head">
-      <span class="sec-kanji" aria-hidden="true">空港</span>
+      <span class="sec-num" aria-hidden="true">02</span>
       <div class="sec-head-text">
         <h2 id="airportTitle">공항 → 하카타 · 텐진 이동법 비교</h2>
         <p class="sub">2026년 12월 기준 · 후쿠오카 공항 국제선 터미널 도착 기준</p>
@@ -1112,7 +1115,7 @@
   <!-- 3. Pass Finder + Comparison Table -->
   <section class="section card" id="passes" aria-labelledby="passesTitle">
     <div class="sec-head">
-      <span class="sec-kanji" aria-hidden="true">交通</span>
+      <span class="sec-num" aria-hidden="true">03</span>
       <div class="sec-head-text">
         <h2 id="passesTitle">교통패스, 내 일정엔 뭐가 유리할까?</h2>
         <p class="sub">동선과 구성을 고르면 가장 저렴한 조합을 바로 계산해 드려요. 2026년 12월 공식 안내 기준.</p>
@@ -1187,7 +1190,7 @@
   <!-- 4. Hotel Comparison -->
   <section class="section card" id="hotels" aria-labelledby="hotelsTitle">
     <div class="sec-head">
-      <span class="sec-kanji" aria-hidden="true">宿</span>
+      <span class="sec-num" aria-hidden="true">04</span>
       <div class="sec-head-text">
         <h2 id="hotelsTitle">거점별 대표 숙소 비교</h2>
         <p class="sub">역 출구·공항 이동·대욕장 여부를 먼저 맞춰 보세요. 실제 가격은 날짜별 확인이 필요합니다.</p>
@@ -1207,7 +1210,7 @@
   <!-- 5. Yufuin Ryokan & Onsen Guide -->
   <section class="section card" id="yufuin" aria-labelledby="yufuinTitle">
     <div class="sec-head">
-      <span class="sec-kanji" aria-hidden="true">温泉</span>
+      <span class="sec-num" aria-hidden="true">05</span>
       <div class="sec-head-text">
         <h2 id="yufuinTitle">유후인 료칸 · 온천 가이드</h2>
         <p class="sub">2026년 12월 공개 정보 기준 · 1박 2식(2인 1실) 1인 참고가. 주말·성수기는 1.5~2배 오르고 입욕세는 별도예요.</p>
@@ -1218,21 +1221,21 @@
       <div class="tank-item">
         <div class="tank-top">
           <span class="tank-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h22v5a5 5 0 0 1-5 5h-12a5 5 0 0 1-5-5z"/><path d="M11 12c-1.6-2 1.6-3 0-5"/><path d="M16 12c-1.6-2 1.6-3 0-5"/><path d="M21 12c-1.6-2 1.6-3 0-5"/></svg></span>
-          <h3>대욕장 <small>大浴場</small></h3>
+          <h3>대욕장</h3>
         </div>
         <p>숙소 손님 모두가 쓰는 대형 공용 탕. 보통 남녀가 분리돼 있어요.</p>
       </div>
       <div class="tank-item">
         <div class="tank-top">
           <span class="tank-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="14" width="18" height="13" rx="3"/><path d="M11 14v-3a5 5 0 0 1 10 0v3"/><circle cx="16" cy="20.5" r="1.6"/><path d="M16 22v2.2"/></svg></span>
-          <h3>전세탕·가족탕 <small>貸切風呂·家族風呂</small></h3>
+          <h3>전세탕·가족탕</h3>
         </div>
         <p>일행끼리 문을 잠그고 쓰는 탕. 무료인 곳도 많아요.</p>
       </div>
       <div class="tank-item">
         <div class="tank-top">
           <span class="tank-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21h20v3a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path d="M9 21l2-5h10l2 5"/><path d="M13 12c-1.4-1.8 1.4-3 0-5"/><path d="M19 12c-1.4-1.8 1.4-3 0-5"/></svg></span>
-          <h3>객실 노천탕 <small>客室露天風呂</small></h3>
+          <h3>객실 노천탕</h3>
         </div>
         <p>내 방에 딸린 전용 노천탕. 편한 만큼 가격이 올라가요.</p>
       </div>
@@ -1241,7 +1244,7 @@
     <div class="ryokan-grid">
       <article class="ryokan-card">
         <span class="badge warm">가성비 · 역 도보</span>
-        <h3>산스이칸 <small lang="ja">ゆふいん山水館</small></h3>
+        <h3>산스이칸 <small lang="en">Yufuin Sansuikan</small></h3>
         <p class="ryokan-price"><span class="num">약 1.8~3만 엔</span><small>1인 · 1박 2식 참고가</small></p>
         <dl class="facts">
           <div><dt>위치</dt><dd>유후인역 <strong>도보 약 8분</strong> (송영 없음)</dd></div>
@@ -1254,7 +1257,7 @@
 
       <article class="ryokan-card">
         <span class="badge green">중가 · 가족 추천</span>
-        <h3>유후인 바이엔 <small lang="ja">由布院 梅園 GARDEN RESORT</small></h3>
+        <h3>유후인 바이엔 <small lang="en">Yufuin Baien Garden Resort</small></h3>
         <p class="ryokan-price"><span class="num">약 2.9~4.9만 엔</span><small>1인 · 1박 2식 참고가</small></p>
         <dl class="facts">
           <div><dt>위치</dt><dd>유후인역 <strong>차 5분</strong> (송영 없음 · 택시 이용)</dd></div>
@@ -1267,7 +1270,7 @@
 
       <article class="ryokan-card">
         <span class="badge warm">중가 · 소규모 고민가</span>
-        <h3>호테이야 <small lang="ja">湯布院 ほてい屋</small></h3>
+        <h3>호테이야 <small lang="en">Yufuin Hoteiya</small></h3>
         <p class="ryokan-price"><span class="num">약 3.2~4.3만 엔</span><small>1인 · 1박 2식 참고가</small></p>
         <dl class="facts">
           <div><dt>위치</dt><dd>유후인역 도보 21분 · <strong>무료 송영</strong> (역·버스센터 도착 후 전화)</dd></div>
@@ -1279,7 +1282,7 @@
 
       <article class="ryokan-card">
         <span class="badge">호시노 리조트 · 논밭뷰</span>
-        <h3>카이 유후인 <small lang="ja">界 由布院</small></h3>
+        <h3>카이 유후인 <small lang="en">KAI Yufuin</small></h3>
         <p class="ryokan-price"><span class="num">약 3.5~5.8만 엔</span><small>1인 · 1박 2식 참고가</small></p>
         <dl class="facts">
           <div><dt>위치</dt><dd>유후인역 <strong>택시 10분</strong> · 무료 송영 (사전 예약제 · 좌석 한정)</dd></div>
@@ -1292,7 +1295,7 @@
 
       <article class="ryokan-card">
         <span class="badge warm">최고급 · 정통 명숙</span>
-        <h3>카메노이 벳소 <small lang="ja">亀の井別荘</small></h3>
+        <h3>카메노이 벳소 <small lang="en">Kamenoi Besso</small></h3>
         <p class="ryokan-price"><span class="num">약 5.4~6.5만 엔</span><small>1인 · 1박 2식 참고가</small></p>
         <dl class="facts">
           <div><dt>위치</dt><dd>긴린코 호수 옆 약 1만 평 정원 · 유후인역 <strong>차 5분</strong> · 무료 송영 (10~16시 · 예약 권장)</dd></div>
