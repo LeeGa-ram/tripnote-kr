@@ -2007,10 +2007,14 @@
   function onDateInput(which, commit) {
     var el = which === "dep" ? $("departureInput") : $("returnInput");
     if (!el) return;
+    var prev = which === "dep" ? calcState.dep : calcState.ret;
     if (parseISO(el.value) === null) {
-      if (commit) el.value = which === "dep" ? calcState.dep : calcState.ret;
+      if (commit) el.value = prev;
       return;
     }
+    // Browsers fire input then change for one pick; ignore the repeat so the
+    // auto-adjust notice set on the first event stays visible.
+    if (el.value === prev) return;
     if (which === "dep") calcState.dep = el.value; else calcState.ret = el.value;
     dateNoteMsg = validateDates();
     applyBudgetChange();
