@@ -545,6 +545,7 @@
   }
   .stepper-name { flex: 1 1 auto; min-width: 0; padding-left: 6px; font-size: 13.5px; font-weight: 600; line-height: 1.25; }
   .stepper-name small { display: block; font-size: 11px; font-weight: 500; color: var(--quiet); }
+  .child-note { margin: 8px 2px 0; font-size: 11.5px; line-height: 1.58; letter-spacing: -0.005em; color: var(--quiet); }
   .step-btn {
     flex: 0 0 auto;
     appearance: none;
@@ -1039,12 +1040,13 @@
               <button type="button" class="step-btn" id="adultPlus" aria-label="성인 한 명 늘리기">+</button>
             </div>
             <div class="stepper">
-              <span class="stepper-name" id="childName">어린이 <small>만 6~11세</small></span>
+              <span class="stepper-name" id="childName">어린이 <small>만 2세~</small></span>
               <button type="button" class="step-btn" id="childMinus" aria-label="어린이 한 명 줄이기">−</button>
               <output class="step-val" id="childVal" aria-labelledby="childName">0</output>
               <button type="button" class="step-btn" id="childPlus" aria-label="어린이 한 명 늘리기">+</button>
             </div>
           </div>
+          <p class="child-note" id="childNote">항공권은 만 2세(24개월) 이상부터 성인/소아 좌석 요금이 적용됩니다. 지하철·JR 패스 어린이 반값은 만 6~11세, 만 2~5세는 대부분 무료(지정석 별도).</p>
         </div>
 
         <div class="ctrl">
@@ -1286,7 +1288,7 @@
               </tr>
               <tr>
                 <td>어린이 할인</td>
-                <td>없음 (성인 요금과 동일)</td>
+                <td>없음 (만 6~11세도 성인 요금과 동일)</td>
                 <td>50% 할인 (만 6~11세)</td>
               </tr>
               <tr>
@@ -1497,7 +1499,7 @@
         badgeClass: "warn",
         title: "성인은 산큐패스, 아이는 JR과 비교해 보세요",
         price: "8,000 ~ 10,000",
-        unit: "엔 / 1인 (어린이 동일)",
+        unit: "엔 / 1인 (만 6~11세 어린이 동일)",
         desc: "산큐패스는 어린이 할인이 없어요. 버스로만 2~3일 다닐 땐 여전히 편하지만, 기차 이동 비중이 크면 반값 할인되는 JR 패스가 총액에서 유리해질 수 있어요.",
         tip: "고속버스 사전 좌석 예약 시 산큐패스 소지자도 별도 좌석 예약이 필요합니다."
       }
@@ -1866,7 +1868,7 @@
     var transferHint = "";
     if (s.transfer === "subway") {
       transferJpy = (adults * 260 + children * 130) * 2;
-      transferHint = "성인 ¥260 · 어린이 ¥130 × 왕복";
+      transferHint = "성인 ¥260 · 어린이(만 6~11세) ¥130 × 왕복";
     } else if (s.transfer === "busH") {
       transferJpy = party * 380 * 2;
       transferHint = "¥380 × " + party + "명 × 왕복";
@@ -1883,7 +1885,7 @@
     if (s.passOn) {
       var p = PASS_RULES[s.pass];
       passJpy = p.adult * adults + p.child * children;
-      passHint = p.label + " · 성인 ¥" + fmt(p.adult) + (children > 0 ? " · 어린이 ¥" + fmt(p.child) : "");
+      passHint = p.label + " · 성인 ¥" + fmt(p.adult) + (children > 0 ? " · 어린이(만 6~11세) ¥" + fmt(p.child) : "");
     }
     var cats = [
       { key: "hotel", label: "숙박", jpy: hotelJpy, hint: HOTEL_LABELS[s.hotel] + " · ¥" + fmt(HOTEL_RATES[s.hotel]) + " × " + rooms + "실 × " + nights + "박" },
