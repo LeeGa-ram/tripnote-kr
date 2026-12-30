@@ -438,6 +438,94 @@
   .ctrl > .ctrl-label + .slider-row,
   .ctrl > .ctrl-label + .steppers { margin-top: 8px; }
 
+  /* Budget trip dates */
+  .date-rows { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; min-width: 0; }
+  .date-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 3px 4px 3px 13px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    transition: border-color 150ms ease-out;
+  }
+  .date-row:focus-within { border-color: var(--terracotta); }
+  .date-k { font-size: 13.5px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; color: var(--text); white-space: nowrap; }
+  .date-input {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    margin: 0;
+    padding: 0 4px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .date-input::-webkit-calendar-picker-indicator { opacity: .55; cursor: pointer; padding: 4px; margin-left: 2px; }
+  .date-input::-webkit-datetime-edit { padding: 0; }
+  .date-input:focus-visible { outline-offset: -1px; }
+  .date-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 9px; min-width: 0; }
+  .date-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 3px 12px 4px;
+    border-radius: 999px;
+    background: var(--key);
+    color: var(--on-key);
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .date-range { font-family: var(--font-num); font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; font-size: 12.5px; font-weight: 500; letter-spacing: -0.005em; color: var(--quiet); }
+  .date-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 8px 0 0;
+    padding: 8px 11px;
+    border-radius: 11px;
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+  }
+  .date-warn {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin: 8px 0 0;
+    padding: 9px 11px;
+    border-radius: 12px;
+    background: var(--red-bg);
+    color: var(--red-text);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: -0.008em;
+  }
+  .date-warn svg { flex: 0 0 auto; width: 17px; height: 17px; margin-top: 1px; }
+  .date-warn span { min-width: 0; }
+
   .chips-tier { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .chip-tier { flex-direction: column; gap: 1px; min-height: 58px; padding: 8px 4px 9px; border-radius: 14px; }
   .chip-tier .tier-name { font-size: 12.5px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; text-align: center; }
@@ -572,6 +660,7 @@
   .rate-unit { font-size: 13.5px; font-weight: 500; letter-spacing: -0.01em; color: var(--quiet); }
   .rate-note { margin: 2px 0 0; font-size: 12px; line-height: 1.55; color: var(--quiet); }
   .rate-note strong { color: var(--text); }
+  .pass-fit { margin: 8px 0 0; padding: 0 2px; font-size: 12px; line-height: 1.55; letter-spacing: -0.005em; color: var(--quiet); }
 
   .calc-result { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
   .total-card { border-radius: 20px; padding: 17px 16px 15px; background: var(--key); color: var(--on-key); }
@@ -794,7 +883,7 @@
       <a class="home-link" href="../">← TripNote 홈</a>
       <span class="hanko" aria-hidden="true"><span>후쿠</span><span>오카</span></span>
       <h1>후쿠오카 여행,<br><em>예산과 동선</em>을 한눈에</h1>
-      <p class="hero-lead">2026년 12월 공식 안내 기준. 공항에서 하카타·텐진까지 가는 법, 2박3일·3박4일 총예산, 교통패스 비교, 거점별 숙소 6곳을 한 페이지에 정리했어요.</p>
+      <p class="hero-lead">2026년 12월 공식 안내 기준. 공항에서 하카타·텐진까지 가는 법, 출국일·귀국일 총예산, 교통패스 비교, 거점별 숙소 6곳을 한 페이지에 정리했어요.</p>
       <ul class="hero-stats" aria-label="핵심 요약">
         <li><span class="num">5분</span><span class="stat-label">공항→하카타 지하철</span></li>
         <li><span class="num">¥260</span><span class="stat-label">공항철도 성인 요금</span></li>
@@ -910,19 +999,34 @@
     <div class="sec-head">
       <span class="sec-num" aria-hidden="true">01</span>
       <div class="sec-head-text">
-        <h2 id="budgetTitle">2박3일 · 3박4일 총예산 계산기</h2>
-        <p class="sub">기간·인원·숙소 등급만 고르면 항공·숙박·식비·쇼핑·공항 이동·교통패스를 합산해 원화와 엔화로 바로 보여 드려요.</p>
+        <h2 id="budgetTitle">출국일·귀국일 총예산 계산기</h2>
+        <p class="sub">출국일과 귀국일, 인원, 숙소 등급만 고르면 여행 기간을 자동으로 계산해 항공·숙박·식비·쇼핑·공항 이동·교통패스를 원화와 엔화로 바로 보여 드려요.</p>
       </div>
     </div>
 
     <div class="calc-grid">
       <div class="calc-controls">
         <div class="ctrl">
-          <span class="ctrl-label" id="lblPlan">여행 기간</span>
-          <div class="chips" id="planChips" role="group" aria-labelledby="lblPlan">
-            <button type="button" class="chip active" data-plan="2n3d" aria-pressed="true">2박 3일</button>
-            <button type="button" class="chip" data-plan="3n4d" aria-pressed="false">3박 4일</button>
+          <span class="ctrl-label" id="lblDates">여행 일정 <small>출국일·귀국일을 고르면 기간을 자동 계산해요</small></span>
+          <div class="date-rows" role="group" aria-labelledby="lblDates">
+            <div class="date-row">
+              <label class="date-k" for="departureInput">출국일</label>
+              <input type="date" id="departureInput" class="date-input" autocomplete="off">
+            </div>
+            <div class="date-row">
+              <label class="date-k" for="returnInput">귀국일</label>
+              <input type="date" id="returnInput" class="date-input" autocomplete="off">
+            </div>
           </div>
+          <div class="date-summary">
+            <span class="date-badge" id="tripBadge">2박 3일</span>
+            <span class="date-range" id="tripRange"></span>
+          </div>
+          <p class="date-hint" id="dateHint" role="status" aria-live="polite" hidden></p>
+          <p class="date-warn" id="mitsuiWarn" role="note" aria-live="polite" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.2v5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1.2" fill="currentColor"/></svg>
+            <span>선택하신 일정이 미쓰이 가든 호텔 후쿠오카 기온 휴관일(2027.1.10~15)과 겹쳐요.</span>
+          </p>
         </div>
 
         <div class="ctrl">
@@ -997,6 +1101,7 @@
             <button type="button" class="chip" data-pass="jr3" aria-pressed="false">JR 북큐슈 3일 ¥14,000</button>
             <button type="button" class="chip" data-pass="jr5" aria-pressed="false">JR 북큐슈 5일 ¥16,000</button>
           </div>
+          <p class="pass-fit" id="passFit" aria-live="polite" hidden></p>
         </div>
 
         <div class="ctrl">
@@ -1619,13 +1724,46 @@
   var HOTEL_RATES = { value: 11000, std: 18000, premium: 32000 };
   var HOTEL_LABELS = { value: "실속 비즈니스", std: "스탠더드", premium: "프리미엄" };
   var PASS_RULES = {
-    sanq2: { label: "산큐패스 2일권", adult: 8000, child: 8000 },
-    sanq3: { label: "산큐패스 3일권", adult: 10000, child: 10000 },
-    jr3: { label: "JR 북큐슈 3일권(온라인)", adult: 14000, child: 7000 },
-    jr5: { label: "JR 북큐슈 5일권(온라인)", adult: 16000, child: 8000 }
+    sanq2: { label: "산큐패스 2일권", adult: 8000, child: 8000, span: 2 },
+    sanq3: { label: "산큐패스 3일권", adult: 10000, child: 10000, span: 3 },
+    jr3: { label: "JR 북큐슈 3일권(온라인)", adult: 14000, child: 7000, span: 3 },
+    jr5: { label: "JR 북큐슈 5일권(온라인)", adult: 16000, child: 8000, span: 5 }
   };
+  var MAX_NIGHTS = 30;
+  var MITSUI_CLOSED = { start: "2027-01-10", end: "2027-01-15" };
+  function pad2(n) { return n < 10 ? "0" + n : String(n); }
+  function isoFromMs(ms) {
+    var d = new Date(ms);
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
+  }
+  function parseISO(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || ""));
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], da = +m[3];
+    var ms = Date.UTC(y, mo - 1, da);
+    var chk = new Date(ms);
+    if (chk.getUTCFullYear() !== y || chk.getUTCMonth() !== mo - 1 || chk.getUTCDate() !== da) return null;
+    return ms;
+  }
+  function addDaysISO(iso, n) { return isoFromMs(parseISO(iso) + n * 86400000); }
+  function defaultTrip() {
+    var now = new Date();
+    var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    var dep = isoFromMs(today + 30 * 86400000);
+    return { dep: dep, ret: addDaysISO(dep, 2) };
+  }
+  function fmtDateDot(iso) {
+    var p = iso.split("-");
+    return p[0] + "." + p[1] + "." + p[2];
+  }
+  function weekdayKo(iso) {
+    var p = iso.split("-");
+    return ["일", "월", "화", "수", "목", "금", "토"][new Date(+p[0], +p[1] - 1, +p[2]).getDay()];
+  }
+
   var budgetDefaults = {
-    plan: "2n3d",
+    dep: "",
+    ret: "",
     adults: 2,
     children: 0,
     hotel: "std",
@@ -1638,6 +1776,34 @@
     rate: 900
   };
   var calcState = Object.assign({}, budgetDefaults);
+  var initialTrip = defaultTrip();
+  calcState.dep = initialTrip.dep;
+  calcState.ret = initialTrip.ret;
+  var dateNoteMsg = "";
+
+  function validateDates() {
+    var note = "";
+    var depMs = parseISO(calcState.dep);
+    if (depMs === null) {
+      var d = defaultTrip();
+      calcState.dep = d.dep; calcState.ret = d.ret;
+      return "";
+    }
+    var retMs = parseISO(calcState.ret);
+    if (retMs === null) {
+      calcState.ret = addDaysISO(calcState.dep, 2);
+      retMs = parseISO(calcState.ret);
+    }
+    var nights = Math.round((retMs - depMs) / 86400000);
+    if (nights < 1) {
+      calcState.ret = addDaysISO(calcState.dep, 1);
+      note = "귀국일은 출국일 다음 날부터 고를 수 있어요. 최소 1박 2일로 자동 맞췄어요.";
+    } else if (nights > MAX_NIGHTS) {
+      calcState.ret = addDaysISO(calcState.dep, MAX_NIGHTS);
+      note = "최대 " + MAX_NIGHTS + "박까지 계산할 수 있어요. 귀국일을 " + MAX_NIGHTS + "박 뒤로 자동으로 맞췄어요.";
+    }
+    return note;
+  }
 
   (function loadBudget() {
     try {
@@ -1648,7 +1814,6 @@
       Object.keys(budgetDefaults).forEach(function(k) {
         if (typeof saved[k] === typeof budgetDefaults[k]) calcState[k] = saved[k];
       });
-      if (calcState.plan !== "2n3d" && calcState.plan !== "3n4d") calcState.plan = "2n3d";
       if (!HOTEL_RATES[calcState.hotel]) calcState.hotel = "std";
       if (!PASS_RULES[calcState.pass]) calcState.pass = "sanq2";
       if (["subway", "busH", "busT", "taxi"].indexOf(calcState.transfer) === -1) calcState.transfer = "subway";
@@ -1658,6 +1823,7 @@
       calcState.flightKRW = Math.min(600000, Math.max(100000, calcState.flightKRW));
       calcState.mealJPY = Math.min(15000, Math.max(3000, calcState.mealJPY));
       calcState.shopJPY = Math.min(80000, Math.max(0, calcState.shopJPY));
+      validateDates();
     } catch (e) {}
   })();
 
@@ -1665,8 +1831,28 @@
     try { storeSet("fuk_budget", JSON.stringify(calcState)); } catch (e) {}
   }
 
+  function passFitNote(days, key) {
+    var p = PASS_RULES[key];
+    if (!p) return "";
+    var best = days <= 2 ? "sanq2" : (days === 3 ? "sanq3" : "jr5");
+    var bestP = PASS_RULES[best];
+    if (days <= p.span) {
+      if (days === p.span) return "일정 " + days + "일에 딱 맞는 패스예요 (" + p.label + ").";
+      return "일정 " + days + "일을 모두 덮어요 (" + p.label + " · " + p.span + "일권).";
+    }
+    if (best === key) {
+      return "5일권이 가장 긴 패스라 " + (days - p.span) + "일은 따로 내야 해요.";
+    }
+    return "선택한 패스는 " + p.span + "일까지라 " + (days - p.span) + "일은 따로 내야 해요. 일정 " + days + "일에는 " +
+      bestP.label + " ¥" + fmt(bestP.adult) + (bestP.span >= days ? "이 가장 잘 맞아요." : "이 가장 길어요 (그래도 " + (days - bestP.span) + "일은 별도).");
+  }
+
   function computeBudget(s) {
-    var nights = s.plan === "2n3d" ? 2 : 3;
+    var depMs = parseISO(s.dep);
+    var retMs = parseISO(s.ret);
+    var nights = (depMs !== null && retMs !== null) ? Math.round((retMs - depMs) / 86400000) : 2;
+    if (!(nights >= 1)) nights = 2;
+    if (nights > MAX_NIGHTS) nights = MAX_NIGHTS;
     var days = nights + 1;
     var adults = s.adults;
     var children = s.children;
@@ -1738,9 +1924,20 @@
   function renderBudget() {
     var s = calcState;
     var r = computeBudget(s);
-    var planLabel = s.plan === "2n3d" ? "2박 3일" : "3박 4일";
+    var planLabel = r.nights + "박 " + r.days + "일";
     var partyParts = ["성인 " + s.adults + "명"];
     if (s.children > 0) partyParts.push("어린이 " + s.children + "명");
+
+    $("tripBadge").textContent = planLabel;
+    $("tripRange").textContent = fmtDateDot(s.dep) + " (" + weekdayKo(s.dep) + ") ~ " + fmtDateDot(s.ret) + " (" + weekdayKo(s.ret) + ")";
+    var depEl = $("departureInput");
+    var retEl = $("returnInput");
+    if (depEl.value !== s.dep) depEl.value = s.dep;
+    if (retEl.value !== s.ret) retEl.value = s.ret;
+    var hintEl = $("dateHint");
+    hintEl.textContent = dateNoteMsg;
+    hintEl.hidden = !dateNoteMsg;
+    $("mitsuiWarn").hidden = !(s.dep <= MITSUI_CLOSED.end && s.ret >= MITSUI_CLOSED.start);
 
     $("totalLabel").textContent = planLabel + " · " + partyParts.join(" · ") + " 총예산";
     $("totalKrw").textContent = fmt(r.totalKrw);
@@ -1793,8 +1990,10 @@
     toggle.classList.toggle("on", s.passOn);
     toggle.setAttribute("aria-checked", s.passOn ? "true" : "false");
     $("passChips").hidden = !s.passOn;
+    var passFit = $("passFit");
+    passFit.hidden = !s.passOn;
+    passFit.textContent = s.passOn ? passFitNote(r.days, s.pass) : "";
 
-    syncChips("planChips", "plan", s.plan);
     syncChips("hotelChips", "hotel", s.hotel);
     syncChips("transferChips", "transfer", s.transfer);
     syncChips("passChips", "pass", s.pass);
@@ -1805,10 +2004,21 @@
     renderBudget();
   }
 
-  bindChips("planChips", "plan", function(v) {
-    if (v !== "2n3d" && v !== "3n4d") return;
-    calcState.plan = v; applyBudgetChange();
-  });
+  function onDateInput(which, commit) {
+    var el = which === "dep" ? $("departureInput") : $("returnInput");
+    if (!el) return;
+    if (parseISO(el.value) === null) {
+      if (commit) el.value = which === "dep" ? calcState.dep : calcState.ret;
+      return;
+    }
+    if (which === "dep") calcState.dep = el.value; else calcState.ret = el.value;
+    dateNoteMsg = validateDates();
+    applyBudgetChange();
+  }
+  $("departureInput").addEventListener("input", function() { onDateInput("dep", false); });
+  $("departureInput").addEventListener("change", function() { onDateInput("dep", true); });
+  $("returnInput").addEventListener("input", function() { onDateInput("ret", false); });
+  $("returnInput").addEventListener("change", function() { onDateInput("ret", true); });
   bindChips("hotelChips", "hotel", function(v) {
     if (!HOTEL_RATES[v]) return;
     calcState.hotel = v; applyBudgetChange();
@@ -1858,9 +2068,10 @@
   function budgetShareText() {
     var s = calcState;
     var r = computeBudget(s);
-    var planLabel = s.plan === "2n3d" ? "2박 3일" : "3박 4일";
+    var planLabel = r.nights + "박 " + r.days + "일";
+    var dateRange = fmtDateDot(s.dep) + " ~ " + fmtDateDot(s.ret);
     var party = "성인 " + s.adults + "명" + (s.children > 0 ? " · 어린이 " + s.children + "명" : "");
-    return "후쿠오카 " + planLabel + " · " + party + " · " + HOTEL_LABELS[s.hotel] + " 숙소 기준\n" +
+    return "후쿠오카 " + dateRange + " (" + planLabel + ") · " + party + " · " + HOTEL_LABELS[s.hotel] + " 숙소 기준\n" +
       "총예산 ₩" + fmt(r.totalKrw) + " (¥" + fmt(r.totalJpy) + ") · 1인당 ₩" + fmt(r.totalKrw / r.party) + " (¥" + fmt(r.totalJpy / r.party) + ")\n" +
       "※ 환율·항공권·숙소 요금은 편집 가능한 참고용 추정치예요.\n" +
       "예산 계산기 직접 해보기 → " + SITE_URL;
