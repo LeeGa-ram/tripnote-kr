@@ -347,8 +347,10 @@
     transition: color 150ms ease-out;
   }
   @media (max-width: 559px) {
-    .qn-link { padding: 0 11px; }
+    .qn-link { padding: 0 9px; }
     .qn-link b { display: none; }
+    .qn-budget .qn-budget-full { display: none; }
+    .qn-budget .qn-budget-short { display: inline; }
   }
   .qn-link.is-active { background: var(--key); color: var(--on-key); }
   .qn-link.is-active b { color: inherit; }
@@ -1056,6 +1058,7 @@
   .qn-link.qn-budget { color: var(--accent-text); background: var(--accent-bg); font-weight: 700; }
   .qn-link.qn-budget:hover { border-color: var(--line); }
   .qn-budget span[aria-hidden] { font-size: 14px; line-height: 1; }
+  .qn-budget .qn-budget-short { display: none; }
   .budget-cta-card {
     background: linear-gradient(150deg, var(--card) 0%, var(--card) 56%, var(--accent-bg) 100%);
     border-color: var(--terracotta);
@@ -1216,7 +1219,7 @@
       <a class="qn-link" href="#passes" data-target="passes"><b>02</b>교통패스</a>
       <a class="qn-link" href="#hotels" data-target="hotels"><b>03</b>시내 숙소</a>
       <a class="qn-link" href="#yufuin" data-target="yufuin"><b>04</b>유후인</a>
-      <a class="qn-link qn-budget" href="../budget/?city=fukuoka" data-budget-source="nav"><span aria-hidden="true">🧮</span>예산 계산기</a>
+      <a class="qn-link qn-budget" href="../budget/?city=fukuoka" data-budget-source="nav"><span aria-hidden="true">🧮</span><span class="qn-budget-full">예산 계산기</span><span class="qn-budget-short">예산</span></a>
     </div>
   </nav>
 
