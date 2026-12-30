@@ -349,8 +349,6 @@
   @media (max-width: 559px) {
     .qn-link { padding: 0 9px; }
     .qn-link b { display: none; }
-    .qn-budget .qn-budget-full { display: none; }
-    .qn-budget .qn-budget-short { display: inline; }
   }
   .qn-link.is-active { background: var(--key); color: var(--on-key); }
   .qn-link.is-active b { color: inherit; }
@@ -1059,6 +1057,10 @@
   .qn-link.qn-budget:hover { border-color: var(--line); }
   .qn-budget span[aria-hidden] { font-size: 14px; line-height: 1; }
   .qn-budget .qn-budget-short { display: none; }
+  @media (max-width: 559px) {
+    .qn-budget .qn-budget-full { display: none; }
+    .qn-budget .qn-budget-short { display: inline; }
+  }
   .budget-cta-card {
     background: linear-gradient(150deg, var(--card) 0%, var(--card) 56%, var(--accent-bg) 100%);
     border-color: var(--terracotta);
