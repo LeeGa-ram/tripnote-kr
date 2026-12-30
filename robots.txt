@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://leega-ram.github.io/fukuoka-guide/sitemap.xml
+Sitemap: https://tripnote-kr.sd156.workers.dev/sitemap.xml
