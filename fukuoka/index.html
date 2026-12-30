@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#F6F0E4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1322" media="(prefers-color-scheme: dark)">
 <title>후쿠오카 숙소·패스 비교｜공항 이동·교통패스·유후인 료칸 (2026.12)</title>
-<meta name="description" content="후쿠오카 공항에서 하카타·텐진 이동법, 산큐패스·JR 북큐슈 패스 비교, 하카타·기온·텐진 대표 숙소 6곳과 유후인 료칸 5곳을 2026년 12월 기준으로 한눈에 정리했어요.">
+<meta name="description" content="후쿠오카 공항에서 하카타·텐진 이동법, 산큐패스·JR 북큐슈 패스 비교, 하카타·기온·텐진 시내 호텔 24곳(3~5성급)과 유후인 료칸 5곳을 2026년 12월 기준으로 한눈에 정리했어요.">
   <meta name="naver-site-verification" content="d50227d1fbfdb21d91ba15f2647f950f249a4ed5" />
   <meta name="google-site-verification" content="hSW9X9RZtxuUiBmpxr0rcvCM5ANIPtaXh1cYYPrUqUE" />
   <link rel="canonical" href="https://tripnote-kr.pages.dev/fukuoka/">
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="TripNote KR">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="후쿠오카 숙소·패스 비교｜공항 이동·교통패스·유후인 료칸 (2026.12)">
-  <meta property="og:description" content="후쿠오카 공항 이동법, 산큐패스·JR 북큐슈 패스 비교, 하카타·기온·텐진 대표 숙소 6곳과 유후인 료칸 5곳을 한눈에 정리했어요. 여행 예산은 전용 계산기에서 바로 계산해요.">
+  <meta property="og:description" content="후쿠오카 공항 이동법, 산큐패스·JR 북큐슈 패스 비교, 하카타·기온·텐진 시내 호텔 24곳(3~5성급)과 유후인 료칸 5곳을 한눈에 정리했어요. 여행 예산은 전용 계산기에서 바로 계산해요.">
   <meta property="og:url" content="https://tripnote-kr.pages.dev/fukuoka/">
   <meta property="og:image" content="https://tripnote-kr.pages.dev/fukuoka/og-image.png">
   <meta property="og:image:type" content="image/png">
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="후쿠오카 공항 이동·교통패스·숙소·유후인 료칸 가이드">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="후쿠오카 숙소·패스 비교｜공항 이동·교통패스·유후인 료칸 (2026.12)">
-  <meta name="twitter:description" content="공항 이동, 산큐패스 vs JR 북큐슈 레일패스, 하카타·기온·텐진 대표 숙소 6곳, 유후인 료칸 5곳을 한 페이지에.">
+  <meta name="twitter:description" content="공항 이동, 산큐패스 vs JR 북큐슈 레일패스, 하카타·기온·텐진 시내 호텔 24곳(3~5성급), 유후인 료칸 5곳을 한 페이지에.">
   <meta name="twitter:image" content="https://tripnote-kr.pages.dev/fukuoka/og-image.png">
   <meta name="twitter:image:alt" content="후쿠오카 공항 이동·교통패스·숙소·유후인 료칸 가이드">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -62,6 +62,12 @@
     --red-text: #9E2A1E;
     --blue-bg: #E3E9F6;
     --blue-text: #2B4373;
+    --gold-bg: #F7E7BE;
+    --gold-text: #6E4B00;
+    --indigo-bg: #E0E4F6;
+    --indigo-text: #2E3F86;
+    --slate-bg: #E4E8EE;
+    --slate-text: #3E4A5C;
     --key: #1A2745;
     --on-key: #FBF6EA;
     --nav-bg: rgba(255, 253, 247, .9);
@@ -101,6 +107,12 @@
       --red-text: #FFA39B;
       --blue-bg: #22304E;
       --blue-text: #A9C1F0;
+      --gold-bg: #3B301A;
+      --gold-text: #F2CE7A;
+      --indigo-bg: #262F58;
+      --indigo-text: #B9C4F5;
+      --slate-bg: #2A3246;
+      --slate-text: #BEC8D8;
       --key: #F5F0E4;
       --on-key: #161F37;
       --nav-bg: rgba(23, 30, 50, .9);
@@ -935,20 +947,47 @@
   thead th:first-child { width: 70px; }
 
   /* Hotels */
-  .hotel-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 14px; }
+  .hotel-filter { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; min-width: 0; }
+  .hotel-filter-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; min-width: 0; }
+  .hotel-filter-label { flex: 0 0 auto; min-width: 30px; font-size: 12px; font-weight: 700; letter-spacing: -0.01em; color: var(--quiet); }
+  .hotel-filter .chips { margin-top: 0; gap: 6px; flex: 1 1 auto; min-width: 0; }
+  .hotel-filter .chip { min-height: 40px; padding: 6px 12px; font-size: 13px; }
+  .hotel-count-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+  .hotel-count { margin: 0; display: inline-flex; align-items: center; min-height: 28px; padding: 3px 11px; border-radius: 999px; background: var(--accent-bg); color: var(--accent-text); font-size: 12px; font-weight: 700; letter-spacing: -0.005em; }
+  .hotel-count.is-empty { background: var(--warn-bg); color: var(--warn-text); }
+  .hotel-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
   @media (min-width: 700px) { .hotel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1040px) { .hotel-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .hotel-item { min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 15px 14px 14px; border-radius: 18px; background: var(--fill); }
-  .hotel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-  .hotel-name { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.38; letter-spacing: -0.03em; }
-  .area-pill { flex: 0 0 auto; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: -0.005em; white-space: nowrap; }
+  .hotel-item { min-width: 0; display: flex; flex-direction: column; gap: 7px; padding: 14px 13px 13px; border-radius: 18px; background: var(--fill); }
+  .hotel-top { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; min-width: 0; }
+  .star-badge { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 24px; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: -0.005em; line-height: 1.3; white-space: nowrap; }
+  .star-badge.s5 { background: var(--gold-bg); color: var(--gold-text); }
+  .star-badge.s4 { background: var(--indigo-bg); color: var(--indigo-text); }
+  .star-badge.s3 { background: var(--slate-bg); color: var(--slate-text); }
+  .star-mrt { flex: 0 0 auto; font-size: 11px; font-weight: 600; letter-spacing: -0.005em; color: var(--quiet); white-space: nowrap; }
+  .area-pill { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 24px; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: -0.005em; white-space: nowrap; }
   .area-pill.hakata { background: var(--blue-bg); color: var(--blue-text); }
   .area-pill.gion { background: var(--accent-bg); color: var(--accent-text); }
   .area-pill.tenjin { background: var(--matcha-bg); color: var(--matcha-text); }
-  .hotel-meta { margin: 0; font-size: 13px; line-height: 1.62; }
-  .hotel-note { margin: 0; font-size: 12.5px; line-height: 1.62; letter-spacing: -0.005em; color: var(--quiet); }
-  .hotel-item .tag { margin-bottom: 0; align-self: flex-start; }
-  .hotel-cta { margin-top: auto; padding-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .hotel-rating { margin-left: auto; flex: 0 0 auto; font-size: 11.5px; font-weight: 700; letter-spacing: -0.005em; color: var(--text); white-space: nowrap; }
+  .hotel-rating small { font-weight: 500; color: var(--quiet); }
+  .hotel-name { margin: 1px 0 0; font-size: 16px; font-weight: 700; line-height: 1.36; letter-spacing: -0.03em; }
+  .hotel-walk { margin: 0; font-size: 12.5px; line-height: 1.55; letter-spacing: -0.005em; color: var(--quiet); }
+  .hotel-summary { margin: 1px 0 0; font-size: 13px; line-height: 1.58; letter-spacing: -0.008em; }
+  .hotel-tags { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+  .htag { display: inline-block; padding: 3px 8px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--quiet); font-size: 11px; font-weight: 600; letter-spacing: -0.005em; line-height: 1.35; white-space: nowrap; }
+  .hotel-alert { margin: 1px 0 0; padding: 8px 10px; border-radius: 11px; background: var(--red-bg); color: var(--red-text); font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: -0.005em; }
+  .hotel-alert strong { font-weight: 700; }
+  .hotel-details { margin-top: 1px; border-top: 1px dashed var(--line); padding-top: 7px; }
+  .hotel-details summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; cursor: pointer; list-style: none; font-size: 12px; font-weight: 700; letter-spacing: -0.01em; color: var(--accent-text); }
+  .hotel-details summary::-webkit-details-marker { display: none; }
+  .hotel-details summary::after { content: "＋"; font-size: 12px; font-weight: 700; color: var(--quiet); }
+  .hotel-details[open] summary::after { content: "－"; }
+  .hotel-details .facts { margin-top: 6px; }
+  .hotel-cta { margin-top: auto; padding-top: 4px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .hotel-empty { margin-top: 12px; padding: 18px 14px; border-radius: 18px; border: 1px dashed var(--line); background: var(--fill); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .hotel-empty p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--quiet); }
+  .hotel-empty .ghost-btn { min-height: 44px; padding: 8px 16px; cursor: pointer; font-family: inherit; }
   .ghost-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 6px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); color: var(--quiet); font-size: 12px; font-weight: 600; }
 
   /* Generic fact list (hotels, ryokan) */
@@ -1190,12 +1229,12 @@
       <a class="home-link" href="../">← TripNote 홈</a>
       <span class="hanko" aria-hidden="true"><span>후쿠</span><span>오카</span></span>
       <h1>후쿠오카 여행,<br><em>예산과 동선</em>을 한눈에</h1>
-      <p class="hero-lead">2026년 12월 공식 안내 기준. 공항에서 하카타·텐진까지 가는 법, 교통패스 비교, 거점별 숙소 6곳과 유후인 료칸 5곳을 한 페이지에 정리했어요. 여행 예산은 전용 계산기에서 출국일·귀국일로 바로 계산해요.</p>
+      <p class="hero-lead">2026년 12월 공식 안내 기준. 공항에서 하카타·텐진까지 가는 법, 교통패스 비교, 시내 호텔 24곳(3~5성급)과 유후인 료칸 5곳을 한 페이지에 정리했어요. 여행 예산은 전용 계산기에서 출국일·귀국일로 바로 계산해요.</p>
       <ul class="hero-stats" aria-label="핵심 요약">
         <li><span class="num">5분</span><span class="stat-label">공항→하카타 지하철</span></li>
         <li><span class="num">¥260</span><span class="stat-label">공항철도 성인 요금</span></li>
         <li><span class="num">0:35</span><span class="stat-label">주중 막차 (2026.4~)</span></li>
-        <li><span class="num">6곳</span><span class="stat-label">거점별 대표 숙소</span></li>
+        <li><span class="num">24곳</span><span class="stat-label">시내 호텔 (3~5성급)</span></li>
       </ul>
       <a class="hero-cta" href="../budget/?city=fukuoka" data-budget-source="hero">🧮 후쿠오카 예산 계산하기 →</a>
     </div>
@@ -1641,19 +1680,41 @@
     <div class="sec-head">
       <span class="sec-num" aria-hidden="true">04</span>
       <div class="sec-head-text">
-        <h2 id="hotelsTitle">거점별 대표 숙소 비교</h2>
-        <p class="sub">역 출구·공항 이동·대욕장 여부를 먼저 맞춰 보세요. 실제 가격은 날짜별 확인이 필요합니다.</p>
+        <h2 id="hotelsTitle">시내 호텔 비교 (3~5성급 24곳)</h2>
+        <p class="sub">지역과 성급을 먼저 고르세요. 역 출구·공항 이동·대욕장 여부는 카드의 <b>체크인·조식·공지 보기</b>에서 확인할 수 있어요.</p>
       </div>
     </div>
 
-    <div class="chips" id="areaChips" role="group" aria-label="지역 필터">
-      <button type="button" class="chip active" data-area="all" aria-pressed="true">전체 6곳</button>
-      <button type="button" class="chip" data-area="hakata" aria-pressed="false">하카타역권</button>
-      <button type="button" class="chip" data-area="gion" aria-pressed="false">기온역권</button>
-      <button type="button" class="chip" data-area="tenjin" aria-pressed="false">텐진역권</button>
+    <div class="hotel-filter" role="group" aria-label="숙소 이중 필터">
+      <div class="hotel-filter-row">
+        <span class="hotel-filter-label" id="areaFilterLabel">지역</span>
+        <div class="chips" id="areaChips" role="group" aria-labelledby="areaFilterLabel">
+          <button type="button" class="chip active" data-area="all" aria-pressed="true">전체 (24)</button>
+          <button type="button" class="chip" data-area="hakata" aria-pressed="false">하카타역 (9)</button>
+          <button type="button" class="chip" data-area="gion" aria-pressed="false">기온역 (6)</button>
+          <button type="button" class="chip" data-area="tenjin" aria-pressed="false">텐진역 (9)</button>
+        </div>
+      </div>
+      <div class="hotel-filter-row">
+        <span class="hotel-filter-label" id="starFilterLabel">성급</span>
+        <div class="chips" id="starChips" role="group" aria-labelledby="starFilterLabel">
+          <button type="button" class="chip active" data-stars="all" aria-pressed="true">전체</button>
+          <button type="button" class="chip" data-stars="5" aria-pressed="false">5성</button>
+          <button type="button" class="chip" data-stars="4" aria-pressed="false">4성</button>
+          <button type="button" class="chip" data-stars="3" aria-pressed="false">3성</button>
+        </div>
+      </div>
+      <div class="hotel-count-row">
+        <p class="hotel-count" id="hotelCount" aria-live="polite">총 24곳</p>
+      </div>
     </div>
 
     <div class="hotel-grid" id="hotelGrid"></div>
+
+    <div class="hotel-empty" id="hotelEmpty" hidden>
+      <p id="hotelEmptyText">기온역 도보권에는 실제 5성급 호텔이 없어요 · 하카타나 텐진 탭을 확인해 보세요.</p>
+      <button type="button" class="ghost-btn" id="hotelReset">필터 초기화</button>
+    </div>
   </section>
 
   <!-- 6. Yufuin Ryokan & Onsen Guide -->
@@ -1858,9 +1919,11 @@
   var currentRoute = storeGet("fuk_route") || "yufuin_only";
   var currentParty = storeGet("fuk_party") || "adult";
   var currentArea = storeGet("fuk_area") || "all";
+  var currentStars = storeGet("fuk_stars") || "all";
   if (!passData[currentRoute]) currentRoute = "yufuin_only";
   if (currentParty !== "adult" && currentParty !== "family") currentParty = "adult";
   if (["all", "hakata", "gion", "tenjin"].indexOf(currentArea) === -1) currentArea = "all";
+  if (["all", "5", "4", "3"].indexOf(currentStars) === -1) currentStars = "all";
 
   var PASS_LINKS = {
     sanq: { label: "산큐패스 최저가 확인", url: "https://myrealt.rip/1MMPR69" },
@@ -1893,109 +1956,601 @@
 
   var hotels = [
     {
+      slug: "grand_hyatt_fukuoka",
       area: "hakata",
-      areaLabel: "하카타역권",
-      name: "JR 큐슈 호텔 블로섬 하카타 센트럴",
-      meta: "하카타구치 도보 2분(서19 출구 1분) · 공항 지하철 5분",
-      facts: [
-        { t: "체크인", v: "<strong>14:00</strong> / 체크아웃 11:00" },
-        { t: "대욕장", v: "없음" },
-        { t: "조식", v: "1층 뷔페 06:30~10:00 (LO 09:30) · 투숙객 성인 <strong>2,200엔</strong>" },
-        { t: "객실", v: "19~25㎡" }
-      ],
-      note: "유후인·신칸센 아침 일찍 출발할 때 최적. 대욕장은 없지만 역 직결급 접근성.",
-      alert: "",
-      link: "https://myrealt.rip/1MMPg10"
+      areaLabel: "하카타",
+      stars: 5,
+      starsMrt: 5.0,
+      name: "그랜드 하얏트 후쿠오카",
+      walk: "하카타역 하카타구치 도보 약 10분 · 캐널시티 하카타 직결(지하철 나카스카와바타역·기온역 도보권)",
+      summary: "캐널시티 하카타와 바로 연결된 5성급 호텔. 하카타역까지는 도보 10분 거리지만 쇼핑·야타이·나카스가 가까워요.",
+      tags: ["5성 럭셔리", "캐널시티 직결", "실내 수영장", "사우나·스파"],
+      details: {
+        checkIn: "15:00",
+        checkOut: "12:00",
+        breakfast: "1층 THE MARKET F 뷔페 06:30~10:00 · 성인 약 5,175엔(트립닷컴 기준)",
+        facilities: "실내 수영장·사우나·스파·피트니스·레스토랑 2곳·바 2곳 · 370실",
+        notice: "하카타역 정면이 아니라 캐널시티(스미요시) 쪽입니다. 역까지 도보 약 10분, 기온역·나카스카와바타역이 가까워요.",
+        parking: "주차 1박 약 1,500엔"
+      },
+      rating: 4.6,
+      reviews: 1010,
+      link: "https://myrealt.rip/1MZiFf6"
     },
     {
+      slug: "miyako_hotel_hakata",
       area: "hakata",
-      areaLabel: "하카타역권",
-      name: "니시테츠 호텔 크룸 하카타",
-      meta: "하카타구치 도보 약 4분 · 버스터미널 길 건너 1분",
-      facts: [
-        { t: "체크인", v: "15:00 / 체크아웃 11:00" },
-        { t: "온천", v: "<strong>천연온천 대욕장·반노천탕·사우나 무료</strong> (15:00~01:00, 06:00~09:30)" },
-        { t: "조식", v: "화양 뷔페 2,000엔 또는 코메다 모닝 1,200엔" },
-        { t: "객실", v: "더블 14.6㎡ · 트윈 20.7㎡" }
-      ],
-      note: "고속버스 출발과 온천 피로 회복을 동시에 챙기기 좋아요. 더블은 14.6㎡로 짐이 많으면 트윈(20.7㎡)을 권장해요.",
-      alert: "",
-      link: "https://myrealt.rip/1MMPs89"
+      areaLabel: "하카타",
+      stars: 5,
+      starsMrt: 4.5,
+      name: "미야코 호텔 하카타",
+      walk: "하카타역 지하철 동7번 출구 직결 · 도보 약 1분",
+      summary: "하카타역 동7번 출구와 바로 이어진 스마트 럭셔리 호텔. 천연온천 옥상 스파와 사계절 온수풀이 있어요.",
+      tags: ["하카타역 직결", "천연온천 스파", "루프탑 온수풀", "전 객실 30제곱미터 이상"],
+      details: {
+        checkIn: "15:00",
+        checkOut: "12:00",
+        breakfast: "레스토랑 조식 07:00~10:30 · 정식 약 3,100엔(2024년 확인)",
+        facilities: "옥상 천연온천 스파·대욕장·야외 온수풀(06:30~23:00 무료)·사우나 · 전 객실 30제곱미터 초과",
+        notice: "공항 지하철 약 7분. 비 오는 날에도 지하로 이동할 수 있어요.",
+        parking: null
+      },
+      rating: 4.8,
+      reviews: 1828,
+      link: "https://myrealt.rip/1MZhz43"
     },
     {
+      slug: "hotel_nikko_fukuoka",
       area: "hakata",
-      areaLabel: "하카타역권",
+      areaLabel: "하카타",
+      stars: 5,
+      starsMrt: 4.5,
       name: "호텔 닛코 후쿠오카",
-      meta: "하카타구치 도보 3분(지하도 연결) · 공항 지하철 5분 · 360실",
-      facts: [],
-      note: "비 오는 날에도 지하도로 역 이동 가능. 2025년 9월 일부 트윈 객실 개편.",
-      alert: "",
+      walk: "하카타역 하카타구치 도보 약 3분(지하도 P5 출입구 직결, 06:00~00:10)",
+      summary: "하카타역과 지하도로 이어진 전통 있는 대형 호텔. 2025년 9월 객실을 새로 단장했고 2026년 웰니스 클럽도 다시 열었어요.",
+      tags: ["하카타역 지하도 연결", "객실 리뉴얼", "실내 수영장", "레스토랑 8곳"],
+      details: {
+        checkIn: "15:00",
+        checkOut: "11:00",
+        breakfast: "2층 세리나 일식·양식 뷔페 또는 벤케이 일본식 정식(약 60종) · 가격 미확인",
+        facilities: "360실 · 레스토랑·바 8곳 · 닛코 웰니스 클럽(실내 수영장·사우나·피트니스, 별도 요금, 18세 미만 이용 불가)",
+        notice: "온천 대욕장은 없습니다. 2025년 9월 트윈 시티사이드·가든사이드 등 일부 객실 리뉴얼.",
+        parking: "주차 유료 · 선착순 · 높이 2.1미터 제한"
+      },
+      rating: 4.7,
+      reviews: 1009,
       link: "https://myrealt.rip/1MMQI5b"
     },
     {
-      area: "gion",
-      areaLabel: "기온역권",
-      name: "도미인 하카타 기온",
-      meta: "기온역 3번 출구 도보 1분 · JR 하카타역 도보 10분",
-      facts: [
-        { t: "체크인", v: "15:00 / 체크아웃 11:00" },
-        { t: "온천", v: "<strong>천연온천 대욕장·암반 노천탕·사우나</strong> (15:00~익일 10:00)" },
-        { t: "조식", v: "미즈타키 등 뷔페 06:30~09:30 · <strong>2,500엔</strong>" },
-        { t: "야식", v: "무료 소바 21:30~23:00" }
-      ],
-      note: "2026년 4월 1일 리뉴얼 오픈. 야식 소바가 무료라 저녁을 가볍게 먹은 날에도 든든해요.",
-      alert: "",
-      link: "https://myrealt.rip/1MMPzc8"
+      slug: "jr_kyushu_hotel_blossom_hakata_chuo",
+      area: "hakata",
+      areaLabel: "하카타",
+      stars: 4,
+      starsMrt: 4.0,
+      name: "JR 큐슈 호텔 블로섬 하카타 센트럴",
+      walk: "하카타역 하카타구치 도보 2분(서19 출구 1분) · 공항 지하철 5분",
+      summary: "하카타역 하카타구치에서 도보 2분. 유후인·신칸센 아침 일정에 최적이에요.",
+      tags: ["역 인접", "조식 뷔페", "신칸센·버스터미널 가까움"],
+      details: {
+        checkIn: "14:00",
+        checkOut: "11:00",
+        breakfast: "1층 뷔페 06:30~10:00(LO 09:30) · 투숙객 성인 2,200엔",
+        facilities: "대욕장 없음 · 객실 19~25제곱미터",
+        notice: "대욕장은 없지만 역 직결급 접근성.",
+        parking: null
+      },
+      rating: 4.6,
+      reviews: 1796,
+      link: "https://myrealt.rip/1MMPg10"
     },
     {
+      slug: "nishitetsu_hotel_croom_hakata",
+      area: "hakata",
+      areaLabel: "하카타",
+      stars: 4,
+      starsMrt: 4.0,
+      name: "니시테츠 호텔 크룸 하카타",
+      walk: "하카타역 하카타구치 도보 약 4분 · 버스터미널 길 건너 1분",
+      summary: "천연온천 대욕장과 반노천탕을 갖춘 역 인근 호텔. 고속버스 터미널과 가까워요.",
+      tags: ["천연온천", "역 가까움", "고속버스 터미널 인접"],
+      details: {
+        checkIn: "15:00",
+        checkOut: "11:00",
+        breakfast: "화양 뷔페 2,000엔 또는 코메다 모닝 1,200엔",
+        facilities: "천연온천 대욕장·반노천탕·사우나 무료(15:00~01:00, 06:00~09:30) · 더블 14.6제곱미터 · 트윈 20.7제곱미터",
+        notice: "더블 객실은 14.6제곱미터로 좁은 편이라 짐이 많으면 트윈을 권장해요.",
+        parking: null
+      },
+      rating: 4.4,
+      reviews: 1027,
+      link: "https://myrealt.rip/1MMPs89"
+    },
+    {
+      slug: "oriental_hotel_fukuoka_hakata_station",
+      area: "hakata",
+      areaLabel: "하카타",
+      stars: 4,
+      starsMrt: 4.0,
+      name: "오리엔탈 호텔 후쿠오카 하카타 스테이션",
+      walk: "하카타역 치쿠시구치 도보 약 1분 · 지하철 하카타역 동쪽 4번 출구 직결",
+      summary: "하카타역 치쿠시구치에서 도보 1분, 지하철 출구와도 이어진 입지. 50가지 이상 조식 뷔페가 인기예요.",
+      tags: ["치쿠시구치 도보 1분", "지하 직결", "조식 50종 뷔페", "무료 라면"],
+      details: {
+        checkIn: "15:00",
+        checkOut: "11:00",
+        breakfast: "지하 2층 LINK SQUARE 07:00~10:30(LO 10:00) · 성인 3,550엔(2026-12-31까지) · 2027-01-01부터 성인 3,700엔",
+        facilities: "221실 · 레스토랑·카페&바 · 24시간 편의점 · 스포츠짐 · 코인 세탁 · 정원 · 야간 라면·웰컴 드링크",
+        notice: "공항 지하철 약 5분. 비 오는 날에도 지하로 이동할 수 있어요.",
+        parking: null
+      },
+      rating: 4.4,
+      reviews: 1230,
+      link: "https://myrealt.rip/1MZiOb9"
+    },
+    {
+      slug: "the_blossom_hakata_premier",
+      area: "hakata",
+      areaLabel: "하카타",
+      stars: 4,
+      starsMrt: 4.0,
+      name: "더 블러썸 하카타 프리미어",
+      walk: "하카타역 하카타구치 도보 약 7분 · 캐널시티 하카타 도보 약 2분",
+      summary: "하카타역과 캐널시티 사이라 편하게 오갈 수 있어요. 4층 무료 대욕장과 사우나가 있어요.",
+      tags: ["대욕장", "사우나", "캐널시티 인접", "조식 인기"],
+      details: {
+        checkIn: "15:00",
+        checkOut: "11:00",
+        breakfast: "2층 Nine Doors 06:30~10:00(LO 09:30) · 성인 약 2,750엔",
+        facilities: "4층 대욕장·사우나 무료(15:00~25:00, 06:00~09:00) · 피트니스룸·도서관·스타벅스 · 238실",
+        notice: "캐널시티 하카타 도보 2분, 지하철 구시다신사역 도보 5분. 하카타역과 기온·캐널시티 중간 지점입니다.",
+        parking: null
+      },
+      rating: 4.6,
+      reviews: 1687,
+      link: "https://myrealt.rip/1MZiYff"
+    },
+    {
+      slug: "hotel_forza_hakataeki_chikushiguchi_1",
+      area: "hakata",
+      areaLabel: "하카타",
+      stars: 3,
+      starsMrt: 3.0,
+      name: "호텔 포르자 하카타역 치쿠시 구치 1",
+      walk: "하카타역 치쿠시구치 도보 약 1분",
+      summary: "하카타역 치쿠시구치에서 도보 1분. 조식 뷔페와 스마트한 객실로 가성비가 좋아요.",
+      tags: ["치쿠시구치 도보 1분", "조식 인기", "가성비 3성"],
+      details: {
+        checkIn: "14:00",
+        checkOut: "11:00",
+        breakfast: "1층 포르자 조식 뷔페 06:30~10:30 · 성인 2,300엔 · 초등학생 1,200엔",
+        facilities: "하카타 버스터미널 도보 약 5분 · 캐널시티 도보 약 10분",
+        notice: "비슷한 이름의 치쿠시구치 2호점이 바로 근처에 있어 주소를 확인하세요. 전용 주차장 없음.",
+        parking: "전용 주차장 없음"
+      },
+      rating: 4.3,
+      reviews: 1040,
+      link: "https://myrealt.rip/1MZig21"
+    },
+    {
+      slug: "via_inn_hakataguchi_ekimae",
+      area: "hakata",
+      areaLabel: "하카타",
+      stars: 3,
+      starsMrt: 3.0,
+      name: "JR 웨스트 그룹 비아 인 하카타구치 에키마에",
+      walk: "하카타역 하카타구치 도보 약 4분",
+      summary: "하카타역 하카타구치에서 도보 4분. JR 웨스트 그룹의 깔끔한 비즈니스 호텔이에요.",
+      tags: ["JR 웨스트 그룹", "역 가까움", "가성비 3성"],
+      details: {
+        checkIn: "15:00",
+        checkOut: "10:00",
+        breakfast: "1층 규슈 메구미노 코즈치 07:00~10:00 · 세트 메뉴와 미니 뷔페 · 약 1,300~1,650엔(예약처별 안내 상이)",
+        facilities: "전용 주차 5대(사전 예약제, 1박 2,000엔) · 편의점 인접",
+        notice: "체크아웃이 10:00로 이른 편이에요.",
+        parking: "주차 5대 사전 예약제 · 1박 2,000엔"
+      },
+      rating: 4.5,
+      reviews: 1009,
+      link: "https://myrealt.rip/1MZiub5"
+    },
+    {
+      slug: "mitsui_garden_fukuoka_gion",
       area: "gion",
-      areaLabel: "기온역권",
+      areaLabel: "기온",
+      stars: 4,
+      starsMrt: 4.0,
       name: "미쓰이 가든 호텔 후쿠오카 기온",
-      meta: "기온역 5번 출구 도보 5분 · 하카타구치 도보 약 7분",
-      facts: [
-        { t: "체크인", v: "15:00 / 체크아웃 11:00" },
-        { t: "대욕장", v: "<strong>13층 대욕장·노천탕·스팀사우나 무료</strong> (15:00~01:00, 05:00~09:00 · 타투 제한 없음)" },
-        { t: "조식", v: "라이브 키친 뷔페 07:00~10:30 · 투숙객 <strong>2,860엔</strong>" }
-      ],
-      note: "하카타와 캐널시티·나카스 사이 중간 거점. 라이브 키친 조식 인기가 높아요.",
+      walk: "기온역 5번 출구 도보 약 5분 · 하카타구치 도보 약 7분",
+      summary: "하카타와 캐널시티·나카스 사이 중간 거점. 13층 대욕장과 라이브 키친 조식이 인기예요.",
+      tags: ["대욕장·노천탕", "스팀사우나", "조식 인기", "캐널시티 가까움"],
+      details: {
+        checkIn: "15:00",
+        checkOut: "11:00",
+        breakfast: "라이브 키친 뷔페 07:00~10:30 · 투숙객 2,860엔",
+        facilities: "13층 대욕장·노천탕·스팀사우나 무료(15:00~01:00, 05:00~09:00 · 타투 제한 없음)",
+        notice: "2027.1.10~15 법정 설비 점검 휴관 · 1/10 체크아웃 후 짐 보관 불가",
+        parking: null
+      },
+      rating: 4.5,
+      reviews: 1303,
       alert: "2027.1.10~15 법정 설비 점검 휴관 · 1/10 체크아웃 후 짐 보관 불가",
       link: "https://myrealt.rip/1MMNq27"
     },
     {
+      slug: "hakata_excel_hotel_tokyu",
+      area: "gion",
+      areaLabel: "기온",
+      stars: 4,
+      starsMrt: 4.0,
+      name: "하카타 엑셀 호텔 도큐",
+      walk: "지하철 나카스카와바타역 1번 출구 도보 약 1분 · 기온역 도보 약 8분(추정) · 하카타역 차로 약 7분",
+      summary: "나카스 카와바타역 바로 앞, 나카스 강변 호텔. 야타이 거리와 이치란 본점이 도보권이에요.",
+      tags: ["나카스 강변", "야타이·이치란 도보권", "조식 뷔페", "텐진 접근"],
+      details: {
+        checkIn: "15:00",
+        checkOut: "11:00",
+        breakfast: "2층 차콜 그릴 케야키 06:45~10:00 · 성인 약 2,800엔 · 약 60종 뷔페",
+        facilities: "객실 Superior·Standard 등 · 레스토랑 2곳 · 전통 있는 도큐 호텔",
+        notice: "기온역에서는 도보 약 8분 거리로, 엄밀히는 나카스카와바타역이 더 가까워요. 일부 리뷰에서 시설 노후화를 언급합니다.",
+        parking: null
+      },
+      rating: 4.3,
+      reviews: 1029,
+      link: "https://myrealt.rip/1MZkX56"
+    },
+    {
+      slug: "daiwa_roynet_hakata_gion",
+      area: "gion",
+      areaLabel: "기온",
+      stars: 3,
+      starsMrt: 3.0,
+      name: "다이와 로이넷 호텔 하카타 기온",
+      walk: "기온역 3번 출구 도보 약 1분 · JR 하카타역 도보 약 7분",
+      summary: "기온역 3번 출구에서 도보 1분. 체크인이 14시로 빠르고 조식이 05시부터예요.",
+      tags: ["기온역 도보 1분", "이른 조식 05:00", "14시 체크인"],
+      details: {
+        checkIn: "14:00",
+        checkOut: "11:00",
+        breakfast: "1층 야요이켄 05:00~10:00(LO 09:45) · 800엔 · 5종 정식 중 선택(밥 리필)",
+        facilities: "252실 · 코인 세탁 6층 24시간 · 주차 20대(1박 1,500엔)",
+        notice: "뷔페가 아니라 5종 정식 중 하나를 고르는 방식이에요. 구시다 신사 도보 5분, 캐널시티 도보 7분.",
+        parking: "주차 20대 · 1박 1,500엔 · 예약 불가"
+      },
+      rating: 4.4,
+      reviews: 1007,
+      link: "https://myrealt.rip/1MZj79c"
+    },
+    {
+      slug: "dormy_inn_hakata_gion",
+      area: "gion",
+      areaLabel: "기온",
+      stars: 3,
+      starsMrt: 3.0,
+      name: "도미 인 하카타 기온",
+      walk: "기온역 3번 출구 도보 1분 · JR 하카타역 도보 10분",
+      summary: "기온역 도보 1분, 천연온천 대욕장과 무료 야식 소바가 있는 도미 인. 2026년 4월 리뉴얼 오픈했어요.",
+      tags: ["천연온천", "무료 야식 소바", "2026년 리뉴얼"],
+      details: {
+        checkIn: "15:00",
+        checkOut: "11:00",
+        breakfast: "미즈타키 등 뷔페 06:30~09:30 · 2,500엔",
+        facilities: "천연온천 대욕장·암반 노천탕·사우나(15:00~익일 10:00)",
+        notice: "2026년 4월 1일 리뉴얼 오픈. 무료 야식 소바 21:30~23:00.",
+        parking: null
+      },
+      rating: 4.5,
+      reviews: 1007,
+      link: "https://myrealt.rip/1MMPzc8"
+    },
+    {
+      slug: "nishitetsu_croom_hakata_gion",
+      area: "gion",
+      areaLabel: "기온",
+      stars: 3,
+      starsMrt: 3.0,
+      name: "니시테츠 호텔 크롬 하카타 기온",
+      walk: "기온역 도보 약 6분 · 지하철 구시다신사마에역 도보 약 1분 · 캐널시티 하카타 도보 약 1분",
+      summary: "2023년 4월 오픈한 신축 호텔. 캐널시티 도보 1분, 대욕장과 무료 아이스크림이 있어요.",
+      tags: ["2023년 신축", "대욕장", "캐널시티 도보 1분", "조식 인기"],
+      details: {
+        checkIn: "15:00",
+        checkOut: "11:00",
+        breakfast: "2층 라운지 06:30~10:00(입장 마감 09:30) · 2,000엔",
+        facilities: "1층 대욕장(15:00~25:00, 06:00~09:30) · 무료 아이스크림 · 275실",
+        notice: "구시다신사마에역이 가장 가깝고, 기온역에서는 도보 약 6분입니다. 로비가 2층에 있어요.",
+        parking: null
+      },
+      rating: 4.6,
+      reviews: 851,
+      link: "https://myrealt.rip/1MZjZe8"
+    },
+    {
+      slug: "apa_hotel_hakata_gion_ekimae",
+      area: "gion",
+      areaLabel: "기온",
+      stars: 3,
+      starsMrt: 3.0,
+      name: "APA 호텔 하카타 기온 에키마에",
+      walk: "기온역 5번 출구 도보 약 1분 · JR 하카타역 하카타구치 도보 약 6분",
+      summary: "기온역 5번 출구 바로 앞. 전 객실 금연에 셀프 체크인으로 빠르게 머물기 좋은 비즈니스 호텔이에요.",
+      tags: ["기온역 도보 1분", "전 객실 금연", "셀프 체크인", "가성비 3성"],
+      details: {
+        checkIn: "15:00",
+        checkOut: "10:00",
+        breakfast: "1층 뷔페 07:00~10:00(LO 09:30) · 가격 미확인",
+        facilities: "308실 · 전 객실 금연 · 코인 세탁 · 자동 체크인 · 대욕장 없음",
+        notice: "체크아웃 10:00. 짐이 많으면 6번 출구 엘리베이터를 쓰세요.",
+        parking: null
+      },
+      rating: 4.3,
+      reviews: 813,
+      link: "https://myrealt.rip/1MZk851"
+    },
+    {
+      slug: "the_ritz_carlton_fukuoka",
       area: "tenjin",
-      areaLabel: "텐진역권",
+      areaLabel: "텐진",
+      stars: 5,
+      starsMrt: 5.0,
+      name: "더 리츠칼튼 후쿠오카",
+      walk: "텐진역 도보 약 7분 · 지하철 아카사카역 도보 약 5분(다이묘 가든 시티)",
+      summary: "다이묘 가든 시티 고층에 자리한 후쿠오카 첫 리츠칼튼. 인피니티 풀과 스파를 갖춘 럭셔리 호텔이에요.",
+      tags: ["5성 럭셔리", "인피니티 풀", "스파", "2023년 개관"],
+      details: {
+        checkIn: "15:00",
+        checkOut: "12:00",
+        breakfast: "뷔페 06:30~10:30",
+        facilities: "인피니티 실내 수영장·스파·피트니스 센터·레스토랑·바 · 167실(객실 50제곱미터급)",
+        notice: "텐진 중심가 안이지만 텐진역에서는 도보 약 7분 거리. 공항 차로 약 15~17분.",
+        parking: "주차 유료"
+      },
+      rating: 4.8,
+      reviews: 220,
+      link: "https://myrealt.rip/1MZkd44"
+    },
+    {
+      slug: "hotel_okura_fukuoka",
+      area: "tenjin",
+      areaLabel: "텐진",
+      stars: 5,
+      starsMrt: 4.5,
+      name: "호텔 오쿠라 후쿠오카",
+      walk: "지하철 나카스카와바타역 직결(6번 출구 도보 약 1분) · 텐진역까지 지하철 1정거장",
+      summary: "나카스카와바타역과 바로 이어진 하카타 리버레인의 격조 있는 호텔. 텐진·하카타 모두 지하철로 한두 정거장이에요.",
+      tags: ["5성 럭셔리", "지하철역 직결", "하카타 리버레인", "다이닝"],
+      details: {
+        checkIn: "15:00",
+        checkOut: "11:00",
+        breakfast: "1층 올데이 다이닝 카멜리아 뷔페(규슈 식재료 일식·양식)",
+        facilities: "레스토랑·바 7곳 이상 · 피트니스 · 주차 800대 · 하카타 리버레인 직결",
+        notice: "텐진 중심까지는 도보 약 10분 이상이라 지하철 1정거장 이용이 편해요. 2027년 1월 18일부터 리뉴얼 스위트·고층 객실 판매 시작(2027년 1월 17일 체크아웃까지는 현행 객실).",
+        parking: "주차 800대"
+      },
+      rating: 4.7,
+      reviews: 1018,
+      link: "https://myrealt.rip/1MZkj8c"
+    },
+    {
+      slug: "one_fukuoka_hotel",
+      area: "tenjin",
+      areaLabel: "텐진",
+      stars: 5,
+      starsMrt: 4.5,
+      name: "원 후쿠오카 호텔",
+      walk: "지하철 텐진역 직결 · 니시테츠 텐진역 도보 약 3분",
+      summary: "텐진역과 바로 이어진 ONE FUKUOKA BLDG 18~19층의 신축 럭셔리 호텔. 공항까지 지하철 11분이에요.",
+      tags: ["텐진역 직결", "2025년 오픈", "고층 전망", "신축"],
+      details: {
+        checkIn: "15:00",
+        checkOut: "12:00",
+        breakfast: "뷔페와 선택 메인 요리 세트 07:00~10:30(주문 마감 09:30)",
+        facilities: "올데이 다이닝·루프탑 카페&바·철판구이·카페 · 18~19층",
+        notice: "2025년 오픈. 루프탑 카페&바와 고층 전망이 강점이에요.",
+        parking: null
+      },
+      rating: 4.8,
+      reviews: 95,
+      link: "https://myrealt.rip/1MZkodb"
+    },
+    {
+      slug: "solaria_nishitetsu_hotel_fukuoka",
+      area: "tenjin",
+      areaLabel: "텐진",
+      stars: 4,
+      starsMrt: 4.0,
       name: "솔라리아 니시테츠 호텔 후쿠오카",
-      meta: "니시테츠 후쿠오카(텐진)역 직결 · 지하철 텐진역 도보 5분",
-      facts: [
-        { t: "체크인", v: "15:00 / 체크아웃 11:00" },
-        { t: "대욕장", v: "미확인 (예약 전 확인)" },
-        { t: "조식", v: "17층 Red flamma 07:00~10:00 · <strong>3,300엔</strong>" },
-        { t: "객실", v: "더블 22㎡ · 모더레이트 트윈 28.4㎡" }
-      ],
-      note: "공항에서 11분. 백화점·쇼핑·야타이 중심 여행에 최적.",
-      alert: "",
+      walk: "니시테츠 후쿠오카(텐진)역 직결 · 지하철 텐진역 도보 5분",
+      summary: "니시테츠 텐진역과 바로 이어진 텐진 중심 호텔. 백화점·쇼핑·야타이 여행에 최적이에요.",
+      tags: ["텐진역 직결", "쇼핑·야타이 도보권", "17층 조식"],
+      details: {
+        checkIn: "15:00",
+        checkOut: "11:00",
+        breakfast: "17층 Red flamma 07:00~10:00 · 3,300엔",
+        facilities: "대욕장 미확인(예약 전 확인) · 더블 22제곱미터 · 모더레이트 트윈 28.4제곱미터",
+        notice: "공항에서 지하철 약 11분.",
+        parking: null
+      },
+      rating: 4.6,
+      reviews: 1094,
       link: "https://myrealt.rip/1MMQD47"
+    },
+    {
+      slug: "nishitetsu_grand_hotel",
+      area: "tenjin",
+      areaLabel: "텐진",
+      stars: 4,
+      starsMrt: 4.0,
+      name: "니시테츠 그랜드 호텔",
+      walk: "지하철 텐진역 2번 출구 도보 약 1분 · 니시테츠 텐진역 도보 약 5분",
+      summary: "텐진역 2번 출구에서 도보 1분. 70미터 폭포 정원을 바라보며 조식 뷔페를 즐길 수 있는 전통 호텔이에요.",
+      tags: ["텐진역 도보 1분", "1969년 개업", "정원 폭포", "조식 뷔페"],
+      details: {
+        checkIn: "15:00",
+        checkOut: "11:00",
+        breakfast: "1층 그랑카페 07:00~10:00 · 성인 3,300엔(2027-03-31까지) · 2027-04-01부터 3,800엔",
+        facilities: "279실 · 레스토랑·바 여러 곳 · 전 객실 무선 인터넷",
+        notice: "2027년 4월 1일부터 성인 조식 요금이 3,800엔으로 인상됩니다.",
+        parking: "주차 있음"
+      },
+      rating: 4.6,
+      reviews: 2141,
+      link: "https://myrealt.rip/1MZkvbd"
+    },
+    {
+      slug: "candeo_hotels_fukuoka_tenjin",
+      area: "tenjin",
+      areaLabel: "텐진",
+      stars: 4,
+      starsMrt: 4.0,
+      name: "칸데오 호텔 후쿠오카 텐진",
+      walk: "지하철 텐진미나미역 도보 약 4분 · 텐진역 도보 약 9분(동12C 출구)",
+      summary: "10층 옥상 스카이스파(노천탕·사우나)를 갖춘 텐진 호텔. 텐진미나미역이 가까워요.",
+      tags: ["스카이스파", "노천탕·사우나", "10층 대욕장"],
+      details: {
+        checkIn: "15:00",
+        checkOut: "11:00",
+        breakfast: "9층 레스토랑 06:30~09:30 · 성인 1,650엔",
+        facilities: "10층 스카이스파 대욕장·노천탕·사우나(15:00~익일 11:00, 사우나 02:00~06:00 휴무 무료)",
+        notice: "2027.1.4~2.24 층별 리모델링 공사 · 2027.1.4~15 조식·대욕장 휴무(공식 공지 2026-12-03). 객실이 좁은 편.",
+        parking: "주차 유료"
+      },
+      rating: 4.2,
+      reviews: 1010,
+      alert: "2027.1.4~2.24 리모델링 공사 · 1.4~15 조식·대욕장 휴무",
+      link: "https://myrealt.rip/1MZl165"
+    },
+    {
+      slug: "cross_life_hakata_tenjin",
+      area: "tenjin",
+      areaLabel: "텐진",
+      stars: 3,
+      starsMrt: 3.0,
+      name: "크로스 라이프 하카타 텐진",
+      walk: "지하철 텐진미나미역 6번 출구 도보 약 5~7분 · 텐진역 도보 약 8~10분",
+      summary: "하루요시 지역의 깔끔한 3성 호텔. 대욕장·사우나와 55종 조식 뷔페를 갖췄어요.",
+      tags: ["대욕장·사우나", "전 객실 금연", "조식 55종 뷔페"],
+      details: {
+        checkIn: "15:00",
+        checkOut: "11:00",
+        breakfast: "1층 레스토랑 07:00~10:00(LO 09:30) · 성인 1,800엔 · 약 55종 뷔페",
+        facilities: "대욕장·사우나 · 전 객실 금연 · 주차 기계식(예약 필수, 1박 1,700엔)",
+        notice: "텐진역에서는 도보 약 8~10분, 하카타역에서는 도보 15~20분 거리입니다.",
+        parking: "기계식 주차 · 예약 필수 · 1박 1,700엔"
+      },
+      rating: 4.4,
+      reviews: 1038,
+      link: "https://myrealt.rip/1MZlA19"
+    },
+    {
+      slug: "hotel_monte_hermana_fukuoka",
+      area: "tenjin",
+      areaLabel: "텐진",
+      stars: 3,
+      starsMrt: 3.5,
+      name: "호텔 몬테 에르마나 후쿠오카",
+      walk: "지하철 와타나베도리역 도보 약 4분 · 텐진 지하상가 도보 약 5분",
+      summary: "와타나베도리역 도보 4분. 텐진 지하상가와 캐널시티 사이에 있어 어디든 걷기 좋아요.",
+      tags: ["텐진 지하상가 도보권", "373실", "조식 뷔페"],
+      details: {
+        checkIn: "15:00",
+        checkOut: "11:00",
+        breakfast: "1층 뷔페 07:00~09:30(요일에 따라 변동)",
+        facilities: "373실 · 대욕장 없음 · 주차 유료",
+        notice: "대욕장은 없습니다. 텐진 지하상가 도보 5분, 캐널시티 도보 10분.",
+        parking: "주차 1박 1,500엔"
+      },
+      rating: 4.4,
+      reviews: 1041,
+      link: "https://myrealt.rip/1MZlO8c"
+    },
+    {
+      slug: "lamp_light_books_hotel_fukuoka",
+      area: "tenjin",
+      areaLabel: "텐진",
+      stars: 3,
+      starsMrt: 3.0,
+      name: "램프 라이트 북스 호텔 후쿠오카",
+      walk: "지하철 텐진역 3번 출구 도보 약 8분 · 지하철 아카사카역 5번 출구 도보 약 6분",
+      summary: "24시간 서점·카페와 함께 있는 다이묘의 독서 테마 호텔. 조용하고 감성적인 숙소를 찾을 때 좋아요.",
+      tags: ["서점·카페 병설", "다이묘 감성", "전 객실 금연"],
+      details: {
+        checkIn: "15:00",
+        checkOut: "10:00",
+        breakfast: "1층 카페 07:00~09:30 · 샌드위치 또는 핫도그+샐러드+음료 세트(투숙객 한정)",
+        facilities: "104실 · 전 객실 금연 · 1층 24시간 서점·카페(약 4,000권) · 코인 세탁 2대 · 자전거 대여",
+        notice: "체크아웃 10:00. 텐진역 3번 출구는 07:00~22:00만 이용할 수 있어요. 주차장 없음.",
+        parking: "주차장 없음"
+      },
+      rating: 4.6,
+      reviews: 558,
+      link: "https://myrealt.rip/1MZlH61"
     }
   ];
 
+  function escHtml(v) {
+    return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function fmtCount(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function hotelMatches(h) {
+    if (currentArea !== "all" && h.area !== currentArea) return false;
+    if (currentStars !== "all" && String(h.stars) !== currentStars) return false;
+    return true;
+  }
   function renderHotels() {
-    var list = currentArea === "all" ? hotels : hotels.filter(function(h) { return h.area === currentArea; });
+    var list = hotels.filter(hotelMatches);
     var el = $("hotelGrid");
     el.innerHTML = list.map(function(h) {
-      var factsHtml = h.facts && h.facts.length ?
-        '<dl class="facts">' + h.facts.map(function(f) { return '<div><dt>' + f.t + '</dt><dd>' + f.v + '</dd></div>'; }).join("") + '</dl>' : "";
-      return '<article class="hotel-item">' +
-        '<div class="hotel-head">' +
-          '<h3 class="hotel-name">' + h.name + '</h3>' +
-          '<span class="area-pill ' + h.area + '">' + h.areaLabel + '</span>' +
+      var d = h.details || {};
+      var rows = [];
+      function addFact(label, val) { if (val) rows.push('<div><dt>' + label + '</dt><dd>' + escHtml(val) + '</dd></div>'); }
+      addFact("체크인", d.checkIn);
+      addFact("체크아웃", d.checkOut);
+      addFact("조식", d.breakfast);
+      addFact("시설", d.facilities);
+      addFact("공지", d.notice);
+      addFact("주차", d.parking);
+      var mrtNote = (h.starsMrt != null && Number(h.starsMrt) !== Number(h.stars)) ?
+        '<span class="star-mrt">마이리얼트립 ' + h.starsMrt + '★</span>' : "";
+      var ratingHtml = (h.rating != null) ?
+        '<span class="hotel-rating">★ ' + h.rating + (h.reviews != null ? ' <small>(' + fmtCount(h.reviews) + ')</small>' : '') + '</span>' : "";
+      var tagsHtml = (h.tags || []).slice(0, 3).map(function(t) { return '<span class="htag">' + escHtml(t) + '</span>'; }).join("");
+      return '<article class="hotel-item" data-area="' + h.area + '" data-stars="' + h.stars + '">' +
+        '<div class="hotel-top">' +
+          '<span class="star-badge s' + h.stars + '">' + h.stars + '성</span>' +
+          mrtNote +
+          '<span class="area-pill ' + h.area + '">' + escHtml(h.areaLabel) + '</span>' +
+          ratingHtml +
         '</div>' +
-        '<p class="hotel-meta">' + h.meta + '</p>' +
-        factsHtml +
-        '<p class="hotel-note">' + h.note + '</p>' +
-        (h.alert ? '<span class="tag red">' + h.alert + '</span>' : '') +
-        (h.link ? '<div class="hotel-cta"><a class="cta-btn" href="' + h.link + '" target="_blank" rel="sponsored noopener noreferrer">마이리얼트립 최저가 확인 →</a></div>' : '') +
-        '</article>';
+        '<h3 class="hotel-name">' + escHtml(h.name) + '</h3>' +
+        '<p class="hotel-walk">' + escHtml(h.walk) + '</p>' +
+        '<p class="hotel-summary">' + escHtml(h.summary) + '</p>' +
+        '<div class="hotel-tags">' + tagsHtml + '</div>' +
+        (h.alert ? '<p class="hotel-alert" role="note"><strong>공지</strong> ' + escHtml(h.alert) + '</p>' : '') +
+        '<details class="hotel-details"><summary>체크인·조식·공지 보기</summary>' +
+          '<dl class="facts">' + rows.join("") + '</dl>' +
+        '</details>' +
+        (h.link ? '<div class="hotel-cta"><a class="cta-btn" href="' + escHtml(h.link) + '" target="_blank" rel="sponsored noopener noreferrer">예약·가격 보기 →</a></div>' : '') +
+      '</article>';
     }).join("");
+    var emptyEl = $("hotelEmpty");
+    if (emptyEl) emptyEl.hidden = list.length !== 0;
+    var emptyText = $("hotelEmptyText");
+    if (emptyText) {
+      if (currentArea === "gion" && currentStars === "5") {
+        emptyText.textContent = "기온역 도보권에는 실제 5성급 호텔이 없어요 · 하카타나 텐진 탭을 확인해 보세요.";
+      } else {
+        emptyText.textContent = "조건에 맞는 숙소가 없어요 · 다른 지역이나 성급을 골라 보세요.";
+      }
+    }
+    var countEl = $("hotelCount");
+    if (countEl) {
+      countEl.textContent = (currentArea === "all" && currentStars === "all") ?
+        ("총 " + list.length + "곳") : ("조건에 맞는 숙소 " + list.length + "곳");
+      countEl.classList.toggle("is-empty", list.length === 0);
+    }
+    return list.length;
   }
 
   function syncChips(containerId, attr, value) {
@@ -2027,8 +2582,28 @@
     currentParty = v; storeSet("fuk_party", v); syncChips("partyChips", "party", v); renderPass();
   });
   bindChips("areaChips", "area", function(v) {
-    currentArea = v; storeSet("fuk_area", v); syncChips("areaChips", "area", v); renderHotels();
+    if (["all", "hakata", "gion", "tenjin"].indexOf(v) === -1) return;
+    currentArea = v; storeSet("fuk_area", v); syncChips("areaChips", "area", v);
+    var count = renderHotels();
+    trackGa("hotel_filter", { area: currentArea, stars: currentStars, count: count, city: "fukuoka" });
   });
+  bindChips("starChips", "stars", function(v) {
+    if (["all", "5", "4", "3"].indexOf(v) === -1) return;
+    currentStars = v; storeSet("fuk_stars", v); syncChips("starChips", "stars", v);
+    var count = renderHotels();
+    trackGa("hotel_filter", { area: currentArea, stars: currentStars, count: count, city: "fukuoka" });
+  });
+  var hotelResetBtn = $("hotelReset");
+  if (hotelResetBtn) {
+    hotelResetBtn.addEventListener("click", function() {
+      currentArea = "all"; currentStars = "all";
+      storeSet("fuk_area", "all"); storeSet("fuk_stars", "all");
+      syncChips("areaChips", "area", "all");
+      syncChips("starChips", "stars", "all");
+      var count = renderHotels();
+      trackGa("hotel_filter", { area: currentArea, stars: currentStars, count: count, city: "fukuoka" });
+    });
+  }
 
   /* ================= Airport filter ================= */
   var airportFilter = storeGet("fuk_air") || "all";
@@ -2469,6 +3044,7 @@
   syncChips("routeChips", "route", currentRoute);
   syncChips("partyChips", "party", currentParty);
   syncChips("areaChips", "area", currentArea);
+  syncChips("starChips", "stars", currentStars);
   renderPass();
   renderHotels();
   applyAirportFilter();
