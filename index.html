@@ -33,6 +33,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&display=swap">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-65NJ4RTDE1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-65NJ4RTDE1');
+</script>
 <style>
   :root {
     color-scheme: light;
@@ -648,5 +656,17 @@
   <p class="foot-note">안내: 각 도시 가이드의 요금·운영 정보는 페이지에 표기된 기준일의 공식 안내와 공개 정보를 바탕으로 정리했어요. 환율과 예산 계산 결과는 참고용 추정치이니 실제 예약·출발 전 공식 사이트에서 최신 내용을 확인해 주세요.</p>
   <p class="foot-brand">TripNote KR <span>— 직접 계산하고 비교하는 여행 가이드</span></p>
 </div>
+<script>
+  // GA4: city_open when a live city card is clicked
+  document.addEventListener("click", function(ev) {
+    var t = ev && ev.target;
+    var a = t && t.closest ? t.closest("a") : null;
+    if (!a || !a.classList || !a.classList.contains("city-card")) return;
+    var href = String(a.getAttribute("href") || "");
+    if (href.indexOf("fukuoka") === -1) return;
+    if (typeof gtag !== "function") return;
+    try { gtag("event", "city_open", { city: "fukuoka" }); } catch (e) {}
+  });
+</script>
 </body>
 </html>

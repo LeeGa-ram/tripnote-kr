@@ -32,6 +32,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&display=swap">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-65NJ4RTDE1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-65NJ4RTDE1');
+  </script>
 <style>
   :root {
     color-scheme: light;
@@ -2386,6 +2394,13 @@
       }
     });
     stayListEl.addEventListener("click", function(ev) {
+      var mapLink = ev.target && ev.target.closest ? ev.target.closest(".stay-map") : null;
+      if (mapLink) {
+        var mIdx = stayIdxFromEvent(ev);
+        var mSt = calcState.stays[mIdx];
+        if (mSt) trackGa("map_click", { stay_name: stayName(mSt, mIdx), city: "fukuoka" });
+        return;
+      }
       var btn = ev.target && ev.target.closest ? ev.target.closest(".stay-del") : null;
       if (!btn || calcState.stays.length <= 1) return;
       var idx = stayIdxFromEvent(ev);
@@ -2402,6 +2417,7 @@
     calcState.stays.forEach(function(st) { assigned += clampNights(st.nights); });
     var remain = tripNights - assigned;
     calcState.stays.push({ name: "", nights: remain > 0 ? remain : 1, price: 0 });
+    trackGa("stay_add", { stay_count: calcState.stays.length, city: "fukuoka" });
     renderStays();
     applyBudgetChange();
     var inputs = $("stayList").querySelectorAll(".stay-name");
@@ -2563,6 +2579,14 @@
   var shareBtn = $("shareBudget");
   if (shareBtn) {
     shareBtn.addEventListener("click", function() {
+      var rGa = computeBudget(calcState);
+      trackGa("budget_share", {
+        nights: rGa.nights,
+        adults: calcState.adults,
+        children: calcState.children,
+        total_krw: rGa.totalKrw,
+        city: "fukuoka"
+      });
       var text = budgetShareText();
       shareBtn.dataset.shareText = text;
       if (typeof navigator !== "undefined" && navigator.share) {
@@ -2608,6 +2632,25 @@
   }
 
 
+
+  /* ================= GA4 event tracking (public build; no-op offline) ================= */
+  function trackGa(name, params) {
+    if (typeof gtag !== "function") return;
+    try { gtag("event", name, params || {}); } catch (e) {}
+  }
+  document.addEventListener("click", function(ev) {
+    var t = ev && ev.target;
+    var a = t && t.closest ? t.closest("a") : null;
+    if (!a) return;
+    var rel = String(a.getAttribute("rel") || "");
+    var href = String(a.getAttribute("href") || "");
+    if (!(/(^|\s)sponsored(\s|$)/.test(rel) || href.indexOf("myrealt.rip") !== -1)) return;
+    trackGa("affiliate_click", {
+      link_text: String(a.textContent || "").replace(/\s+/g, " ").trim(),
+      link_url: href,
+      city: "fukuoka"
+    });
+  });
 
   /* ================= Init ================= */
   syncChips("routeChips", "route", currentRoute);
