@@ -2,8 +2,8 @@
 
 직접 계산하고 비교하는 여행 가이드 허브입니다. 루트(`/`)는 도시별 가이드를 모아 보여 주는 **TripNote KR** 허브이고, 지금은 **후쿠오카 가이드**(`/fukuoka/`)가 열려 있습니다. 오사카·교토, 도쿄, 다낭·호이안 가이드는 준비 중으로 표시됩니다.
 
-- **공개 사이트 (Cloudflare Workers)**: https://tripnote-kr.sd156.workers.dev/
-- **후쿠오카 가이드**: https://tripnote-kr.sd156.workers.dev/fukuoka/
+- **공개 사이트 (Cloudflare Workers)**: https://tripnote-kr.pages.dev/
+- **후쿠오카 가이드**: https://tripnote-kr.pages.dev/fukuoka/
 - **GitHub Pages 미러**: https://leega-ram.github.io/tripnote-kr/ (`main`과 `gh-pages` 브랜치가 같은 커밋을 가리킴)
 - **저장소**: https://github.com/LeeGa-ram/tripnote-kr (구 `fukuoka-guide`, 이름 변경됨)
 
@@ -11,9 +11,9 @@
 
 - `index.html` — **TripNote KR 루트 허브**. 히어로(트립/노트 한글 낙관 + TripNote KR 브랜드), 도시 카드 그리드(후쿠오카 `./fukuoka/`로 연결되는 운영 중 카드 + 오사카·교토·도쿄·다낭·호이안 준비 중 카드), 가이드 원칙, 광고·제휴 안내. `fukuoka-build/hub.html`에서 생성됩니다.
 - `og-image.png` — 루트 허브 1200×630 소셜 공유 이미지 (`fukuoka-build/make_hub_og_image.py`로 생성).
-- `fukuoka/index.html` — **후쿠오카 가이드** (`fukuoka-build/template.html` + `build.py`로 생성). 상단에 `← TripNote 홈` 링크(`../`)가 있고, 예산 공유 문구의 링크는 `https://tripnote-kr.sd156.workers.dev/fukuoka/`입니다.
+- `fukuoka/index.html` — **후쿠오카 가이드** (`fukuoka-build/template.html` + `build.py`로 생성). 상단에 `← TripNote 홈` 링크(`../`)가 있고, 예산 공유 문구의 링크는 `https://tripnote-kr.pages.dev/fukuoka/`입니다.
 - `fukuoka/og-image.png` — 후쿠오카 가이드 1200×630 소셜 공유 이미지 (`fukuoka-build/make_og_image.py`로 생성).
-- `robots.txt` / `sitemap.xml` — 검색엔진 색인용. 루트(`/`)와 `/fukuoka/` 두 주소를 `https://tripnote-kr.sd156.workers.dev/` 기준으로 안내합니다.
+- `robots.txt` / `sitemap.xml` — 검색엔진 색인용. 루트(`/`)와 `/fukuoka/` 두 주소를 `https://tripnote-kr.pages.dev/` 기준으로 안내합니다.
 - `.nojekyll` — GitHub Pages Jekyll 비활성화.
 
 ## 후쿠오카 가이드에 담긴 것

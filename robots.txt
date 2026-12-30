@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tripnote-kr.sd156.workers.dev/sitemap.xml
+Sitemap: https://tripnote-kr.pages.dev/sitemap.xml
