@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#F6F0E4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1322" media="(prefers-color-scheme: dark)">
 <title>후쿠오카 숙소·패스 비교｜공항 이동·교통패스·유후인 료칸 (2026.12)</title>
-<meta name="description" content="후쿠오카 공항에서 하카타·텐진 이동법, 산큐패스·JR 북큐슈 패스 비교, 하카타·기온·텐진 시내 호텔 24곳(3~5성급)과 유후인 료칸 5곳을 2026년 12월 기준으로 한눈에 정리했어요.">
+<meta name="description" content="후쿠오카 공항에서 하카타·텐진 이동법, 산큐패스·JR 북큐슈 패스 비교, 하카타·기온·텐진 시내 호텔 42곳 (3~5성급)과 유후인 료칸 5곳을 2026년 12월 기준으로 한눈에 정리했어요.">
   <meta name="naver-site-verification" content="d50227d1fbfdb21d91ba15f2647f950f249a4ed5" />
   <meta name="google-site-verification" content="hSW9X9RZtxuUiBmpxr0rcvCM5ANIPtaXh1cYYPrUqUE" />
   <link rel="canonical" href="https://tripnote-kr.pages.dev/fukuoka/">
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="TripNote KR">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="후쿠오카 숙소·패스 비교｜공항 이동·교통패스·유후인 료칸 (2026.12)">
-  <meta property="og:description" content="후쿠오카 공항 이동법, 산큐패스·JR 북큐슈 패스 비교, 하카타·기온·텐진 시내 호텔 24곳(3~5성급)과 유후인 료칸 5곳을 한눈에 정리했어요. 여행 예산은 전용 계산기에서 바로 계산해요.">
+  <meta property="og:description" content="후쿠오카 공항 이동법, 산큐패스·JR 북큐슈 패스 비교, 하카타·기온·텐진 시내 호텔 42곳 (3~5성급)과 유후인 료칸 5곳을 한눈에 정리했어요. 여행 예산은 전용 계산기에서 바로 계산해요.">
   <meta property="og:url" content="https://tripnote-kr.pages.dev/fukuoka/">
   <meta property="og:image" content="https://tripnote-kr.pages.dev/fukuoka/og-image.png">
   <meta property="og:image:type" content="image/png">
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="후쿠오카 공항 이동·교통패스·숙소·유후인 료칸 가이드">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="후쿠오카 숙소·패스 비교｜공항 이동·교통패스·유후인 료칸 (2026.12)">
-  <meta name="twitter:description" content="공항 이동, 산큐패스 vs JR 북큐슈 레일패스, 하카타·기온·텐진 시내 호텔 24곳(3~5성급), 유후인 료칸 5곳을 한 페이지에.">
+  <meta name="twitter:description" content="공항 이동, 산큐패스 vs JR 북큐슈 레일패스, 하카타·기온·텐진 시내 호텔 42곳 (3~5성급), 유후인 료칸 5곳을 한 페이지에.">
   <meta name="twitter:image" content="https://tripnote-kr.pages.dev/fukuoka/og-image.png">
   <meta name="twitter:image:alt" content="후쿠오카 공항 이동·교통패스·숙소·유후인 료칸 가이드">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -955,6 +955,7 @@
   .hotel-count-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
   .hotel-count { margin: 0; display: inline-flex; align-items: center; min-height: 28px; padding: 3px 11px; border-radius: 999px; background: var(--accent-bg); color: var(--accent-text); font-size: 12px; font-weight: 700; letter-spacing: -0.005em; }
   .hotel-count.is-empty { background: var(--warn-bg); color: var(--warn-text); }
+  .hotel-agoda-note { margin: 8px 0 0; font-size: 11.5px; line-height: 1.55; letter-spacing: -0.005em; color: var(--quiet); }
   .hotel-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
   @media (min-width: 700px) { .hotel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1040px) { .hotel-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -975,6 +976,9 @@
   .hotel-walk { margin: 0; font-size: 12.5px; line-height: 1.55; letter-spacing: -0.005em; color: var(--quiet); }
   .hotel-summary { margin: 1px 0 0; font-size: 13px; line-height: 1.58; letter-spacing: -0.008em; }
   .hotel-tags { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+  .hotel-agoda { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; min-width: 0; }
+  .agoda-badge { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 9px; border-radius: 999px; background: var(--blue-bg); color: var(--blue-text); font-size: 11.5px; font-weight: 700; letter-spacing: -0.005em; line-height: 1.3; white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; }
+  .agoda-loc { font-size: 11px; font-weight: 600; letter-spacing: -0.005em; color: var(--quiet); white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; }
   .htag { display: inline-block; padding: 3px 8px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--quiet); font-size: 11px; font-weight: 600; letter-spacing: -0.005em; line-height: 1.35; white-space: nowrap; }
   .hotel-alert { margin: 1px 0 0; padding: 8px 10px; border-radius: 11px; background: var(--red-bg); color: var(--red-text); font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: -0.005em; }
   .hotel-alert strong { font-weight: 700; }
@@ -985,6 +989,8 @@
   .hotel-details[open] summary::after { content: "－"; }
   .hotel-details .facts { margin-top: 6px; }
   .hotel-cta { margin-top: auto; padding-top: 4px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .hotel-cta .cta-btn { flex: 1 1 128px; width: auto; padding: 8px 10px; }
+  .cta-btn.cta-sub { background: var(--card); color: var(--accent-text); border: 1px solid var(--line); }
   .hotel-empty { margin-top: 12px; padding: 18px 14px; border-radius: 18px; border: 1px dashed var(--line); background: var(--fill); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .hotel-empty p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--quiet); }
   .hotel-empty .ghost-btn { min-height: 44px; padding: 8px 16px; cursor: pointer; font-family: inherit; }
@@ -1229,12 +1235,12 @@
       <a class="home-link" href="../">← TripNote 홈</a>
       <span class="hanko" aria-hidden="true"><span>후쿠</span><span>오카</span></span>
       <h1>후쿠오카 여행,<br><em>예산과 동선</em>을 한눈에</h1>
-      <p class="hero-lead">2026년 12월 공식 안내 기준. 공항에서 하카타·텐진까지 가는 법, 교통패스 비교, 시내 호텔 24곳(3~5성급)과 유후인 료칸 5곳을 한 페이지에 정리했어요. 여행 예산은 전용 계산기에서 출국일·귀국일로 바로 계산해요.</p>
+      <p class="hero-lead">2026년 12월 공식 안내 기준. 공항에서 하카타·텐진까지 가는 법, 교통패스 비교, 시내 호텔 42곳 (3~5성급)과 유후인 료칸 5곳을 한 페이지에 정리했어요. 여행 예산은 전용 계산기에서 출국일·귀국일로 바로 계산해요.</p>
       <ul class="hero-stats" aria-label="핵심 요약">
         <li><span class="num">5분</span><span class="stat-label">공항→하카타 지하철</span></li>
         <li><span class="num">¥260</span><span class="stat-label">공항철도 성인 요금</span></li>
         <li><span class="num">0:35</span><span class="stat-label">주중 막차 (2026.4~)</span></li>
-        <li><span class="num">24곳</span><span class="stat-label">시내 호텔 (3~5성급)</span></li>
+        <li><span class="num">42곳</span><span class="stat-label">시내 호텔 (3~5성급)</span></li>
       </ul>
       <a class="hero-cta" href="../budget/?city=fukuoka" data-budget-source="hero">🧮 후쿠오카 예산 계산하기 →</a>
     </div>
@@ -1680,19 +1686,19 @@
     <div class="sec-head">
       <span class="sec-num" aria-hidden="true">04</span>
       <div class="sec-head-text">
-        <h2 id="hotelsTitle">시내 호텔 비교 (3~5성급 24곳)</h2>
-        <p class="sub">지역과 성급을 먼저 고르세요. 역 출구·공항 이동·대욕장 여부는 카드의 <b>체크인·조식·공지 보기</b>에서 확인할 수 있어요.</p>
+        <h2 id="hotelsTitle">시내 호텔 비교 (3~5성급 42곳)</h2>
+        <p class="sub">지역·성급·정렬을 고르세요. 마이리얼트립 제휴 호텔 24곳은 카드의 <b>체크인·조식·공지 보기</b>에서 자세히, 아고다에서 찾은 18곳은 확인된 도보 거리·평점·리뷰를 바로 보여 드려요.</p>
       </div>
     </div>
 
-    <div class="hotel-filter" role="group" aria-label="숙소 이중 필터">
+    <div class="hotel-filter" role="group" aria-label="숙소 필터·정렬">
       <div class="hotel-filter-row">
         <span class="hotel-filter-label" id="areaFilterLabel">지역</span>
         <div class="chips" id="areaChips" role="group" aria-labelledby="areaFilterLabel">
-          <button type="button" class="chip active" data-area="all" aria-pressed="true">전체 (24)</button>
-          <button type="button" class="chip" data-area="hakata" aria-pressed="false">하카타역 (9)</button>
-          <button type="button" class="chip" data-area="gion" aria-pressed="false">기온역 (6)</button>
-          <button type="button" class="chip" data-area="tenjin" aria-pressed="false">텐진역 (9)</button>
+          <button type="button" class="chip active" data-area="all" aria-pressed="true">전체 (42)</button>
+          <button type="button" class="chip" data-area="hakata" aria-pressed="false">하카타역 (16)</button>
+          <button type="button" class="chip" data-area="gion" aria-pressed="false">기온역 (10)</button>
+          <button type="button" class="chip" data-area="tenjin" aria-pressed="false">텐진역 (16)</button>
         </div>
       </div>
       <div class="hotel-filter-row">
@@ -1704,10 +1710,20 @@
           <button type="button" class="chip" data-stars="3" aria-pressed="false">3성</button>
         </div>
       </div>
+      <div class="hotel-filter-row">
+        <span class="hotel-filter-label" id="sortFilterLabel">정렬</span>
+        <div class="chips" id="sortChips" role="group" aria-labelledby="sortFilterLabel">
+          <button type="button" class="chip active" data-sort="reviews" aria-pressed="true">리뷰 많은 순</button>
+          <button type="button" class="chip" data-sort="score" aria-pressed="false">평점 높은 순</button>
+          <button type="button" class="chip" data-sort="stars" aria-pressed="false">성급 순</button>
+        </div>
+      </div>
       <div class="hotel-count-row">
-        <p class="hotel-count" id="hotelCount" aria-live="polite">총 24곳</p>
+        <p class="hotel-count" id="hotelCount" aria-live="polite">총 42곳</p>
       </div>
     </div>
+
+    <p class="hotel-agoda-note" id="agodaNote">* 아고다 버튼은 현재 공식 아고다 페이지로 연결되며, 제휴 승인 후 제휴 링크로 전환됩니다. 평점·리뷰 수는 2026-12-31 조회 기준.</p>
 
     <div class="hotel-grid" id="hotelGrid"></div>
 
@@ -1920,10 +1936,12 @@
   var currentParty = storeGet("fuk_party") || "adult";
   var currentArea = storeGet("fuk_area") || "all";
   var currentStars = storeGet("fuk_stars") || "all";
+  var currentSort = storeGet("fuk_sort") || "reviews";
   if (!passData[currentRoute]) currentRoute = "yufuin_only";
   if (currentParty !== "adult" && currentParty !== "family") currentParty = "adult";
   if (["all", "hakata", "gion", "tenjin"].indexOf(currentArea) === -1) currentArea = "all";
   if (["all", "5", "4", "3"].indexOf(currentStars) === -1) currentStars = "all";
+  if (["reviews", "score", "stars"].indexOf(currentSort) === -1) currentSort = "reviews";
 
   var PASS_LINKS = {
     sanq: { label: "산큐패스 최저가 확인", url: "https://myrealt.rip/1MMPR69" },
@@ -1960,7 +1978,7 @@
       area: "hakata",
       areaLabel: "하카타",
       stars: 5,
-      starsMrt: 5.0,
+      starsMrt: 5,
       name: "그랜드 하얏트 후쿠오카",
       walk: "하카타역 하카타구치 도보 약 10분 · 캐널시티 하카타 직결(지하철 나카스카와바타역·기온역 도보권)",
       summary: "캐널시티 하카타와 바로 연결된 5성급 호텔. 하카타역까지는 도보 10분 거리지만 쇼핑·야타이·나카스가 가까워요.",
@@ -1975,7 +1993,12 @@
       },
       rating: 4.6,
       reviews: 1010,
-      link: "https://myrealt.rip/1MZiFf6"
+      link: "https://myrealt.rip/1MZiFf6",
+      agodaScore: 8.8,
+      agodaReviews: 3815,
+      agodaLoc: 9.2,
+      agodaUrl: "https://www.agoda.com/ko-kr/grand-hyatt-fukuoka/hotel/fukuoka-jp.html",
+      agodaStars: 5
     },
     {
       slug: "miyako_hotel_hakata",
@@ -1997,7 +2020,12 @@
       },
       rating: 4.8,
       reviews: 1828,
-      link: "https://myrealt.rip/1MZhz43"
+      link: "https://myrealt.rip/1MZhz43",
+      agodaScore: 9.2,
+      agodaReviews: 17078,
+      agodaLoc: 9.7,
+      agodaUrl: "https://www.agoda.com/ko-kr/miyako-hotel-hakata/hotel/fukuoka-jp.html",
+      agodaStars: 5
     },
     {
       slug: "hotel_nikko_fukuoka",
@@ -2019,14 +2047,19 @@
       },
       rating: 4.7,
       reviews: 1009,
-      link: "https://myrealt.rip/1MMQI5b"
+      link: "https://myrealt.rip/1MMQI5b",
+      agodaScore: 8.9,
+      agodaReviews: 15669,
+      agodaLoc: 9.4,
+      agodaUrl: "https://www.agoda.com/ko-kr/hotel-nikko-fukuoka/hotel/fukuoka-jp.html",
+      agodaStars: 5
     },
     {
       slug: "jr_kyushu_hotel_blossom_hakata_chuo",
       area: "hakata",
       areaLabel: "하카타",
       stars: 4,
-      starsMrt: 4.0,
+      starsMrt: 4,
       name: "JR 큐슈 호텔 블로섬 하카타 센트럴",
       walk: "하카타역 하카타구치 도보 2분(서19 출구 1분) · 공항 지하철 5분",
       summary: "하카타역 하카타구치에서 도보 2분. 유후인·신칸센 아침 일정에 최적이에요.",
@@ -2041,14 +2074,19 @@
       },
       rating: 4.6,
       reviews: 1796,
-      link: "https://myrealt.rip/1MMPg10"
+      link: "https://myrealt.rip/1MMPg10",
+      agodaScore: 8.9,
+      agodaReviews: 16389,
+      agodaLoc: 9.7,
+      agodaUrl: "https://www.agoda.com/ko-kr/jr-kyushu-hotel-blossom-hakata-central_2/hotel/fukuoka-jp.html",
+      agodaStars: 4
     },
     {
       slug: "nishitetsu_hotel_croom_hakata",
       area: "hakata",
       areaLabel: "하카타",
       stars: 4,
-      starsMrt: 4.0,
+      starsMrt: 4,
       name: "니시테츠 호텔 크룸 하카타",
       walk: "하카타역 하카타구치 도보 약 4분 · 버스터미널 길 건너 1분",
       summary: "천연온천 대욕장과 반노천탕을 갖춘 역 인근 호텔. 고속버스 터미널과 가까워요.",
@@ -2063,14 +2101,19 @@
       },
       rating: 4.4,
       reviews: 1027,
-      link: "https://myrealt.rip/1MMPs89"
+      link: "https://myrealt.rip/1MMPs89",
+      agodaScore: 8.7,
+      agodaReviews: 15844,
+      agodaLoc: 9.4,
+      agodaUrl: "https://www.agoda.com/ko-kr/nishitetsu-hotel-croom-hakata/hotel/fukuoka-jp.html",
+      agodaStars: 3.5
     },
     {
       slug: "oriental_hotel_fukuoka_hakata_station",
       area: "hakata",
       areaLabel: "하카타",
       stars: 4,
-      starsMrt: 4.0,
+      starsMrt: 4,
       name: "오리엔탈 호텔 후쿠오카 하카타 스테이션",
       walk: "하카타역 치쿠시구치 도보 약 1분 · 지하철 하카타역 동쪽 4번 출구 직결",
       summary: "하카타역 치쿠시구치에서 도보 1분, 지하철 출구와도 이어진 입지. 50가지 이상 조식 뷔페가 인기예요.",
@@ -2085,14 +2128,19 @@
       },
       rating: 4.4,
       reviews: 1230,
-      link: "https://myrealt.rip/1MZiOb9"
+      link: "https://myrealt.rip/1MZiOb9",
+      agodaScore: 8.7,
+      agodaReviews: 12282,
+      agodaLoc: 9.7,
+      agodaUrl: "https://www.agoda.com/ko-kr/oriental-hotel-fukuoka-hakata-station/hotel/fukuoka-jp.html",
+      agodaStars: 4
     },
     {
       slug: "the_blossom_hakata_premier",
       area: "hakata",
       areaLabel: "하카타",
       stars: 4,
-      starsMrt: 4.0,
+      starsMrt: 4,
       name: "더 블러썸 하카타 프리미어",
       walk: "하카타역 하카타구치 도보 약 7분 · 캐널시티 하카타 도보 약 2분",
       summary: "하카타역과 캐널시티 사이라 편하게 오갈 수 있어요. 4층 무료 대욕장과 사우나가 있어요.",
@@ -2107,14 +2155,19 @@
       },
       rating: 4.6,
       reviews: 1687,
-      link: "https://myrealt.rip/1MZiYff"
+      link: "https://myrealt.rip/1MZiYff",
+      agodaScore: 9,
+      agodaReviews: 11986,
+      agodaLoc: 9.2,
+      agodaUrl: "https://www.agoda.com/ko-kr/the-blossom-hakata-premier/hotel/fukuoka-jp.html",
+      agodaStars: 4
     },
     {
       slug: "hotel_forza_hakataeki_chikushiguchi_1",
       area: "hakata",
       areaLabel: "하카타",
       stars: 3,
-      starsMrt: 3.0,
+      starsMrt: 3,
       name: "호텔 포르자 하카타역 치쿠시 구치 1",
       walk: "하카타역 치쿠시구치 도보 약 1분",
       summary: "하카타역 치쿠시구치에서 도보 1분. 조식 뷔페와 스마트한 객실로 가성비가 좋아요.",
@@ -2129,14 +2182,19 @@
       },
       rating: 4.3,
       reviews: 1040,
-      link: "https://myrealt.rip/1MZig21"
+      link: "https://myrealt.rip/1MZig21",
+      agodaScore: 8.5,
+      agodaReviews: 23627,
+      agodaLoc: 9.5,
+      agodaUrl: "https://www.agoda.com/ko-kr/hotel-forza-hakataeki-chikushi-guchi-i/hotel/fukuoka-jp.html",
+      agodaStars: 3.5
     },
     {
       slug: "via_inn_hakataguchi_ekimae",
       area: "hakata",
       areaLabel: "하카타",
       stars: 3,
-      starsMrt: 3.0,
+      starsMrt: 3,
       name: "JR 웨스트 그룹 비아 인 하카타구치 에키마에",
       walk: "하카타역 하카타구치 도보 약 4분",
       summary: "하카타역 하카타구치에서 도보 4분. JR 웨스트 그룹의 깔끔한 비즈니스 호텔이에요.",
@@ -2151,14 +2209,19 @@
       },
       rating: 4.5,
       reviews: 1009,
-      link: "https://myrealt.rip/1MZiub5"
+      link: "https://myrealt.rip/1MZiub5",
+      agodaScore: 8.9,
+      agodaReviews: 7560,
+      agodaLoc: 9.3,
+      agodaUrl: "https://www.agoda.com/ko-kr/via-inn-hakataguchi-ekimae/hotel/fukuoka-jp.html",
+      agodaStars: 3
     },
     {
       slug: "mitsui_garden_fukuoka_gion",
       area: "gion",
       areaLabel: "기온",
       stars: 4,
-      starsMrt: 4.0,
+      starsMrt: 4,
       name: "미쓰이 가든 호텔 후쿠오카 기온",
       walk: "기온역 5번 출구 도보 약 5분 · 하카타구치 도보 약 7분",
       summary: "하카타와 캐널시티·나카스 사이 중간 거점. 13층 대욕장과 라이브 키친 조식이 인기예요.",
@@ -2174,14 +2237,19 @@
       rating: 4.5,
       reviews: 1303,
       alert: "2027.1.10~15 법정 설비 점검 휴관 · 1/10 체크아웃 후 짐 보관 불가",
-      link: "https://myrealt.rip/1MMNq27"
+      link: "https://myrealt.rip/1MMNq27",
+      agodaScore: 8.9,
+      agodaReviews: 23120,
+      agodaLoc: 9.2,
+      agodaUrl: "https://www.agoda.com/ko-kr/mitsui-garden-hotel-fukuoka-gion/hotel/fukuoka-jp.html",
+      agodaStars: 4
     },
     {
       slug: "hakata_excel_hotel_tokyu",
       area: "gion",
       areaLabel: "기온",
       stars: 4,
-      starsMrt: 4.0,
+      starsMrt: 4,
       name: "하카타 엑셀 호텔 도큐",
       walk: "지하철 나카스카와바타역 1번 출구 도보 약 1분 · 기온역 도보 약 8분(추정) · 하카타역 차로 약 7분",
       summary: "나카스 카와바타역 바로 앞, 나카스 강변 호텔. 야타이 거리와 이치란 본점이 도보권이에요.",
@@ -2196,14 +2264,19 @@
       },
       rating: 4.3,
       reviews: 1029,
-      link: "https://myrealt.rip/1MZkX56"
+      link: "https://myrealt.rip/1MZkX56",
+      agodaScore: 8.6,
+      agodaReviews: 16127,
+      agodaLoc: 9.2,
+      agodaUrl: "https://www.agoda.com/ko-kr/hakata-excel-hotel-tokyu/hotel/fukuoka-jp.html",
+      agodaStars: 4
     },
     {
       slug: "daiwa_roynet_hakata_gion",
       area: "gion",
       areaLabel: "기온",
       stars: 3,
-      starsMrt: 3.0,
+      starsMrt: 3,
       name: "다이와 로이넷 호텔 하카타 기온",
       walk: "기온역 3번 출구 도보 약 1분 · JR 하카타역 도보 약 7분",
       summary: "기온역 3번 출구에서 도보 1분. 체크인이 14시로 빠르고 조식이 05시부터예요.",
@@ -2218,14 +2291,19 @@
       },
       rating: 4.4,
       reviews: 1007,
-      link: "https://myrealt.rip/1MZj79c"
+      link: "https://myrealt.rip/1MZj79c",
+      agodaScore: 8.5,
+      agodaReviews: 6743,
+      agodaLoc: 8.8,
+      agodaUrl: "https://www.agoda.com/ko-kr/daiwa-roynet-hotel-hakata-gion/hotel/fukuoka-jp.html",
+      agodaStars: 3.5
     },
     {
       slug: "dormy_inn_hakata_gion",
       area: "gion",
       areaLabel: "기온",
       stars: 3,
-      starsMrt: 3.0,
+      starsMrt: 3,
       name: "도미 인 하카타 기온",
       walk: "기온역 3번 출구 도보 1분 · JR 하카타역 도보 10분",
       summary: "기온역 도보 1분, 천연온천 대욕장과 무료 야식 소바가 있는 도미 인. 2026년 4월 리뉴얼 오픈했어요.",
@@ -2240,14 +2318,19 @@
       },
       rating: 4.5,
       reviews: 1007,
-      link: "https://myrealt.rip/1MMPzc8"
+      link: "https://myrealt.rip/1MMPzc8",
+      agodaScore: 8.7,
+      agodaReviews: 14160,
+      agodaLoc: 8.8,
+      agodaUrl: "https://www.agoda.com/ko-kr/dormy-inn-hakata-gion-natural-hot-spring/hotel/fukuoka-jp.html",
+      agodaStars: 4
     },
     {
       slug: "nishitetsu_croom_hakata_gion",
       area: "gion",
       areaLabel: "기온",
       stars: 3,
-      starsMrt: 3.0,
+      starsMrt: 3,
       name: "니시테츠 호텔 크롬 하카타 기온",
       walk: "기온역 도보 약 6분 · 지하철 구시다신사마에역 도보 약 1분 · 캐널시티 하카타 도보 약 1분",
       summary: "2023년 4월 오픈한 신축 호텔. 캐널시티 도보 1분, 대욕장과 무료 아이스크림이 있어요.",
@@ -2262,14 +2345,19 @@
       },
       rating: 4.6,
       reviews: 851,
-      link: "https://myrealt.rip/1MZjZe8"
+      link: "https://myrealt.rip/1MZjZe8",
+      agodaScore: 8.9,
+      agodaReviews: 6775,
+      agodaLoc: 9.2,
+      agodaUrl: "https://www.agoda.com/ko-kr/nishitetsu-hotel-croom-hakata-gion-kushida-shrine/hotel/all/fukuoka-jp.html",
+      agodaStars: 4
     },
     {
       slug: "apa_hotel_hakata_gion_ekimae",
       area: "gion",
       areaLabel: "기온",
       stars: 3,
-      starsMrt: 3.0,
+      starsMrt: 3,
       name: "APA 호텔 하카타 기온 에키마에",
       walk: "기온역 5번 출구 도보 약 1분 · JR 하카타역 하카타구치 도보 약 6분",
       summary: "기온역 5번 출구 바로 앞. 전 객실 금연에 셀프 체크인으로 빠르게 머물기 좋은 비즈니스 호텔이에요.",
@@ -2284,14 +2372,19 @@
       },
       rating: 4.3,
       reviews: 813,
-      link: "https://myrealt.rip/1MZk851"
+      link: "https://myrealt.rip/1MZk851",
+      agodaScore: 8.1,
+      agodaReviews: 4039,
+      agodaLoc: 8.8,
+      agodaUrl: "https://www.agoda.com/ko-kr/apa-hotel-hakata-gion-ekimae-h28237483/hotel/fukuoka-jp.html",
+      agodaStars: 3
     },
     {
       slug: "the_ritz_carlton_fukuoka",
       area: "tenjin",
       areaLabel: "텐진",
       stars: 5,
-      starsMrt: 5.0,
+      starsMrt: 5,
       name: "더 리츠칼튼 후쿠오카",
       walk: "텐진역 도보 약 7분 · 지하철 아카사카역 도보 약 5분(다이묘 가든 시티)",
       summary: "다이묘 가든 시티 고층에 자리한 후쿠오카 첫 리츠칼튼. 인피니티 풀과 스파를 갖춘 럭셔리 호텔이에요.",
@@ -2306,7 +2399,12 @@
       },
       rating: 4.8,
       reviews: 220,
-      link: "https://myrealt.rip/1MZkd44"
+      link: "https://myrealt.rip/1MZkd44",
+      agodaScore: 9.3,
+      agodaReviews: 797,
+      agodaLoc: 9.5,
+      agodaUrl: "https://www.agoda.com/ko-kr/the-ritz-carlton-fukuoka/hotel/fukuoka-jp.html",
+      agodaStars: 5
     },
     {
       slug: "hotel_okura_fukuoka",
@@ -2328,7 +2426,12 @@
       },
       rating: 4.7,
       reviews: 1018,
-      link: "https://myrealt.rip/1MZkj8c"
+      link: "https://myrealt.rip/1MZkj8c",
+      agodaScore: 8.9,
+      agodaReviews: 6312,
+      agodaLoc: 9.1,
+      agodaUrl: "https://www.agoda.com/ko-kr/hotel-okura-fukuoka/hotel/fukuoka-jp.html",
+      agodaStars: 5
     },
     {
       slug: "one_fukuoka_hotel",
@@ -2350,14 +2453,19 @@
       },
       rating: 4.8,
       reviews: 95,
-      link: "https://myrealt.rip/1MZkodb"
+      link: "https://myrealt.rip/1MZkodb",
+      agodaScore: 9.4,
+      agodaReviews: 449,
+      agodaLoc: 9.9,
+      agodaUrl: "https://www.agoda.com/ko-kr/one-fukuoka-hotel/hotel/fukuoka-jp.html",
+      agodaStars: 5
     },
     {
       slug: "solaria_nishitetsu_hotel_fukuoka",
       area: "tenjin",
       areaLabel: "텐진",
       stars: 4,
-      starsMrt: 4.0,
+      starsMrt: 4,
       name: "솔라리아 니시테츠 호텔 후쿠오카",
       walk: "니시테츠 후쿠오카(텐진)역 직결 · 지하철 텐진역 도보 5분",
       summary: "니시테츠 텐진역과 바로 이어진 텐진 중심 호텔. 백화점·쇼핑·야타이 여행에 최적이에요.",
@@ -2372,14 +2480,19 @@
       },
       rating: 4.6,
       reviews: 1094,
-      link: "https://myrealt.rip/1MMQD47"
+      link: "https://myrealt.rip/1MMQD47",
+      agodaScore: 9,
+      agodaReviews: 13271,
+      agodaLoc: 9.7,
+      agodaUrl: "https://www.agoda.com/ko-kr/solaria-nishitetsu-hotel-fukuoka/hotel/fukuoka-jp.html",
+      agodaStars: 4
     },
     {
       slug: "nishitetsu_grand_hotel",
       area: "tenjin",
       areaLabel: "텐진",
       stars: 4,
-      starsMrt: 4.0,
+      starsMrt: 4,
       name: "니시테츠 그랜드 호텔",
       walk: "지하철 텐진역 2번 출구 도보 약 1분 · 니시테츠 텐진역 도보 약 5분",
       summary: "텐진역 2번 출구에서 도보 1분. 70미터 폭포 정원을 바라보며 조식 뷔페를 즐길 수 있는 전통 호텔이에요.",
@@ -2394,14 +2507,19 @@
       },
       rating: 4.6,
       reviews: 2141,
-      link: "https://myrealt.rip/1MZkvbd"
+      link: "https://myrealt.rip/1MZkvbd",
+      agodaScore: 8.7,
+      agodaReviews: 10428,
+      agodaLoc: 9.4,
+      agodaUrl: "https://www.agoda.com/ko-kr/nishitetsu-grand-hotel/hotel/fukuoka-jp.html",
+      agodaStars: 4
     },
     {
       slug: "candeo_hotels_fukuoka_tenjin",
       area: "tenjin",
       areaLabel: "텐진",
       stars: 4,
-      starsMrt: 4.0,
+      starsMrt: 4,
       name: "칸데오 호텔 후쿠오카 텐진",
       walk: "지하철 텐진미나미역 도보 약 4분 · 텐진역 도보 약 9분(동12C 출구)",
       summary: "10층 옥상 스카이스파(노천탕·사우나)를 갖춘 텐진 호텔. 텐진미나미역이 가까워요.",
@@ -2417,14 +2535,19 @@
       rating: 4.2,
       reviews: 1010,
       alert: "2027.1.4~2.24 리모델링 공사 · 1.4~15 조식·대욕장 휴무",
-      link: "https://myrealt.rip/1MZl165"
+      link: "https://myrealt.rip/1MZl165",
+      agodaScore: 8.3,
+      agodaReviews: 10924,
+      agodaLoc: 8.5,
+      agodaUrl: "https://www.agoda.com/ko-kr/candeo-hotels-fukuoka-tenjin/hotel/fukuoka-jp.html",
+      agodaStars: 4
     },
     {
       slug: "cross_life_hakata_tenjin",
       area: "tenjin",
       areaLabel: "텐진",
       stars: 3,
-      starsMrt: 3.0,
+      starsMrt: 3,
       name: "크로스 라이프 하카타 텐진",
       walk: "지하철 텐진미나미역 6번 출구 도보 약 5~7분 · 텐진역 도보 약 8~10분",
       summary: "하루요시 지역의 깔끔한 3성 호텔. 대욕장·사우나와 55종 조식 뷔페를 갖췄어요.",
@@ -2439,7 +2562,12 @@
       },
       rating: 4.4,
       reviews: 1038,
-      link: "https://myrealt.rip/1MZlA19"
+      link: "https://myrealt.rip/1MZlA19",
+      agodaScore: 8.8,
+      agodaReviews: 21813,
+      agodaLoc: 8.5,
+      agodaUrl: "https://www.agoda.com/ko-kr/cross-life-hakata-tenjin/hotel/fukuoka-jp.html",
+      agodaStars: 3
     },
     {
       slug: "hotel_monte_hermana_fukuoka",
@@ -2461,14 +2589,19 @@
       },
       rating: 4.4,
       reviews: 1041,
-      link: "https://myrealt.rip/1MZlO8c"
+      link: "https://myrealt.rip/1MZlO8c",
+      agodaScore: 8.7,
+      agodaReviews: 19443,
+      agodaLoc: 8.5,
+      agodaUrl: "https://www.agoda.com/ko-kr/hotel-monte-hermana-fukuoka/hotel/fukuoka-jp.html",
+      agodaStars: 3.5
     },
     {
       slug: "lamp_light_books_hotel_fukuoka",
       area: "tenjin",
       areaLabel: "텐진",
       stars: 3,
-      starsMrt: 3.0,
+      starsMrt: 3,
       name: "램프 라이트 북스 호텔 후쿠오카",
       walk: "지하철 텐진역 3번 출구 도보 약 8분 · 지하철 아카사카역 5번 출구 도보 약 6분",
       summary: "24시간 서점·카페와 함께 있는 다이묘의 독서 테마 호텔. 조용하고 감성적인 숙소를 찾을 때 좋아요.",
@@ -2483,7 +2616,318 @@
       },
       rating: 4.6,
       reviews: 558,
-      link: "https://myrealt.rip/1MZlH61"
+      link: "https://myrealt.rip/1MZlH61",
+      agodaScore: 9,
+      agodaReviews: 7683,
+      agodaLoc: 9.2,
+      agodaUrl: "https://www.agoda.com/ko-kr/lamp-light-books-hotel-fukuoka/hotel/fukuoka-jp.html",
+      agodaStars: 3
+    },
+    {
+      slug: "apa_hotel_hakataeki_chikushiguchi",
+      area: "hakata",
+      areaLabel: "하카타",
+      stars: 3,
+      name: "APA 호텔 하카타역 치쿠시구치",
+      walk: "하카타역 도보 약 10분(약 700m · 구글 지도 도보 경로 기준)",
+      agodaScore: 8.3,
+      agodaReviews: 18531,
+      agodaLoc: 8.4,
+      agodaUrl: "https://www.agoda.com/ko-kr/apa-hotel-hakataeki-chikushiguchi/hotel/fukuoka-jp.html",
+      agodaStars: 3,
+      isNew: true,
+      walkMinutes: 10,
+      walkMeters: 700,
+      walkFromStation: "하카타역"
+    },
+    {
+      slug: "hotel_forza_hakataeki_chikushiguchi_2",
+      area: "hakata",
+      areaLabel: "하카타",
+      stars: 3,
+      name: "호텔 포르자 하카타역 치쿠시구치 II",
+      walk: "하카타역 도보 약 8분(약 600m · 구글 지도 도보 경로 기준)",
+      agodaScore: 8.9,
+      agodaReviews: 17446,
+      agodaLoc: 9.4,
+      agodaUrl: "https://www.agoda.com/ko-kr/hotel-forza-hakataeki-chikushiguchi/hotel/fukuoka-jp.html",
+      agodaStars: 3,
+      isNew: true,
+      walkMinutes: 8,
+      walkMeters: 600,
+      walkFromStation: "하카타역"
+    },
+    {
+      slug: "hakata_tokyu_rei_hotel",
+      area: "hakata",
+      areaLabel: "하카타",
+      stars: 3,
+      name: "하카타 도큐 레이 호텔",
+      walk: "하카타역 도보 약 6분(약 400m · 구글 지도 도보 경로 기준)",
+      agodaScore: 8.7,
+      agodaReviews: 16124,
+      agodaLoc: 9.3,
+      agodaUrl: "https://www.agoda.com/ko-kr/hakata-tokyu-rei-hotel/hotel/fukuoka-jp.html",
+      agodaStars: 3,
+      isNew: true,
+      walkMinutes: 6,
+      walkMeters: 400,
+      walkFromStation: "하카타역"
+    },
+    {
+      slug: "prince_smart_inn_hakata",
+      area: "hakata",
+      areaLabel: "하카타",
+      stars: 3,
+      name: "프린스 스마트 인 하카타",
+      walk: "하카타역 도보 약 6분(약 400m · 구글 지도 도보 경로 기준)",
+      agodaScore: 8.7,
+      agodaReviews: 15045,
+      agodaLoc: 9.1,
+      agodaUrl: "https://www.agoda.com/ko-kr/prince-smart-inn-hakata/hotel/fukuoka-jp.html",
+      agodaStars: 3,
+      isNew: true,
+      walkMinutes: 6,
+      walkMeters: 400,
+      walkFromStation: "하카타역"
+    },
+    {
+      slug: "hotel_forza_hakata_station_hakataguchi",
+      area: "hakata",
+      areaLabel: "하카타",
+      stars: 4,
+      name: "호텔 포르자 하카타역 하카타구치",
+      walk: "하카타역 도보 약 5분(약 400m · 구글 지도 도보 경로 기준)",
+      agodaScore: 8.7,
+      agodaReviews: 14832,
+      agodaLoc: 9.4,
+      agodaUrl: "https://www.agoda.com/ko-kr/hotel-forza-hakata-guchi/hotel/fukuoka-jp.html",
+      agodaStars: 4,
+      isNew: true,
+      walkMinutes: 5,
+      walkMeters: 400,
+      walkFromStation: "하카타역"
+    },
+    {
+      slug: "the_basics_fukuoka",
+      area: "hakata",
+      areaLabel: "하카타",
+      stars: 4,
+      name: "더 베이직스 후쿠오카",
+      walk: "하카타역 도보 약 13분(약 1000m · 구글 지도 도보 경로 기준)",
+      agodaScore: 8.6,
+      agodaReviews: 13933,
+      agodaLoc: 8.5,
+      agodaUrl: "https://www.agoda.com/ko-kr/the-basics-fukuoka/hotel/fukuoka-jp.html",
+      agodaStars: 4,
+      isNew: true,
+      walkMinutes: 13,
+      walkMeters: 1000,
+      walkFromStation: "하카타역"
+    },
+    {
+      slug: "hakata_green_hotel_building_no_1",
+      area: "hakata",
+      areaLabel: "하카타",
+      stars: 3,
+      name: "하카타 그린 호텔 빌딩 넘버 1",
+      walk: "하카타역 도보 약 8분(약 600m · 구글 지도 도보 경로 기준)",
+      agodaScore: 8.7,
+      agodaReviews: 13436,
+      agodaLoc: 9.4,
+      agodaUrl: "https://www.agoda.com/ko-kr/hakata-green-hotel-building-no-1/hotel/fukuoka-jp.html",
+      agodaStars: 3,
+      isNew: true,
+      walkMinutes: 8,
+      walkMeters: 600,
+      walkFromStation: "하카타역"
+    },
+    {
+      slug: "canal_city_fukuoka_washington_hotel",
+      area: "gion",
+      areaLabel: "기온",
+      stars: 3,
+      name: "캐널 시티 후쿠오카 워싱턴 호텔",
+      walk: "기온역 도보 약 10분(약 700m · 구글 지도 도보 경로 기준)",
+      agodaScore: 8.1,
+      agodaReviews: 16177,
+      agodaLoc: 8.8,
+      agodaUrl: "https://www.agoda.com/ko-kr/canal-city-fukuoka-washington-hotel_20/hotel/fukuoka-jp.html",
+      agodaStars: 3.5,
+      isNew: true,
+      walkMinutes: 10,
+      walkMeters: 700,
+      walkFromStation: "기온역"
+    },
+    {
+      slug: "dormy_inn_premium_hakata_canal_city_mae",
+      area: "gion",
+      areaLabel: "기온",
+      stars: 4,
+      name: "도미인 프리미엄 하카타 캐널 시티 마에",
+      walk: "기온역 도보 약 8분(약 600m · 구글 지도 도보 경로 기준)",
+      agodaScore: 8.7,
+      agodaReviews: 12275,
+      agodaLoc: 8.9,
+      agodaUrl: "https://www.agoda.com/ko-kr/dormy-inn-premium-hakata-canal-city-mae-natural-hot-spring/hotel/fukuoka-jp.html",
+      agodaStars: 4,
+      isNew: true,
+      walkMinutes: 8,
+      walkMeters: 600,
+      walkFromStation: "기온역"
+    },
+    {
+      slug: "hotel_vista_fukuoka_nakasu_kawabata",
+      area: "gion",
+      areaLabel: "기온",
+      stars: 3,
+      name: "호텔 비스타 후쿠오카 나카스카와바타",
+      walk: "기온역 도보 약 10분(약 700m · 구글 지도 도보 경로 기준)",
+      agodaScore: 8.8,
+      agodaReviews: 9754,
+      agodaLoc: 9,
+      agodaUrl: "https://www.agoda.com/ko-kr/hotel-vista-fukuoka-nakasu-kawabata/hotel/fukuoka-jp.html",
+      agodaStars: 3,
+      isNew: true,
+      walkMinutes: 10,
+      walkMeters: 700,
+      walkFromStation: "기온역"
+    },
+    {
+      slug: "hotel_torifito_hakata_gion",
+      area: "gion",
+      areaLabel: "기온",
+      stars: 3,
+      name: "호텔 토리피토 하카타 기온",
+      walk: "기온역 도보 약 6분(약 400m · 구글 지도 도보 경로 기준)",
+      agodaScore: 8.5,
+      agodaReviews: 8332,
+      agodaLoc: 8.4,
+      agodaUrl: "https://www.agoda.com/ko-kr/hotel-torifito-hakata-gion/hotel/fukuoka-jp.html",
+      agodaStars: 3.5,
+      isNew: true,
+      walkMinutes: 6,
+      walkMeters: 400,
+      walkFromStation: "기온역"
+    },
+    {
+      slug: "hotel_oriental_express_fukuoka_tenjin",
+      area: "tenjin",
+      areaLabel: "텐진",
+      stars: 3,
+      name: "호텔 오리엔탈 익스프레스 후쿠오카 텐진",
+      walk: "텐진역 도보 약 5분(약 300m · 구글 지도 도보 경로 기준)",
+      agodaScore: 8.5,
+      agodaReviews: 15261,
+      agodaLoc: 9.3,
+      agodaUrl: "https://www.agoda.com/ko-kr/hotel-oriental-express-fukuoka-tenjin/hotel/fukuoka-jp.html",
+      agodaStars: 3,
+      isNew: true,
+      walkMinutes: 5,
+      walkMeters: 300,
+      walkFromStation: "텐진역"
+    },
+    {
+      slug: "the_lively_fukuoka_hakata",
+      area: "tenjin",
+      areaLabel: "텐진",
+      stars: 3,
+      name: "더 라이블리 후쿠오카 하카타",
+      walk: "텐진역 도보 약 9분(약 700m · 구글 지도 도보 경로 기준)",
+      agodaScore: 8.3,
+      agodaReviews: 15979,
+      agodaLoc: 8.9,
+      agodaUrl: "https://www.agoda.com/ko-kr/the-lively-hakata-fukuoka/hotel/fukuoka-jp.html",
+      agodaStars: 3,
+      isNew: true,
+      walkMinutes: 9,
+      walkMeters: 700,
+      walkFromStation: "텐진역"
+    },
+    {
+      slug: "hotel_resol_trinity_hakata",
+      area: "tenjin",
+      areaLabel: "텐진",
+      stars: 4,
+      name: "호텔 리졸 트리니티 하카타",
+      walk: "텐진역 도보 약 10분(약 700m · 구글 지도 도보 경로 기준)",
+      agodaScore: 8.7,
+      agodaReviews: 15395,
+      agodaLoc: 9,
+      agodaUrl: "https://www.agoda.com/ko-kr/hotel-resol-trinity-hakata/hotel/fukuoka-jp.html",
+      agodaStars: 4,
+      isNew: true,
+      walkMinutes: 10,
+      walkMeters: 700,
+      walkFromStation: "텐진역"
+    },
+    {
+      slug: "hotel_monterey_la_soeur_fukuoka",
+      area: "tenjin",
+      areaLabel: "텐진",
+      stars: 4,
+      name: "호텔 몬토레 라 스루 후쿠오카",
+      walk: "텐진역 도보 약 7분(약 500m · 구글 지도 도보 경로 기준)",
+      agodaScore: 8.6,
+      agodaReviews: 14081,
+      agodaLoc: 9.2,
+      agodaUrl: "https://www.agoda.com/ko-kr/hotel-monterey-la-soeur-fukuoka/hotel/fukuoka-jp.html",
+      agodaStars: 4,
+      isNew: true,
+      walkMinutes: 7,
+      walkMeters: 500,
+      walkFromStation: "텐진역"
+    },
+    {
+      slug: "mitsui_garden_hotel_fukuoka_nakasu",
+      area: "tenjin",
+      areaLabel: "텐진",
+      stars: 4,
+      name: "미쓰이 가든 호텔 후쿠오카 나카스",
+      walk: "텐진역 도보 약 10분(약 700m · 구글 지도 도보 경로 기준)",
+      agodaScore: 8.8,
+      agodaReviews: 14437,
+      agodaLoc: 9.1,
+      agodaUrl: "https://www.agoda.com/ko-kr/mitsui-garden-hotel-fukuoka-nakasu/hotel/fukuoka-jp.html",
+      agodaStars: 4,
+      isNew: true,
+      walkMinutes: 10,
+      walkMeters: 700,
+      walkFromStation: "텐진역"
+    },
+    {
+      slug: "the_royal_park_canvas_fukuoka_nakasu",
+      area: "tenjin",
+      areaLabel: "텐진",
+      stars: 5,
+      name: "더 로얄 파크 캔버스 후쿠오카 나카스",
+      walk: "텐진역 도보 약 10분(약 700m · 구글 지도 도보 경로 기준)",
+      agodaScore: 8.8,
+      agodaReviews: 14071,
+      agodaLoc: 9.2,
+      agodaUrl: "https://www.agoda.com/ko-kr/the-royal-park-canvas-fukuoka-nakasu/hotel/fukuoka-jp.html",
+      agodaStars: 5,
+      isNew: true,
+      walkMinutes: 10,
+      walkMeters: 700,
+      walkFromStation: "텐진역"
+    },
+    {
+      slug: "richmond_hotel_fukuoka_tenjin",
+      area: "tenjin",
+      areaLabel: "텐진",
+      stars: 3,
+      name: "리치몬드 호텔 후쿠오카 텐진",
+      walk: "텐진역 도보 약 9분(약 600m · 구글 지도 도보 경로 기준)",
+      agodaScore: 8.7,
+      agodaReviews: 11722,
+      agodaLoc: 9.1,
+      agodaUrl: "https://www.agoda.com/ko-kr/richmond-hotel-fukuoka-tenjin/hotel/fukuoka-jp.html",
+      agodaStars: 3,
+      isNew: true,
+      walkMinutes: 9,
+      walkMeters: 600,
+      walkFromStation: "텐진역"
     }
   ];
 
@@ -2498,8 +2942,24 @@
     if (currentStars !== "all" && String(h.stars) !== currentStars) return false;
     return true;
   }
+  function hotelCompare(a, b) {
+    var byReviews = (b.agodaReviews || 0) - (a.agodaReviews || 0);
+    var byScore = (b.agodaScore || 0) - (a.agodaScore || 0);
+    if (currentSort === "score") {
+      if (byScore !== 0) return byScore;
+      if (byReviews !== 0) return byReviews;
+    } else if (currentSort === "stars") {
+      if (b.stars !== a.stars) return b.stars - a.stars;
+      if (byScore !== 0) return byScore;
+      if (byReviews !== 0) return byReviews;
+    } else {
+      if (byReviews !== 0) return byReviews;
+      if (byScore !== 0) return byScore;
+    }
+    return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
+  }
   function renderHotels() {
-    var list = hotels.filter(hotelMatches);
+    var list = hotels.filter(hotelMatches).sort(hotelCompare);
     var el = $("hotelGrid");
     el.innerHTML = list.map(function(h) {
       var d = h.details || {};
@@ -2511,27 +2971,43 @@
       addFact("시설", d.facilities);
       addFact("공지", d.notice);
       addFact("주차", d.parking);
-      var mrtNote = (h.starsMrt != null && Number(h.starsMrt) !== Number(h.stars)) ?
+      var mrtNote = (!h.isNew && h.starsMrt != null && Number(h.starsMrt) !== Number(h.stars)) ?
         '<span class="star-mrt">마이리얼트립 ' + h.starsMrt + '★</span>' : "";
+      var agodaStarNote = (h.isNew && h.agodaStars != null && Number(h.agodaStars) !== Number(h.stars)) ?
+        '<span class="star-mrt">아고다 ' + h.agodaStars + '★</span>' : "";
       var ratingHtml = (h.rating != null) ?
         '<span class="hotel-rating">★ ' + h.rating + (h.reviews != null ? ' <small>(' + fmtCount(h.reviews) + ')</small>' : '') + '</span>' : "";
+      var agodaBadge = '<span class="agoda-badge">아고다 ' + Number(h.agodaScore).toFixed(1) + ' · 리뷰 ' + fmtCount(h.agodaReviews) + '건</span>' +
+        (h.isNew && h.agodaLoc != null ? '<span class="agoda-loc">위치 점수 ' + Number(h.agodaLoc).toFixed(1) + '</span>' : "");
       var tagsHtml = (h.tags || []).slice(0, 3).map(function(t) { return '<span class="htag">' + escHtml(t) + '</span>'; }).join("");
-      return '<article class="hotel-item" data-area="' + h.area + '" data-stars="' + h.stars + '">' +
+      var ctaHtml;
+      if (h.isNew) {
+        ctaHtml = '<div class="hotel-cta">' +
+          '<a class="cta-btn" href="' + escHtml(h.agodaUrl) + '" target="_blank" rel="noopener noreferrer" data-agoda-pending="true">아고다 후기·예약 →</a>' +
+        '</div>';
+      } else {
+        ctaHtml = '<div class="hotel-cta">' +
+          '<a class="cta-btn" href="' + escHtml(h.link) + '" target="_blank" rel="sponsored noopener noreferrer">마이리얼트립 보기 →</a>' +
+          '<a class="cta-btn cta-sub" href="' + escHtml(h.agodaUrl) + '" target="_blank" rel="noopener noreferrer" data-agoda-pending="true">아고다 후기·정보 →</a>' +
+        '</div>';
+      }
+      return '<article class="hotel-item" data-slug="' + escHtml(h.slug) + '" data-area="' + h.area + '" data-stars="' + h.stars + '" data-reviews="' + h.agodaReviews + '" data-score="' + h.agodaScore + '"' + (h.isNew ? ' data-new="true"' : '') + '>' +
         '<div class="hotel-top">' +
           '<span class="star-badge s' + h.stars + '">' + h.stars + '성</span>' +
-          mrtNote +
+          mrtNote + agodaStarNote +
           '<span class="area-pill ' + h.area + '">' + escHtml(h.areaLabel) + '</span>' +
           ratingHtml +
         '</div>' +
         '<h3 class="hotel-name">' + escHtml(h.name) + '</h3>' +
         '<p class="hotel-walk">' + escHtml(h.walk) + '</p>' +
-        '<p class="hotel-summary">' + escHtml(h.summary) + '</p>' +
-        '<div class="hotel-tags">' + tagsHtml + '</div>' +
+        (h.summary ? '<p class="hotel-summary">' + escHtml(h.summary) + '</p>' : '') +
+        (tagsHtml ? '<div class="hotel-tags">' + tagsHtml + '</div>' : '') +
+        '<div class="hotel-agoda">' + agodaBadge + '</div>' +
         (h.alert ? '<p class="hotel-alert" role="note"><strong>공지</strong> ' + escHtml(h.alert) + '</p>' : '') +
-        '<details class="hotel-details"><summary>체크인·조식·공지 보기</summary>' +
+        (!h.isNew ? '<details class="hotel-details"><summary>체크인·조식·공지 보기</summary>' +
           '<dl class="facts">' + rows.join("") + '</dl>' +
-        '</details>' +
-        (h.link ? '<div class="hotel-cta"><a class="cta-btn" href="' + escHtml(h.link) + '" target="_blank" rel="sponsored noopener noreferrer">예약·가격 보기 →</a></div>' : '') +
+        '</details>' : '') +
+        ctaHtml +
       '</article>';
     }).join("");
     var emptyEl = $("hotelEmpty");
@@ -2551,6 +3027,19 @@
       countEl.classList.toggle("is-empty", list.length === 0);
     }
     return list.length;
+  }
+  function fillAreaCounts() {
+    var box = $("areaChips");
+    if (!box) return;
+    var counts = { all: hotels.length, hakata: 0, gion: 0, tenjin: 0 };
+    each(hotels, function(h) { if (counts.hasOwnProperty(h.area)) counts[h.area]++; });
+    each(box.querySelectorAll(".chip"), function(b) {
+      var a = b.getAttribute("data-area");
+      if (a === "all") b.textContent = "전체 (" + counts.all + ")";
+      else if (a === "hakata") b.textContent = "하카타역 (" + counts.hakata + ")";
+      else if (a === "gion") b.textContent = "기온역 (" + counts.gion + ")";
+      else if (a === "tenjin") b.textContent = "텐진역 (" + counts.tenjin + ")";
+    });
   }
 
   function syncChips(containerId, attr, value) {
@@ -2585,23 +3074,30 @@
     if (["all", "hakata", "gion", "tenjin"].indexOf(v) === -1) return;
     currentArea = v; storeSet("fuk_area", v); syncChips("areaChips", "area", v);
     var count = renderHotels();
-    trackGa("hotel_filter", { area: currentArea, stars: currentStars, count: count, city: "fukuoka" });
+    trackGa("hotel_filter", { area: currentArea, stars: currentStars, sort: currentSort, count: count, city: "fukuoka" });
   });
   bindChips("starChips", "stars", function(v) {
     if (["all", "5", "4", "3"].indexOf(v) === -1) return;
     currentStars = v; storeSet("fuk_stars", v); syncChips("starChips", "stars", v);
     var count = renderHotels();
-    trackGa("hotel_filter", { area: currentArea, stars: currentStars, count: count, city: "fukuoka" });
+    trackGa("hotel_filter", { area: currentArea, stars: currentStars, sort: currentSort, count: count, city: "fukuoka" });
+  });
+  bindChips("sortChips", "sort", function(v) {
+    if (["reviews", "score", "stars"].indexOf(v) === -1) return;
+    currentSort = v; storeSet("fuk_sort", v); syncChips("sortChips", "sort", v);
+    var count = renderHotels();
+    trackGa("hotel_sort", { sort: currentSort, area: currentArea, stars: currentStars, count: count, city: "fukuoka" });
   });
   var hotelResetBtn = $("hotelReset");
   if (hotelResetBtn) {
     hotelResetBtn.addEventListener("click", function() {
-      currentArea = "all"; currentStars = "all";
-      storeSet("fuk_area", "all"); storeSet("fuk_stars", "all");
+      currentArea = "all"; currentStars = "all"; currentSort = "reviews";
+      storeSet("fuk_area", "all"); storeSet("fuk_stars", "all"); storeSet("fuk_sort", "reviews");
       syncChips("areaChips", "area", "all");
       syncChips("starChips", "stars", "all");
+      syncChips("sortChips", "sort", "reviews");
       var count = renderHotels();
-      trackGa("hotel_filter", { area: currentArea, stars: currentStars, count: count, city: "fukuoka" });
+      trackGa("hotel_filter", { area: currentArea, stars: currentStars, sort: currentSort, count: count, city: "fukuoka" });
     });
   }
 
@@ -3045,6 +3541,8 @@
   syncChips("partyChips", "party", currentParty);
   syncChips("areaChips", "area", currentArea);
   syncChips("starChips", "stars", currentStars);
+  syncChips("sortChips", "sort", currentSort);
+  fillAreaCounts();
   renderPass();
   renderHotels();
   applyAirportFilter();

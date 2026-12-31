@@ -955,6 +955,7 @@
   .hotel-count-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
   .hotel-count { margin: 0; display: inline-flex; align-items: center; min-height: 28px; padding: 3px 11px; border-radius: 999px; background: var(--accent-bg); color: var(--accent-text); font-size: 12px; font-weight: 700; letter-spacing: -0.005em; }
   .hotel-count.is-empty { background: var(--warn-bg); color: var(--warn-text); }
+  .hotel-agoda-note { margin: 8px 0 0; font-size: 11.5px; line-height: 1.55; letter-spacing: -0.005em; color: var(--quiet); }
   .hotel-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
   @media (min-width: 700px) { .hotel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1040px) { .hotel-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -975,6 +976,9 @@
   .hotel-walk { margin: 0; font-size: 12.5px; line-height: 1.55; letter-spacing: -0.005em; color: var(--quiet); }
   .hotel-summary { margin: 1px 0 0; font-size: 13px; line-height: 1.58; letter-spacing: -0.008em; }
   .hotel-tags { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+  .hotel-agoda { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; min-width: 0; }
+  .agoda-badge { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 9px; border-radius: 999px; background: var(--blue-bg); color: var(--blue-text); font-size: 11.5px; font-weight: 700; letter-spacing: -0.005em; line-height: 1.3; white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; }
+  .agoda-loc { font-size: 11px; font-weight: 600; letter-spacing: -0.005em; color: var(--quiet); white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; }
   .htag { display: inline-block; padding: 3px 8px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--quiet); font-size: 11px; font-weight: 600; letter-spacing: -0.005em; line-height: 1.35; white-space: nowrap; }
   .hotel-alert { margin: 1px 0 0; padding: 8px 10px; border-radius: 11px; background: var(--red-bg); color: var(--red-text); font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: -0.005em; }
   .hotel-alert strong { font-weight: 700; }
@@ -985,6 +989,8 @@
   .hotel-details[open] summary::after { content: "－"; }
   .hotel-details .facts { margin-top: 6px; }
   .hotel-cta { margin-top: auto; padding-top: 4px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .hotel-cta .cta-btn { flex: 1 1 128px; width: auto; padding: 8px 10px; }
+  .cta-btn.cta-sub { background: var(--card); color: var(--accent-text); border: 1px solid var(--line); }
   .hotel-empty { margin-top: 12px; padding: 18px 14px; border-radius: 18px; border: 1px dashed var(--line); background: var(--fill); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .hotel-empty p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--quiet); }
   .hotel-empty .ghost-btn { min-height: 44px; padding: 8px 16px; cursor: pointer; font-family: inherit; }
@@ -1348,6 +1354,24 @@
       <option value="크로스 라이프 하카타 텐진"></option>
       <option value="호텔 몬테 에르마나 후쿠오카"></option>
       <option value="램프 라이트 북스 호텔 후쿠오카"></option>
+      <option value="APA 호텔 하카타역 치쿠시구치"></option>
+      <option value="호텔 포르자 하카타역 치쿠시구치 II"></option>
+      <option value="하카타 도큐 레이 호텔"></option>
+      <option value="프린스 스마트 인 하카타"></option>
+      <option value="호텔 포르자 하카타역 하카타구치"></option>
+      <option value="더 베이직스 후쿠오카"></option>
+      <option value="하카타 그린 호텔 빌딩 넘버 1"></option>
+      <option value="캐널 시티 후쿠오카 워싱턴 호텔"></option>
+      <option value="도미인 프리미엄 하카타 캐널 시티 마에"></option>
+      <option value="호텔 비스타 후쿠오카 나카스카와바타"></option>
+      <option value="호텔 토리피토 하카타 기온"></option>
+      <option value="호텔 오리엔탈 익스프레스 후쿠오카 텐진"></option>
+      <option value="더 라이블리 후쿠오카 하카타"></option>
+      <option value="호텔 리졸 트리니티 하카타"></option>
+      <option value="호텔 몬토레 라 스루 후쿠오카"></option>
+      <option value="미쓰이 가든 호텔 후쿠오카 나카스"></option>
+      <option value="더 로얄 파크 캔버스 후쿠오카 나카스"></option>
+      <option value="리치몬드 호텔 후쿠오카 텐진"></option>
       <option value="산스이칸"></option>
       <option value="유후인 바이엔"></option>
       <option value="호테이야"></option>
@@ -1418,6 +1442,24 @@
         "크로스 라이프 하카타 텐진",
         "호텔 몬테 에르마나 후쿠오카",
         "램프 라이트 북스 호텔 후쿠오카",
+        "APA 호텔 하카타역 치쿠시구치",
+        "호텔 포르자 하카타역 치쿠시구치 II",
+        "하카타 도큐 레이 호텔",
+        "프린스 스마트 인 하카타",
+        "호텔 포르자 하카타역 하카타구치",
+        "더 베이직스 후쿠오카",
+        "하카타 그린 호텔 빌딩 넘버 1",
+        "캐널 시티 후쿠오카 워싱턴 호텔",
+        "도미인 프리미엄 하카타 캐널 시티 마에",
+        "호텔 비스타 후쿠오카 나카스카와바타",
+        "호텔 토리피토 하카타 기온",
+        "호텔 오리엔탈 익스프레스 후쿠오카 텐진",
+        "더 라이블리 후쿠오카 하카타",
+        "호텔 리졸 트리니티 하카타",
+        "호텔 몬토레 라 스루 후쿠오카",
+        "미쓰이 가든 호텔 후쿠오카 나카스",
+        "더 로얄 파크 캔버스 후쿠오카 나카스",
+        "리치몬드 호텔 후쿠오카 텐진",
         "산스이칸",
         "유후인 바이엔",
         "호테이야",
@@ -1438,7 +1480,7 @@
         { key: "jr5", label: "JR 북큐슈 5일 ¥16,000", name: "JR 북큐슈 5일권(온라인)", adult: 16000, child: 8000, span: 5 }
       ],
       closures: [
-        { start: "2027-01-10", end: "2027-01-15", match: ["미쓰이", "mitsui"], label: "미쓰이 가든 호텔 후쿠오카 기온", dates: "2027.1.10~15" }
+        { start: "2027-01-10", end: "2027-01-15", match: ["미쓰이 가든 호텔 후쿠오카 기온", "미쓰이 가든 기온", "mitsui garden hotel fukuoka gion", "mitsui garden gion"], label: "미쓰이 가든 호텔 후쿠오카 기온", dates: "2027.1.10~15" }
       ],
       defaults: { transfer: "subway", pass: "sanq2" }
     }
