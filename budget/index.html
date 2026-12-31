@@ -6,27 +6,27 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F6F0E4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1322" media="(prefers-color-scheme: dark)">
-<title>여행 예산 계산기 | 후쿠오카 총예산 계산 — TripNote KR</title>
-<meta name="description" content="출국일·귀국일, 인원, 숙소 일정, 항공권·식비·간식·쇼핑·기념품, 공항 이동·교통패스를 입력하면 후쿠오카 여행 총예산을 원화·엔화로 바로 계산해요. 원화 금액은 천원 단위로 반올림해요.">
+<title>여행 예산 계산기 | 통화·국가별 패스 총예산 계산 — TripNote KR</title>
+<meta name="description" content="국가·도시 프리셋과 8개 통화(엔화·달러·유로·원화·동·바트·대만달러·파운드)를 고르고, 출국일·귀국일, 인원, 숙소 일정, 항공권·식비·간식·쇼핑·기념품, 공항 이동·국가별 교통패스를 입력하면 여행 총예산을 원화와 현지 통화로 바로 계산해요. 원화 금액은 천원 단위로 반올림해요.">
   <meta name="naver-site-verification" content="d50227d1fbfdb21d91ba15f2647f950f249a4ed5" />
   <meta name="google-site-verification" content="hSW9X9RZtxuUiBmpxr0rcvCM5ANIPtaXh1cYYPrUqUE" />
   <link rel="canonical" href="https://tripnote-kr.pages.dev/budget/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TripNote KR">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:title" content="여행 예산 계산기 | 후쿠오카 총예산 계산 — TripNote KR">
-  <meta property="og:description" content="출국일·귀국일, 인원, 숙소 일정, 항공권·식비·간식·쇼핑·기념품, 공항 이동·교통패스를 입력하면 후쿠오카 여행 총예산을 원화·엔화로 바로 계산해요.">
+  <meta property="og:title" content="여행 예산 계산기 | 통화·국가별 패스 총예산 계산 — TripNote KR">
+  <meta property="og:description" content="국가·도시 프리셋과 8개 통화를 고르고, 출국일·귀국일, 인원, 숙소 일정, 항공권·식비·쇼핑, 공항 이동·국가별 교통패스를 입력하면 여행 총예산을 원화와 현지 통화로 바로 계산해요.">
   <meta property="og:url" content="https://tripnote-kr.pages.dev/budget/">
   <meta property="og:image" content="https://tripnote-kr.pages.dev/fukuoka/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="후쿠오카 여행 예산 계산기 — TripNote KR">
+  <meta property="og:image:alt" content="여행 예산 계산기 — 통화·국가별 패스 총예산 계산">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="여행 예산 계산기 | 후쿠오카 총예산 계산 — TripNote KR">
-  <meta name="twitter:description" content="출국일·귀국일과 인원, 숙소 일정, 항공권·식비·쇼핑을 입력하면 원화·엔화 총예산을 항목별로 바로 계산해요.">
+  <meta name="twitter:title" content="여행 예산 계산기 | 통화·국가별 패스 총예산 계산 — TripNote KR">
+  <meta name="twitter:description" content="국가·도시와 통화를 고르고 출국일·귀국일과 인원, 숙소, 항공권·식비·쇼핑을 입력하면 원화·현지 통화 총예산을 항목별로 바로 계산해요.">
   <meta name="twitter:image" content="https://tripnote-kr.pages.dev/fukuoka/og-image.png">
-  <meta name="twitter:image:alt" content="후쿠오카 여행 예산 계산기 — TripNote KR">
+  <meta name="twitter:image:alt" content="여행 예산 계산기 — 통화·국가별 패스 총예산 계산">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1143,6 +1143,64 @@
   .city-pill strong { color: #F6C79B; font-weight: 700; }
 
 </style>
+<style id="budget-only-css">
+  /* ===== Universal travel budget calculator: presets, currency, pass editor ===== */
+  .preset-chips .chip { font-size: 13px; padding: 8px 12px; }
+  .cur-select {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 8px;
+    padding: 0 40px 0 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background-color: var(--card);
+    background-image: linear-gradient(45deg, transparent 50%, var(--quiet) 50%), linear-gradient(135deg, var(--quiet) 50%, transparent 50%);
+    background-position: calc(100% - 20px) 21px, calc(100% - 14px) 21px;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .cur-select:focus { outline: none; border-color: var(--terracotta); }
+  .pass-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 9px 10px 10px;
+    border-radius: 13px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    min-width: 0;
+  }
+  .pass-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .pass-cap { font-size: 11.5px; font-weight: 600; letter-spacing: -0.005em; color: var(--quiet); padding-left: 2px; }
+  .pass-input {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 0 10px;
+    border-radius: 11px;
+    border: 1.5px solid var(--line);
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .pass-input:focus { outline: none; border-color: var(--terracotta); }
+  .pass-input::placeholder { color: var(--quiet); opacity: .78; font-weight: 500; }
+  .pass-nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; }
+  .pass-box { min-height: 44px; background: var(--fill); }
+  .pass-box .money-input { font-size: 17px; }
+  #transferCustomBox { margin-top: 8px; }
+  #presetNote { margin: 8px 2px 0; }
+</style>
 </head>
 <body>
 <div class="page">
@@ -1156,10 +1214,10 @@
       </div>
       <span class="hanko" aria-hidden="true"><span>여행</span><span>예산</span></span>
       <h1>여행 예산,<br><em>기간부터</em> 한눈에</h1>
-      <p class="hero-lead">출국일·귀국일과 인원, 숙소 일정, 항공권·식비·간식·쇼핑·기념품 금액을 입력하면 여행 기간과 총예산을 원화·엔화로 바로 계산해요. 원화 금액은 천원 단위로 반올림해요.</p>
+      <p class="hero-lead">국가·도시와 통화를 고르고 출국일·귀국일, 인원, 숙소 일정, 항공권·식비·간식·쇼핑·기념품 금액을 입력하면 여행 기간과 총예산을 원화와 선택한 현지 통화로 바로 계산해요. 원화 금액은 천원 단위로 반올림해요.</p>
       <div class="city-pills" aria-label="도시 기준">
         <span class="city-pill is-current">현재 기준: <strong id="cityCurrentName">후쿠오카</strong></span>
-        <span class="city-pill">오사카·교토 · 도쿄 · 다낭 준비 중</span>
+        <span class="city-pill">아래에서 국가·도시·통화를 바꿔요</span>
       </div>
     </div>
   </header>
@@ -1169,13 +1227,40 @@
     <div class="sec-head">
       <span class="sec-num" aria-hidden="true">01</span>
       <div class="sec-head-text">
-        <h2 id="budgetTitle">출국일·귀국일 총예산 계산기</h2>
-        <p class="sub">출국일과 귀국일, 인원, 숙소 일정과 항공권·식비·간식·쇼핑·기념품 금액을 제한 없이 입력하면 여행 기간과 총예산을 원화·엔화로 바로 계산해 드려요. 원화 금액은 천원 단위로 반올림해요.</p>
+        <h2 id="budgetTitle">여행 예산 계산기</h2>
+        <p class="sub">국가·도시와 통화를 고르고, 출국일·귀국일, 인원, 숙소 일정과 항공권·식비·간식·쇼핑·기념품 금액을 제한 없이 입력하면 여행 기간과 총예산을 원화와 현지 통화로 바로 계산해 드려요. 원화 금액은 천원 단위로 반올림해요.</p>
       </div>
     </div>
 
     <div class="calc-grid">
       <div class="calc-controls">
+        <div class="ctrl">
+          <span class="ctrl-label" id="lblPreset">국가 · 도시 프리셋 <small>고르면 통화·패스·공항 이동·숙소 추천이 한 번에 바뀌어요</small></span>
+          <div class="chips preset-chips" id="presetChips" role="group" aria-labelledby="lblPreset"></div>
+          <p class="rate-note" id="presetNote"></p>
+        </div>
+
+        <div class="ctrl">
+          <label class="ctrl-label" for="currencySelect">통화 <small>8개 통화 자유 선택 · 환율은 직접 수정할 수 있어요</small></label>
+          <select id="currencySelect" class="cur-select" aria-describedby="rateNote">
+            <option value="JPY">¥ 일본 엔 (JPY)</option>
+            <option value="USD">$ 미국 달러 (USD)</option>
+            <option value="EUR">€ 유로 (EUR)</option>
+            <option value="KRW">₩ 한국 원 (KRW)</option>
+            <option value="VND">₫ 베트남 동 (VND)</option>
+            <option value="THB">฿ 태국 바트 (THB)</option>
+            <option value="TWD">NT$ 대만 달러 (TWD)</option>
+            <option value="GBP">£ 영국 파운드 (GBP)</option>
+          </select>
+          <div class="rate-row" id="rateRow">
+            <span class="rate-eq" id="rateEqLabel">100엔 =</span>
+            <input type="number" id="rateInput" class="rate-input" inputmode="numeric" min="1" step="10" value="900" aria-describedby="rateNote">
+            <span class="rate-unit">원</span>
+          </div>
+          <input type="range" id="rateRange" min="600" max="1400" step="10" value="900" aria-label="환율 슬라이더">
+          <p class="rate-note" id="rateNote">참고 기본값 · 직접 수정 가능 — 기본 100엔 = 900원은 편집용 참고 환율이에요. 실제 환율·카드사 수수료·환전소에 따라 달라집니다.</p>
+        </div>
+
         <div class="ctrl">
           <span class="ctrl-label" id="lblDates">여행 일정 <small>출국일·귀국일을 고르면 기간을 자동 계산해요</small></span>
           <div class="date-rows" role="group" aria-labelledby="lblDates">
@@ -1236,33 +1321,33 @@
         </div>
 
         <div class="ctrl">
-          <span class="ctrl-label" id="lblLiving">식비 · 간식 · 쇼핑 · 기념품 <small>금액 제한 없이 직접 입력해요</small></span>
+          <span class="ctrl-label" id="lblLiving">식비 · 간식 · 쇼핑 · 기념품 <small>금액 제한 없이 직접 입력 · 선택한 통화 기준</small></span>
           <div class="money-grid" role="group" aria-labelledby="lblLiving">
             <div class="money-field">
               <label class="money-label" for="mealInput">식비 <small>1인 1일</small></label>
               <div class="money-box">
-                <span class="money-cur" aria-hidden="true">¥</span>
+                <span class="money-cur" id="mealCur" data-cur-sym="1" aria-hidden="true">¥</span>
                 <input type="number" id="mealInput" class="money-input" inputmode="numeric" min="0" step="1" value="6500" placeholder="0">
               </div>
             </div>
             <div class="money-field">
               <label class="money-label" for="snackInput">간식·카페 <small>1인 1일</small></label>
               <div class="money-box">
-                <span class="money-cur" aria-hidden="true">¥</span>
+                <span class="money-cur" id="snackCur" data-cur-sym="1" aria-hidden="true">¥</span>
                 <input type="number" id="snackInput" class="money-input" inputmode="numeric" min="0" step="1" value="0" placeholder="0">
               </div>
             </div>
             <div class="money-field">
               <label class="money-label" for="shopInput">쇼핑 <small>1인 총액</small></label>
               <div class="money-box">
-                <span class="money-cur" aria-hidden="true">¥</span>
+                <span class="money-cur" id="shopCur" data-cur-sym="1" aria-hidden="true">¥</span>
                 <input type="number" id="shopInput" class="money-input" inputmode="numeric" min="0" step="1" value="15000" placeholder="0">
               </div>
             </div>
             <div class="money-field">
               <label class="money-label" for="souvenirInput">기념품 <small>1인 총액</small></label>
               <div class="money-box">
-                <span class="money-cur" aria-hidden="true">¥</span>
+                <span class="money-cur" id="souvenirCur" data-cur-sym="1" aria-hidden="true">¥</span>
                 <input type="number" id="souvenirInput" class="money-input" inputmode="numeric" min="0" step="1" value="0" placeholder="0">
               </div>
             </div>
@@ -1271,13 +1356,13 @@
         </div>
 
         <div class="ctrl">
-          <span class="ctrl-label" id="lblTransfer">공항 이동 <small>왕복 기준</small></span>
-          <div class="chips" id="transferChips" role="group" aria-labelledby="lblTransfer">
-            <button type="button" class="chip active" data-transfer="subway" aria-pressed="true">지하철</button>
-            <button type="button" class="chip" data-transfer="busH" aria-pressed="false">버스 · 하카타</button>
-            <button type="button" class="chip" data-transfer="busT" aria-pressed="false">버스 · 텐진</button>
-            <button type="button" class="chip" data-transfer="taxi" aria-pressed="false">택시(추정)</button>
+          <span class="ctrl-label" id="lblTransfer">공항 이동 <small id="transferUnitNote">왕복 기준 · 선택한 통화</small></span>
+          <div class="chips" id="transferChips" role="group" aria-labelledby="lblTransfer"></div>
+          <div class="money-box" id="transferCustomBox" hidden>
+            <span class="money-cur" id="transferCustomCur" data-cur-sym="1" aria-hidden="true">¥</span>
+            <input type="number" id="transferCustomInput" class="money-input" inputmode="numeric" min="0" step="1" value="0" placeholder="0" aria-label="공항 왕복 교통비 1인 금액">
           </div>
+          <p class="money-note" id="transferCustomNote" hidden>1인 왕복 교통비를 직접 입력해요.</p>
         </div>
 
         <div class="ctrl">
@@ -1285,24 +1370,25 @@
             <span class="ctrl-label" id="lblPass">교통패스 비용 포함</span>
             <button type="button" class="switch on" id="passToggle" role="switch" aria-checked="true" aria-labelledby="lblPass"><span class="switch-knob"></span></button>
           </div>
-          <div class="chips" id="passChips" role="group" aria-label="교통패스 종류">
-            <button type="button" class="chip active" data-pass="sanq2" aria-pressed="true">산큐패스 2일 ¥8,000</button>
-            <button type="button" class="chip" data-pass="sanq3" aria-pressed="false">산큐패스 3일 ¥10,000</button>
-            <button type="button" class="chip" data-pass="jr3" aria-pressed="false">JR 북큐슈 3일 ¥14,000</button>
-            <button type="button" class="chip" data-pass="jr5" aria-pressed="false">JR 북큐슈 5일 ¥16,000</button>
+          <div class="chips" id="passChips" role="group" aria-label="교통패스 종류"></div>
+          <div class="pass-editor" id="passEditor">
+            <label class="pass-field" id="passNameWrap">
+              <span class="pass-cap">패스 이름</span>
+              <input type="text" id="passNameInput" class="pass-input" placeholder="예: 도시 관광 패스" autocomplete="off" maxlength="40">
+            </label>
+            <div class="pass-nums">
+              <label class="pass-field">
+                <span class="pass-cap">성인 1인 금액</span>
+                <span class="money-box pass-box"><span class="money-cur" id="passAdultCur" data-cur-sym="1" aria-hidden="true">¥</span><input type="number" id="passAdultInput" class="money-input" inputmode="numeric" min="0" step="1" value="0" placeholder="0" aria-label="패스 성인 1인 금액"></span>
+              </label>
+              <label class="pass-field">
+                <span class="pass-cap">어린이 1인 금액</span>
+                <span class="money-box pass-box"><span class="money-cur" id="passChildCur" data-cur-sym="1" aria-hidden="true">¥</span><input type="number" id="passChildInput" class="money-input" inputmode="numeric" min="0" step="1" value="0" placeholder="0" aria-label="패스 어린이 1인 금액"></span>
+              </label>
+            </div>
+            <p class="rate-note" id="passRefNote"></p>
           </div>
           <p class="pass-fit" id="passFit" aria-live="polite" hidden></p>
-        </div>
-
-        <div class="ctrl">
-          <label class="ctrl-label" for="rateInput">환율 <small>편집 가능한 추정치</small></label>
-          <div class="rate-row">
-            <span class="rate-eq">100엔 =</span>
-            <input type="number" id="rateInput" class="rate-input" inputmode="numeric" min="1" step="10" value="900" aria-describedby="rateNote">
-            <span class="rate-unit">원</span>
-          </div>
-          <input type="range" id="rateRange" min="600" max="1400" step="10" value="900" aria-label="환율 슬라이더, 100엔당 원화">
-          <p class="rate-note" id="rateNote">기본값 <strong>100엔 = 900원</strong>은 편집용 추정 환율이에요. 실제 환율·카드사 수수료·환전소에 따라 달라집니다.</p>
         </div>
       </div>
 
@@ -1311,7 +1397,7 @@
           <p class="total-label" id="totalLabel">2박 3일 · 성인 2명 총예산</p>
           <p class="total-krw"><span class="cur">₩</span><span id="totalKrw" class="num">0</span></p>
           <div class="total-sub">
-            <span class="total-jpy">엔화 환산 <strong class="num" id="totalJpy">¥0</strong></span>
+            <span class="total-jpy" id="totalLocalWrap"><span id="totalLocalName">엔화 환산</span> <strong class="num" id="totalJpy">¥0</strong></span>
             <span class="total-per">1인당 <strong class="num" id="perPersonKrw">₩0</strong> <small class="num" id="perPersonJpy">(¥0)</small></span>
           </div>
           <button type="button" class="share-btn" id="shareBudget">내 예산 결과 공유하기</button>
@@ -1325,7 +1411,7 @@
           <div class="breakdown-bar" id="breakdownBar" role="img" aria-label="예산 항목별 비중"></div>
           <ul class="breakdown-list" id="breakdownList"></ul>
         </div>
-        <p class="calc-foot">숙소는 직접 입력한 1박 요금 기준 · 원화 금액은 천원 단위 반올림 기준(표시된 항목별 금액의 합 = 총액) · 유아(만 2세 미만)는 제외 · 여행자보험·수하물·팁 등은 포함하지 않은 참고용 추정치예요.</p>
+        <p class="calc-foot">숙소는 직접 입력한 1박 요금(원화) 기준 · 원화 금액은 천원 단위 반올림 기준(표시된 항목별 금액의 합 = 총액) · 유아(만 2세 미만)는 제외 · 환율은 편집 가능한 참고 기본값이며 여행자보험·수하물·팁 등은 포함하지 않은 참고용 추정치예요.</p>
       </div>
     </div>
 
@@ -1406,16 +1492,59 @@
     return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
-  /* ================= City presets (?city=) ================= */
-  // To add a city, add one entry here (key = ?city= value) — the whole
-  // calculator (datalist presets, default stay, transfer & pass chips,
-  // closure notices, map suffix, share wording) follows it. No rewrite needed.
+  /* ================= Currencies (8) ================= */
+  // rate = 원화 per div units of the currency (e.g. JPY div 100 -> 100엔 = rate원).
+  // Every default is a round reference value the user can edit — never a live FX feed.
+  var CURRENCIES = {
+    JPY: { code: "JPY", symbol: "¥", name: "일본 엔", localName: "엔화", unit: "100엔 =", div: 100, defaultRate: 900, rMin: 600, rMax: 1400, rStep: 10, step: 10 },
+    USD: { code: "USD", symbol: "$", name: "미국 달러", localName: "달러", unit: "1달러 =", div: 1, defaultRate: 1400, rMin: 1000, rMax: 2000, rStep: 10, step: 10 },
+    EUR: { code: "EUR", symbol: "€", name: "유로", localName: "유로", unit: "1유로 =", div: 1, defaultRate: 1520, rMin: 1100, rMax: 2000, rStep: 10, step: 10 },
+    KRW: { code: "KRW", symbol: "₩", name: "한국 원", localName: "원화", unit: "1원 =", div: 1, defaultRate: 1, rMin: 1, rMax: 1, rStep: 1, step: 1000 },
+    VND: { code: "VND", symbol: "₫", name: "베트남 동", localName: "동", unit: "1,000동 =", div: 1000, defaultRate: 55, rMin: 40, rMax: 80, rStep: 1, step: 1000 },
+    THB: { code: "THB", symbol: "฿", name: "태국 바트", localName: "바트", unit: "1바트 =", div: 1, defaultRate: 41, rMin: 28, rMax: 60, rStep: 1, step: 10 },
+    TWD: { code: "TWD", symbol: "NT$", name: "대만 달러", localName: "대만달러", unit: "1대만달러 =", div: 1, defaultRate: 43, rMin: 30, rMax: 60, rStep: 1, step: 10 },
+    GBP: { code: "GBP", symbol: "£", name: "영국 파운드", localName: "파운드", unit: "1파운드 =", div: 1, defaultRate: 1780, rMin: 1400, rMax: 2200, rStep: 10, step: 10 }
+  };
+  var CURRENCY_ORDER = ["JPY", "USD", "EUR", "KRW", "VND", "THB", "TWD", "GBP"];
+
+  function roundLocal(v, code) {
+    var c = CURRENCIES[code] || CURRENCIES.JPY;
+    var n = Number(v) || 0;
+    if (c.code === "KRW" || c.code === "VND") return Math.max(0, Math.round(n / 1000) * 1000);
+    return Math.max(0, Math.round(n));
+  }
+  function rateUnit(curCode, rate) {
+    var c = CURRENCIES[curCode] || CURRENCIES.JPY;
+    if (c.code === "KRW") return 1;
+    var r = Number(rate);
+    if (!isFinite(r) || r <= 0) r = c.defaultRate;
+    return r / c.div;
+  }
+  // Converts a preset's base-currency price (Fukuoka passes/transfers are in JPY) into
+  // the currently selected currency via KRW. Same currency -> untouched.
+  function baseToCur(n, baseCur, curCode, rate) {
+    if (!baseCur || baseCur === curCode) return n;
+    var b = CURRENCIES[baseCur];
+    var krw = n * b.defaultRate / b.div;
+    return roundLocal(krw / rateUnit(curCode, rate), curCode);
+  }
+  function convertAmount(v, fromCode, fromRate, toCode, toRate) {
+    var n = Number(v) || 0;
+    if (!n) return 0;
+    if (fromCode === toCode) return roundLocal(n, toCode);
+    var krw = n * rateUnit(fromCode, fromRate);
+    return roundLocal(krw / rateUnit(toCode, toRate), toCode);
+  }
+
+  /* ================= Country / city presets ================= */
+  var JAPAN_CHILD_NOTE = "항공권은 만 2세(24개월) 이상부터 성인/소아 좌석 요금이 적용됩니다. 지하철·JR 패스 어린이 반값은 만 6~11세, 만 2~5세는 대부분 무료(지정석 별도).";
+  var WORLD_CHILD_NOTE = "항공권은 만 2세(24개월) 이상부터 성인/소아 좌석 요금이 적용됩니다. 교통·입장료 어린이 요금 기준은 나라·시설마다 달라 현지 안내를 확인해 주세요.";
+  var CUSTOM_TRANSFER = [{ key: "custom", label: "직접 입력 (1인 왕복)", custom: true }];
+
   var CITY_PRESETS = {
     fukuoka: {
-      key: "fukuoka",
-      label: "후쿠오카",
-      mapsSuffix: "후쿠오카",
-      mapDefaultQuery: "후쿠오카 호텔",
+      key: "fukuoka", label: "후쿠오카", flag: "🇯🇵", country: "일본", currency: "JPY", japan: true,
+      mapsSuffix: "후쿠오카", mapDefaultQuery: "후쿠오카 호텔",
       guideHref: "../fukuoka/",
       stayPresets: [
         "그랜드 하얏트 후쿠오카",
@@ -1474,35 +1603,143 @@
         { key: "taxi", label: "택시(추정)", taxi: 1600 }
       ],
       passes: [
-        { key: "sanq2", label: "산큐패스 2일 ¥8,000", name: "산큐패스 2일권", adult: 8000, child: 8000, span: 2 },
-        { key: "sanq3", label: "산큐패스 3일 ¥10,000", name: "산큐패스 3일권", adult: 10000, child: 10000, span: 3 },
-        { key: "jr3", label: "JR 북큐슈 3일 ¥14,000", name: "JR 북큐슈 3일권(온라인)", adult: 14000, child: 7000, span: 3 },
-        { key: "jr5", label: "JR 북큐슈 5일 ¥16,000", name: "JR 북큐슈 5일권(온라인)", adult: 16000, child: 8000, span: 5 }
+        { key: "sanq2", short: "산큐패스 2일", name: "산큐패스 2일권", adult: 8000, child: 8000, span: 2 },
+        { key: "sanq3", short: "산큐패스 3일", name: "산큐패스 3일권", adult: 10000, child: 10000, span: 3 },
+        { key: "jr3", short: "JR 북큐슈 3일", name: "JR 북큐슈 3일권(온라인)", adult: 14000, child: 7000, span: 3 },
+        { key: "jr5", short: "JR 북큐슈 5일", name: "JR 북큐슈 5일권(온라인)", adult: 16000, child: 8000, span: 5 }
       ],
       closures: [
         { start: "2027-01-10", end: "2027-01-15", match: ["미쓰이 가든 호텔 후쿠오카 기온", "미쓰이 가든 기온", "mitsui garden hotel fukuoka gion", "mitsui garden gion"], label: "미쓰이 가든 호텔 후쿠오카 기온", dates: "2027.1.10~15" }
       ],
-      defaults: { transfer: "subway", pass: "sanq2" }
+      defaults: { meal: 6500, snack: 0, shop: 15000, souvenir: 0, transfer: "subway", transferCustom: 3000, pass: "sanq2" },
+      note: "산큐패스·JR 북큐슈 패스 가격은 2026년 12월 기준 공식 요금이에요. 숙소는 후쿠오카 시내 호텔 42곳과 유후인 료칸 5곳(총 47곳)을 이름으로 불러올 수 있어요."
+    },
+    osaka: {
+      key: "osaka", label: "오사카·교토", flag: "🇯🇵", country: "일본", currency: "JPY", japan: true,
+      mapsSuffix: "오사카", mapDefaultQuery: "오사카 호텔",
+      guideHref: "../",
+      stayPresets: [],
+      defaultStay: { name: "", nights: 2, price: 180000 },
+      transfers: CUSTOM_TRANSFER,
+      passes: [
+        { key: "amazing1", short: "오사카 주유패스 1일", name: "오사카 주유패스 1일권", adult: 3500, child: 3500, span: 1 },
+        { key: "amazing2", short: "오사카 주유패스 2일", name: "오사카 주유패스 2일권", adult: 5000, child: 5000, span: 2 },
+        { key: "krpl2", short: "간사이 레일웨이 패스 2일", name: "간사이 레일웨이 패스 라이트 2일권", adult: 5200, child: 5200, span: 2 },
+        { key: "krpl3", short: "간사이 레일웨이 패스 3일", name: "간사이 레일웨이 패스 라이트 3일권", adult: 6500, child: 6500, span: 3 }
+      ],
+      closures: [],
+      defaults: { meal: 7000, snack: 1000, shop: 15000, souvenir: 0, transfer: "custom", transferCustom: 3000, pass: "none" },
+      note: "오사카 주유패스(1일 3,500엔·2일 5,000엔)와 간사이 레일웨이 패스 라이트(2일 5,200엔·3일 6,500엔)는 2026년 12월 공식 기준이에요. 두 패스 모두 어린이 요금이 없어 성인과 같은 금액으로 넣었고, 금액은 직접 수정할 수 있어요."
+    },
+    tokyo: {
+      key: "tokyo", label: "도쿄", flag: "🇯🇵", country: "일본", currency: "JPY", japan: true,
+      mapsSuffix: "도쿄", mapDefaultQuery: "도쿄 호텔",
+      guideHref: "../",
+      stayPresets: [],
+      defaultStay: { name: "", nights: 2, price: 180000 },
+      transfers: CUSTOM_TRANSFER,
+      passes: [
+        { key: "sub24", short: "도쿄 서브웨이 24시간", name: "도쿄 서브웨이 24시간권", adult: 1000, child: 500, span: 1 },
+        { key: "sub48", short: "도쿄 서브웨이 48시간", name: "도쿄 서브웨이 48시간권", adult: 1500, child: 750, span: 2 },
+        { key: "sub72", short: "도쿄 서브웨이 72시간", name: "도쿄 서브웨이 72시간권", adult: 2000, child: 1000, span: 3 },
+        { key: "wide3", short: "JR 도쿄 와이드 3일", name: "JR 도쿄 와이드 패스 3일권", adult: 16000, child: 8000, span: 3 }
+      ],
+      closures: [],
+      defaults: { meal: 7500, snack: 1000, shop: 15000, souvenir: 0, transfer: "custom", transferCustom: 3000, pass: "none" },
+      note: "도쿄 서브웨이 24/48/72시간권(1,000/1,500/2,000엔)과 JR 도쿄 와이드 패스(어른 16,000엔·어린이 8,000엔)는 2026년 3월 14일 개정 이후 공식 요금 기준이에요. 금액은 직접 수정할 수 있어요."
+    },
+    danang: {
+      key: "danang", label: "다낭", flag: "🇻🇳", country: "베트남", currency: "VND", japan: false,
+      mapsSuffix: "다낭", mapDefaultQuery: "다낭 호텔",
+      guideHref: "../",
+      stayPresets: [],
+      defaultStay: { name: "", nights: 2, price: 180000 },
+      transfers: CUSTOM_TRANSFER,
+      passes: [],
+      closures: [],
+      defaults: { meal: 300000, snack: 60000, shop: 500000, souvenir: 200000, transfer: "custom", transferCustom: 400000, pass: "none" },
+      note: "다낭은 베트남 동(VND)으로 계산해요. 환율(1,000동 = 55원)은 참고 기본값이고 직접 수정할 수 있어요. 바나힐 입장권·전용차량 투어 비용은 패스 '직접 입력'에 넣어 보세요."
+    },
+    bangkok: {
+      key: "bangkok", label: "방콕", flag: "🇹🇭", country: "태국", currency: "THB", japan: false,
+      mapsSuffix: "방콕", mapDefaultQuery: "방콕 호텔",
+      guideHref: "../",
+      stayPresets: [],
+      defaultStay: { name: "", nights: 2, price: 180000 },
+      transfers: CUSTOM_TRANSFER,
+      passes: [],
+      closures: [],
+      defaults: { meal: 600, snack: 150, shop: 1500, souvenir: 500, transfer: "custom", transferCustom: 800, pass: "none" },
+      note: "방콕은 태국 바트(THB)로 계산해요. 환율(1바트 = 41원)은 참고 기본값이고 직접 수정할 수 있어요. BTS/MRT 교통카드·일일권은 패스 '직접 입력'에 넣어 보세요."
+    },
+    usa: {
+      key: "usa", label: "미국", flag: "🇺🇸", country: "미국", currency: "USD", japan: false,
+      mapsSuffix: "미국", mapDefaultQuery: "미국 호텔",
+      guideHref: "../",
+      stayPresets: [],
+      defaultStay: { name: "", nights: 2, price: 180000 },
+      transfers: CUSTOM_TRANSFER,
+      passes: [],
+      closures: [],
+      defaults: { meal: 50, snack: 12, shop: 200, souvenir: 50, transfer: "custom", transferCustom: 60, pass: "none" },
+      note: "미국은 미국 달러(USD)로 계산해요. 환율(1달러 = 1,400원)은 참고 기본값이고 직접 수정할 수 있어요. 도시별 지하철·관광 패스는 '직접 입력'에 넣어 보세요."
+    },
+    europe: {
+      key: "europe", label: "유럽", flag: "🇪🇺", country: "유럽", currency: "EUR", japan: false,
+      mapsSuffix: "유럽", mapDefaultQuery: "유럽 호텔",
+      guideHref: "../",
+      stayPresets: [],
+      defaultStay: { name: "", nights: 2, price: 180000 },
+      transfers: CUSTOM_TRANSFER,
+      passes: [],
+      closures: [],
+      defaults: { meal: 45, snack: 10, shop: 150, souvenir: 40, transfer: "custom", transferCustom: 25, pass: "none" },
+      note: "유럽은 유로(EUR)로 계산해요. 환율(1유로 = 1,520원)은 참고 기본값이고 직접 수정할 수 있어요. 유레일 패스·도시별 교통 패스는 '직접 입력'에 넣어 보세요."
+    },
+    custom: {
+      key: "custom", label: "기타 / 자유여행", flag: "🌏", country: "직접 선택", currency: "KRW", japan: false,
+      mapsSuffix: "", mapDefaultQuery: "호텔",
+      guideHref: "../",
+      stayPresets: [],
+      defaultStay: { name: "", nights: 2, price: 180000 },
+      transfers: CUSTOM_TRANSFER,
+      passes: [],
+      closures: [],
+      defaults: { meal: 30000, snack: 5000, shop: 100000, souvenir: 20000, transfer: "custom", transferCustom: 20000, pass: "none" },
+      note: "기타 / 자유여행은 통화를 8개 중에서 자유롭게 고르고, 공항 이동·교통패스·숙소를 직접 입력하는 프리셋이에요. 환율을 고르면 그 통화로 바로 환산돼요."
     }
   };
+  var PRESET_ORDER = ["fukuoka", "osaka", "tokyo", "danang", "bangkok", "usa", "europe", "custom"];
+
   function readCityParam() {
     var q = "";
     try { if (typeof location !== "undefined" && location.search) q = String(location.search); } catch (e) {}
     var m = /[?&]city=([a-zA-Z0-9_-]+)/.exec(q);
-    return m ? m[1].toLowerCase() : "fukuoka";
+    return m ? m[1].toLowerCase() : "";
   }
-  var cityKey = readCityParam();
+  var urlCity = readCityParam();
+  var savedObj = null;
+  try {
+    var savedRaw = storeGet("fuk_budget");
+    if (savedRaw) { savedObj = JSON.parse(savedRaw); if (!savedObj || typeof savedObj !== "object") savedObj = null; }
+  } catch (e) { savedObj = null; }
+  var cityKey = (urlCity && CITY_PRESETS[urlCity]) ? urlCity : ((savedObj && savedObj.city && CITY_PRESETS[savedObj.city]) ? savedObj.city : "fukuoka");
   if (!CITY_PRESETS[cityKey]) cityKey = "fukuoka";
   var CITY = CITY_PRESETS[cityKey];
   var PASS_LIST = CITY.passes;
-  var PASS_RULES = {};
-  PASS_LIST.forEach(function(p) { PASS_RULES[p.key] = p; });
+
+  function findPass(key) {
+    for (var i = 0; i < PASS_LIST.length; i++) if (PASS_LIST[i].key === key) return PASS_LIST[i];
+    return null;
+  }
   function findTransfer(key) {
     for (var i = 0; i < CITY.transfers.length; i++) {
       if (CITY.transfers[i].key === key) return CITY.transfers[i];
     }
     return null;
   }
+  function currentSym() { return (CURRENCIES[calcState.currency] || CURRENCIES.JPY).symbol; }
+  function fromBase(n) { return baseToCur(n, CITY.currency, calcState.currency, calcState.rate); }
   function chipHtml(attr, key, label, on) {
     return '<button type="button" class="chip' + (on ? " active" : "") + '" data-' + attr + '="' + key +
       '" aria-pressed="' + (on ? "true" : "false") + '">' + escHtml(label) + '</button>';
@@ -1542,9 +1779,6 @@
 
   /* ================= Stays ================= */
   var MAX_STAYS = 8;
-  function defaultStays() {
-    return [{ name: CITY.defaultStay.name, nights: clampNights(CITY.defaultStay.nights), price: clampPrice(CITY.defaultStay.price) }];
-  }
   function clampNights(v) {
     var n = Math.round(Number(v));
     if (!isFinite(n)) n = 1;
@@ -1552,6 +1786,9 @@
   }
   function clampPrice(v) {
     return round1000(moneyNum(v));
+  }
+  function defaultStays() {
+    return [{ name: CITY.defaultStay.name, nights: clampNights(CITY.defaultStay.nights), price: clampPrice(CITY.defaultStay.price) }];
   }
   function sanitizeStays(list) {
     if (!Array.isArray(list)) return null;
@@ -1576,34 +1813,70 @@
   }
   function mapsUrl(name) {
     var q = String(name || "").trim();
-    q = q ? (q + " " + CITY.mapsSuffix) : CITY.mapDefaultQuery;
+    if (q) q = CITY.mapsSuffix ? (q + " " + CITY.mapsSuffix) : q;
+    else q = CITY.mapDefaultQuery;
     return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
   }
   var MAP_PIN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.2" fill="currentColor"/></svg>';
 
   /* ================= State ================= */
-  var budgetDefaults = {
-    dep: "",
-    ret: "",
-    adults: 2,
-    children: 0,
-    stays: null,
-    flightKRW: 250000,
-    mealJPY: 6500,
-    snackJPY: 0,
-    shopJPY: 15000,
-    souvenirJPY: 0,
-    transfer: CITY.defaults.transfer,
-    passOn: true,
-    pass: CITY.defaults.pass,
-    rate: 900
-  };
-  var calcState = Object.assign({}, budgetDefaults);
-  var initialTrip = defaultTrip();
-  calcState.dep = initialTrip.dep;
-  calcState.ret = initialTrip.ret;
-  calcState.stays = defaultStays();
+  function initPassState(st, P) {
+    var key = st.pass;
+    if (key === "none") { st.passName = "패스 없음"; st.passAdult = 0; st.passChild = 0; st.passSpan = 0; return; }
+    if (key === "custom") {
+      st.passName = st.customPassName || "";
+      st.passAdult = st.customPassAdult || 0;
+      st.passChild = st.customPassChild || 0;
+      st.passSpan = 0;
+      return;
+    }
+    var p = null;
+    for (var i = 0; i < P.passes.length; i++) if (P.passes[i].key === key) p = P.passes[i];
+    if (!p) { st.pass = "none"; st.passName = "패스 없음"; st.passAdult = 0; st.passChild = 0; st.passSpan = 0; return; }
+    st.passName = p.name;
+    st.passAdult = baseToCur(p.adult, P.currency, st.currency, st.rate);
+    st.passChild = baseToCur(p.child, P.currency, st.currency, st.rate);
+    st.passSpan = p.span || 0;
+  }
+  function presetState(key) {
+    var P = CITY_PRESETS[key] || CITY_PRESETS.fukuoka;
+    var trip = defaultTrip();
+    var cur = CURRENCIES[P.currency] ? P.currency : "JPY";
+    var d = P.defaults;
+    var st = {
+      city: P.key,
+      dep: trip.dep,
+      ret: trip.ret,
+      adults: 2,
+      children: 0,
+      stays: [{ name: P.defaultStay.name, nights: clampNights(P.defaultStay.nights), price: clampPrice(P.defaultStay.price) }],
+      flightKRW: 250000,
+      currency: cur,
+      rate: CURRENCIES[cur].defaultRate,
+      meal: d.meal,
+      snack: d.snack,
+      shop: d.shop,
+      souvenir: d.souvenir,
+      transfer: d.transfer,
+      transferCustom: d.transferCustom || 0,
+      passOn: true,
+      pass: d.pass || "none",
+      passName: "",
+      passAdult: 0,
+      passChild: 0,
+      passSpan: 0,
+      passEdited: false,
+      customPassName: "",
+      customPassAdult: 0,
+      customPassChild: 0
+    };
+    initPassState(st, P);
+    return st;
+  }
+
+  var calcState = presetState(cityKey);
   var dateNoteMsg = "";
+  function currentCity() { return CITY_PRESETS[cityKey]; }
 
   function validateDates() {
     var note = "";
@@ -1631,25 +1904,30 @@
 
   (function loadBudget() {
     try {
-      var raw = storeGet("fuk_budget");
-      if (!raw) return;
-      var saved = JSON.parse(raw);
-      if (!saved || typeof saved !== "object") return;
-      Object.keys(budgetDefaults).forEach(function(k) {
-        if (typeof saved[k] === typeof budgetDefaults[k]) calcState[k] = saved[k];
+      if (!savedObj) return;
+      // A preset loaded through ?city= that differs from the saved city starts fresh.
+      if (savedObj.city && savedObj.city !== cityKey) return;
+      var keys = ["dep", "ret", "adults", "children", "flightKRW", "currency", "rate", "meal", "snack", "shop", "souvenir",
+        "transfer", "transferCustom", "passOn", "pass", "passName", "passAdult", "passChild", "passSpan", "passEdited",
+        "customPassName", "customPassAdult", "customPassChild"];
+      keys.forEach(function(k) {
+        if (savedObj.hasOwnProperty(k) && typeof savedObj[k] === typeof calcState[k] && savedObj[k] !== null) calcState[k] = savedObj[k];
       });
-      calcState.stays = sanitizeStays(calcState.stays) || defaultStays();
-      if (!PASS_RULES[calcState.pass]) calcState.pass = CITY.defaults.pass;
-      if (!findTransfer(calcState.transfer)) calcState.transfer = CITY.defaults.transfer;
+      if (!CURRENCIES[calcState.currency]) calcState.currency = CITY.currency;
+      var savedRate = Number(calcState.rate);
+      calcState.rate = (isFinite(savedRate) && savedRate > 0) ? savedRate : CURRENCIES[calcState.currency].defaultRate;
+      if (calcState.currency === "KRW") calcState.rate = 1;
+      calcState.stays = sanitizeStays(savedObj.stays) || defaultStays();
       calcState.adults = Math.min(6, Math.max(1, Math.round(calcState.adults)));
       calcState.children = Math.min(4, Math.max(0, Math.round(calcState.children)));
-      var savedRate = Number(calcState.rate);
-      calcState.rate = (isFinite(savedRate) && savedRate > 0) ? Math.round(savedRate) : budgetDefaults.rate;
       calcState.flightKRW = round1000(moneyNum(calcState.flightKRW));
-      calcState.mealJPY = Math.round(moneyNum(calcState.mealJPY));
-      calcState.snackJPY = Math.round(moneyNum(calcState.snackJPY));
-      calcState.shopJPY = Math.round(moneyNum(calcState.shopJPY));
-      calcState.souvenirJPY = Math.round(moneyNum(calcState.souvenirJPY));
+      ["meal", "snack", "shop", "souvenir", "transferCustom", "passAdult", "passChild", "customPassAdult", "customPassChild"].forEach(function(k) {
+        calcState[k] = roundLocal(moneyNum(calcState[k]), calcState.currency);
+      });
+      if (!findTransfer(calcState.transfer)) calcState.transfer = CITY.defaults.transfer || CITY.transfers[0].key;
+      calcState.pass = String(calcState.pass || "none");
+      if (calcState.pass !== "none" && calcState.pass !== "custom" && !findPass(calcState.pass)) calcState.pass = CITY.defaults.pass || "none";
+      initPassState(calcState, CITY);
       validateDates();
     } catch (e) {}
   })();
@@ -1670,9 +1948,13 @@
   }
 
   function passFitNote(days, key) {
-    var p = PASS_RULES[key];
+    if (key === "none") return "패스 없음 — 교통비를 패스에 넣지 않고 계산해요.";
+    if (key === "custom") return "직접 입력 패스 — 패스 이름과 1인 금액을 넣으면 예산에 바로 반영돼요.";
+    var p = null;
+    for (var i = 0; i < PASS_LIST.length; i++) if (PASS_LIST[i].key === key) p = PASS_LIST[i];
     if (!p) return "";
     var best = bestPassFor(days);
+    var sym = currentSym();
     if (days <= p.span) {
       if (days === p.span) return "일정 " + days + "일에 딱 맞는 패스예요 (" + p.name + ").";
       return "일정 " + days + "일을 모두 덮어요 (" + p.name + " · " + p.span + "일권).";
@@ -1681,10 +1963,11 @@
       return best.span + "일권이 가장 긴 패스라 " + (days - p.span) + "일은 따로 내야 해요.";
     }
     return "선택한 패스는 " + p.span + "일까지라 " + (days - p.span) + "일은 따로 내야 해요. 일정 " + days + "일에는 " +
-      best.name + " ¥" + fmt(best.adult) + (best.span >= days ? "이 가장 잘 맞아요." : "이 가장 길어요 (그래도 " + (days - best.span) + "일은 별도).");
+      best.name + " " + sym + fmt(fromBase(best.adult)) + (best.span >= days ? "이 가장 잘 맞아요." : "이 가장 길어요 (그래도 " + (days - best.span) + "일은 별도).");
   }
 
   function computeBudget(s) {
+    var cur = CURRENCIES[s.currency] || CURRENCIES.JPY;
     var depMs = parseISO(s.dep);
     var retMs = parseISO(s.ret);
     var nights = (depMs !== null && retMs !== null) ? Math.round((retMs - depMs) / 86400000) : 2;
@@ -1695,7 +1978,9 @@
     var children = s.children;
     var party = adults + children;
     var rateNum = Number(s.rate);
-    var rate = (isFinite(rateNum) && rateNum > 0) ? rateNum : budgetDefaults.rate;
+    var rate = (isFinite(rateNum) && rateNum > 0) ? rateNum : cur.defaultRate;
+    var krwPerUnit = (cur.code === "KRW") ? 1 : rate / cur.div;
+    var sym = cur.symbol;
     var stays = s.stays || [];
     var lodgingKrw = 0;
     var stayHints = [];
@@ -1708,48 +1993,62 @@
     lodgingKrw = round1000(lodgingKrw);
     var flightUnit = round1000(moneyNum(s.flightKRW));
     var flightKrw = round1000(flightUnit * party);
-    var mealJpy = Math.round(moneyNum(s.mealJPY)) * party * days;
-    var snackJpy = Math.round(moneyNum(s.snackJPY)) * party * days;
-    var shopJpy = Math.round(moneyNum(s.shopJPY)) * party;
-    var souvenirJpy = Math.round(moneyNum(s.souvenirJPY)) * party;
-    var hotelJpy = lodgingKrw / (rate / 100);
-    var flightJpy = flightKrw / (rate / 100);
-    var transferJpy = 0;
+    var mealAmt = roundLocal(moneyNum(s.meal), cur.code);
+    var snackAmt = roundLocal(moneyNum(s.snack), cur.code);
+    var shopAmt = roundLocal(moneyNum(s.shop), cur.code);
+    var souvenirAmt = roundLocal(moneyNum(s.souvenir), cur.code);
+    var mealLocal = mealAmt * party * days;
+    var snackLocal = snackAmt * party * days;
+    var shopLocal = shopAmt * party;
+    var souvenirLocal = souvenirAmt * party;
+    var hotelLocal = lodgingKrw / krwPerUnit;
+    var flightLocal = flightKrw / krwPerUnit;
+    var transferLocal = 0;
     var transferHint = "";
     var transfer = findTransfer(s.transfer) || CITY.transfers[0];
-    if (typeof transfer.flat === "number") {
-      transferJpy = party * transfer.flat * 2;
-      transferHint = "¥" + fmt(transfer.flat) + " × " + party + "명 × 왕복";
+    if (transfer.custom) {
+      var tc = roundLocal(moneyNum(s.transferCustom), cur.code);
+      transferLocal = tc * party;
+      transferHint = sym + fmt(tc) + " × " + party + "명 (왕복)";
+    } else if (typeof transfer.flat === "number") {
+      var fl = fromBase(transfer.flat);
+      transferLocal = party * fl * 2;
+      transferHint = sym + fmt(fl) + " × " + party + "명 × 왕복";
     } else if (typeof transfer.taxi === "number") {
+      var tx = fromBase(transfer.taxi);
       var cars = Math.ceil(party / 4);
-      transferJpy = cars * transfer.taxi * 2;
-      transferHint = "¥" + fmt(transfer.taxi) + " × " + cars + "대 × 왕복 (추정)";
+      transferLocal = cars * tx * 2;
+      transferHint = sym + fmt(tx) + " × " + cars + "대 × 왕복 (추정)";
     } else {
-      transferJpy = (adults * transfer.adult + children * transfer.child) * 2;
-      transferHint = "성인 ¥" + fmt(transfer.adult) + " · 어린이(만 6~11세) ¥" + fmt(transfer.child) + " × 왕복";
+      var tAd = fromBase(transfer.adult);
+      var tCh = fromBase(transfer.child);
+      transferLocal = (adults * tAd + children * tCh) * 2;
+      transferHint = "성인 " + sym + fmt(tAd) + " · 어린이" + (CITY.japan ? "(만 6~11세)" : "") + " " + sym + fmt(tCh) + " × 왕복";
     }
-    var passJpy = 0;
+    var passLocal = 0;
     var passHint = "포함 안 함";
-    if (s.passOn) {
-      var p = PASS_RULES[s.pass] || PASS_LIST[0];
-      passJpy = p.adult * adults + p.child * children;
-      passHint = p.name + " · 성인 ¥" + fmt(p.adult) + (children > 0 ? " · 어린이(만 6~11세) ¥" + fmt(p.child) : "");
+    if (s.passOn && s.pass !== "none") {
+      var pName = (s.pass === "custom") ? (String(s.passName || "").trim() || "직접 입력 패스") : (s.passName || "패스");
+      var passAd = roundLocal(moneyNum(s.passAdult), cur.code);
+      var passCh = roundLocal(moneyNum(s.passChild), cur.code);
+      passLocal = passAd * adults + passCh * children;
+      passHint = pName + " · 성인 " + sym + fmt(passAd) + (children > 0 ? " · 어린이" + (CITY.japan ? "(만 6~11세)" : "") + " " + sym + fmt(passCh) : "");
     }
     var cats = [
-      { key: "hotel", label: "숙박", jpy: hotelJpy, krwFixed: lodgingKrw, hint: stayHints.length ? stayHints.join(" + ") : "입력한 숙소 없음" },
-      { key: "flight", label: "항공권", jpy: flightJpy, krwFixed: flightKrw, hint: "₩" + fmt(flightUnit) + " × " + party + "명 (왕복)" },
-      { key: "meal", label: "식비", jpy: mealJpy, hint: "¥" + fmt(moneyNum(s.mealJPY)) + " × " + party + "명 × " + days + "일" },
-      { key: "snack", label: "간식·카페", jpy: snackJpy, hint: "¥" + fmt(moneyNum(s.snackJPY)) + " × " + party + "명 × " + days + "일" },
-      { key: "shop", label: "쇼핑", jpy: shopJpy, hint: "¥" + fmt(moneyNum(s.shopJPY)) + " × " + party + "명" },
-      { key: "souvenir", label: "기념품", jpy: souvenirJpy, hint: "¥" + fmt(moneyNum(s.souvenirJPY)) + " × " + party + "명" },
-      { key: "transfer", label: "공항 이동", jpy: transferJpy, hint: transferHint },
-      { key: "pass", label: "교통패스", jpy: passJpy, hint: passHint }
+      { key: "hotel", label: "숙박", local: hotelLocal, krwFixed: lodgingKrw, hint: stayHints.length ? stayHints.join(" + ") : "입력한 숙소 없음" },
+      { key: "flight", label: "항공권", local: flightLocal, krwFixed: flightKrw, hint: "₩" + fmt(flightUnit) + " × " + party + "명 (왕복)" },
+      { key: "meal", label: "식비", local: mealLocal, hint: sym + fmt(mealAmt) + " × " + party + "명 × " + days + "일" },
+      { key: "snack", label: "간식·카페", local: snackLocal, hint: sym + fmt(snackAmt) + " × " + party + "명 × " + days + "일" },
+      { key: "shop", label: "쇼핑", local: shopLocal, hint: sym + fmt(shopAmt) + " × " + party + "명" },
+      { key: "souvenir", label: "기념품", local: souvenirLocal, hint: sym + fmt(souvenirAmt) + " × " + party + "명" },
+      { key: "transfer", label: "공항 이동", local: transferLocal, hint: transferHint },
+      { key: "pass", label: "교통패스", local: passLocal, hint: passHint }
     ];
-    var totalJpy = 0;
+    var totalLocal = 0;
     var totalKrw = 0;
     cats.forEach(function(c) {
-      c.krw = typeof c.krwFixed === "number" ? c.krwFixed : round1000(c.jpy * rate / 100);
-      totalJpy += c.jpy;
+      c.krw = typeof c.krwFixed === "number" ? c.krwFixed : round1000(c.local * krwPerUnit);
+      totalLocal += c.local;
       totalKrw += c.krw;
     });
     return {
@@ -1757,17 +2056,20 @@
       days: days,
       party: party,
       cats: cats,
-      totalJpy: Math.round(totalJpy),
-      totalKrw: totalKrw
+      totalLocal: Math.round(totalLocal),
+      totalKrw: totalKrw,
+      cur: cur,
+      krwPerUnit: krwPerUnit
     };
   }
 
   /* ================= Stays UI ================= */
   function stayRowHtml(st, idx, total) {
     var name = String(st.name || "");
+    var ph = CITY.stayPresets.length ? "숙소 이름 검색 · 입력" : "숙소 이름 입력";
     return '<div class="stay-row" data-idx="' + idx + '">' +
       '<div class="stay-line-name">' +
-        '<input class="stay-input stay-name" type="text" list="fukuoka-stays" placeholder="숙소 이름 검색 · 입력" autocomplete="off" aria-label="숙소 이름" value="' + escHtml(name) + '">' +
+        '<input class="stay-input stay-name" type="text" list="fukuoka-stays" placeholder="' + ph + '" autocomplete="off" aria-label="숙소 이름" value="' + escHtml(name) + '">' +
         '<a class="stay-map" href="' + escHtml(mapsUrl(name)) + '" target="_blank" rel="noopener noreferrer" aria-label="이 숙소를 구글 지도에서 찾기">' + MAP_PIN_SVG + '<span>지도</span></a>' +
       '</div>' +
       '<div class="stay-line-nums">' +
@@ -1868,9 +2170,57 @@
     if (el && document.activeElement !== el && el.value !== String(value)) el.value = String(value);
   }
 
+  function renderPresetChips() {
+    var box = $("presetChips");
+    if (!box) return;
+    box.innerHTML = PRESET_ORDER.map(function(k) {
+      var P = CITY_PRESETS[k];
+      return chipHtml("city", k, P.flag + " " + P.label, k === cityKey);
+    }).join("");
+  }
+  function renderTransferChips() {
+    var box = $("transferChips");
+    if (!box) return;
+    box.innerHTML = CITY.transfers.map(function(t) { return chipHtml("transfer", t.key, t.label, t.key === calcState.transfer); }).join("");
+  }
+  function passChipLabel(p) {
+    return p.short + " " + currentSym() + fmt(fromBase(p.adult));
+  }
+  function renderPassChips() {
+    var box = $("passChips");
+    if (!box) return;
+    var items = CITY.passes.map(function(p) { return { key: p.key, label: passChipLabel(p) }; });
+    items.push({ key: "none", label: "패스 없음" });
+    items.push({ key: "custom", label: "직접 입력" });
+    box.innerHTML = items.map(function(it) { return chipHtml("pass", it.key, it.label, it.key === calcState.pass); }).join("");
+  }
+
+  function applyCityUi() {
+    var nameEl = $("cityCurrentName");
+    if (nameEl) nameEl.textContent = CITY.label;
+    var backEl = $("guideBack");
+    if (backEl) {
+      var isLink = String(backEl.tagName).toUpperCase() === "A";
+      if (isLink) backEl.setAttribute("href", CITY.guideHref || "../");
+      if (cityKey === "fukuoka") backEl.textContent = "← 후쿠오카 가이드로";
+      else backEl.textContent = isLink ? "← TripNote 홈" : "← 가이드로";
+    }
+    var dl = $("fukuoka-stays");
+    if (dl) dl.innerHTML = CITY.stayPresets.map(function(n) { return '<option value="' + escHtml(n) + '"></option>'; }).join("");
+    var noteEl = $("presetNote");
+    if (noteEl) noteEl.textContent = CITY.note || "";
+    var childEl = $("childNote");
+    if (childEl) childEl.textContent = CITY.japan ? JAPAN_CHILD_NOTE : WORLD_CHILD_NOTE;
+    renderPresetChips();
+    renderTransferChips();
+    renderPassChips();
+  }
+
   function renderBudget() {
     var s = calcState;
     var r = computeBudget(s);
+    var cur = r.cur;
+    var isKrw = cur.code === "KRW";
     var planLabel = r.nights + "박 " + r.days + "일";
     var partyParts = ["성인 " + s.adults + "명"];
     if (s.children > 0) partyParts.push("어린이 " + s.children + "명");
@@ -1894,9 +2244,12 @@
 
     $("totalLabel").textContent = planLabel + " · " + partyParts.join(" · ") + " 총예산";
     $("totalKrw").textContent = fmt(r.totalKrw);
-    $("totalJpy").textContent = "¥" + fmt(r.totalJpy);
+    $("totalJpy").textContent = cur.symbol + fmt(r.totalLocal);
+    $("totalLocalName").textContent = cur.localName + " 환산";
+    $("totalLocalWrap").hidden = isKrw;
     $("perPersonKrw").textContent = "₩" + fmt(round1000(r.totalKrw / r.party));
-    $("perPersonJpy").textContent = "(¥" + fmt(r.totalJpy / r.party) + ")";
+    $("perPersonJpy").hidden = isKrw;
+    $("perPersonJpy").textContent = "(" + cur.symbol + fmt(r.totalLocal / r.party) + ")";
 
     $("breakdownBar").innerHTML = r.cats.map(function(c) {
       if (c.krw <= 0) return "";
@@ -1905,10 +2258,11 @@
     }).join("");
 
     $("breakdownList").innerHTML = r.cats.map(function(c) {
+      var localHtml = isKrw ? "" : '<span class="bd-jpy">' + cur.symbol + fmt(c.local) + '</span>';
       return '<li class="bd-row">' +
         '<span class="bd-dot seg-' + c.key + '" aria-hidden="true"></span>' +
         '<span class="bd-main"><span class="bd-name">' + c.label + '</span><span class="bd-hint">' + escHtml(c.hint) + '</span></span>' +
-        '<span class="bd-amt"><span class="bd-krw">₩' + fmt(c.krw) + '</span><span class="bd-jpy">¥' + fmt(c.jpy) + '</span></span>' +
+        '<span class="bd-amt"><span class="bd-krw">₩' + fmt(c.krw) + '</span>' + localHtml + '</span>' +
       '</li>';
     }).join("");
 
@@ -1920,16 +2274,42 @@
     $("childPlus").disabled = s.children >= 4;
 
     syncMoneyField("flightInput", s.flightKRW);
-    syncMoneyField("mealInput", s.mealJPY);
-    syncMoneyField("snackInput", s.snackJPY);
-    syncMoneyField("shopInput", s.shopJPY);
-    syncMoneyField("souvenirInput", s.souvenirJPY);
+    syncMoneyField("mealInput", s.meal);
+    syncMoneyField("snackInput", s.snack);
+    syncMoneyField("shopInput", s.shop);
+    syncMoneyField("souvenirInput", s.souvenir);
+    syncMoneyField("transferCustomInput", s.transferCustom);
+    syncMoneyField("passAdultInput", s.passAdult);
+    syncMoneyField("passChildInput", s.passChild);
+    var nameIn = $("passNameInput");
+    if (nameIn && document.activeElement !== nameIn && nameIn.value !== String(s.passName || "")) nameIn.value = String(s.passName || "");
 
+    // Currency-dependent chrome
+    each(document.querySelectorAll(".money-cur"), function(el) {
+      if (el.getAttribute("data-cur-sym") !== null) el.textContent = cur.symbol;
+    });
+    var cs = $("currencySelect");
+    if (cs && cs.value !== s.currency) cs.value = s.currency;
+    $("rateRow").hidden = isKrw;
+    $("rateRange").hidden = isKrw;
+    $("rateEqLabel").textContent = cur.unit;
+    var rateNote = $("rateNote");
+    if (isKrw) {
+      rateNote.textContent = "원화(KRW)은 환율 변환 없이 1:1로 계산해요. 다른 통화를 고르면 환율을 직접 수정할 수 있어요.";
+    } else {
+      rateNote.textContent = "참고 기본값 · 직접 수정 가능 — 기본 " + cur.unit + " " + fmt(cur.defaultRate) + "원은 편집용 참고 환율이에요. 실제 환율·카드사 수수료·환전소에 따라 달라집니다.";
+    }
     var rateRange = $("rateRange");
-    rateRange.value = s.rate;
+    if (!isKrw) {
+      rateRange.setAttribute("min", String(cur.rMin));
+      rateRange.setAttribute("max", String(cur.rMax));
+      rateRange.setAttribute("step", String(cur.rStep));
+    }
+    rateRange.value = isKrw ? 1 : s.rate;
     fillRange(rateRange);
     var rateInput = $("rateInput");
-    if (document.activeElement !== rateInput && rateInput.value !== String(s.rate)) rateInput.value = String(s.rate);
+    if (document.activeElement !== rateInput && rateInput.value !== String(isKrw ? 1 : s.rate)) rateInput.value = String(isKrw ? 1 : s.rate);
+    rateInput.setAttribute("step", String(cur.step));
 
     var toggle = $("passToggle");
     toggle.classList.toggle("on", s.passOn);
@@ -1938,10 +2318,25 @@
     var passFit = $("passFit");
     passFit.hidden = !s.passOn;
     passFit.textContent = s.passOn ? passFitNote(r.days, s.pass) : "";
+    var passEditor = $("passEditor");
+    passEditor.hidden = !(s.passOn && s.pass !== "none");
+    var nameWrap = $("passNameWrap");
+    var isCustomPass = s.pass === "custom";
+    nameWrap.hidden = !isCustomPass;
+    var refNote = $("passRefNote");
+    if (isCustomPass) refNote.textContent = "패스 이름과 1인 금액을 선택한 통화(" + cur.name + ")로 직접 입력해요.";
+    else {
+      var pp = findPass(s.pass);
+      refNote.textContent = pp ? (pp.name + " 기준 가격이에요 (" + cur.name + "). 금액은 직접 수정할 수 있어요.") : "";
+    }
+    var customTransfer = s.transfer === "custom";
+    $("transferCustomBox").hidden = !customTransfer;
+    $("transferCustomNote").hidden = !customTransfer;
 
     syncStaysUI(r);
     syncChips("transferChips", "transfer", s.transfer);
     syncChips("passChips", "pass", s.pass);
+    syncChips("presetChips", "city", cityKey);
   }
 
   function applyBudgetChange() {
@@ -1968,6 +2363,85 @@
       if (!btn || !box.contains(btn)) return;
       onPick(btn.dataset[attr]);
     });
+  }
+
+  function selectPass(key) {
+    var s = calcState;
+    s.pass = key;
+    s.passEdited = false;
+    if (key === "none") { s.passName = "패스 없음"; s.passAdult = 0; s.passChild = 0; s.passSpan = 0; return; }
+    if (key === "custom") {
+      s.passName = s.customPassName || "";
+      s.passAdult = roundLocal(moneyNum(s.customPassAdult), s.currency);
+      s.passChild = roundLocal(moneyNum(s.customPassChild), s.currency);
+      s.passSpan = 0;
+      return;
+    }
+    var p = findPass(key);
+    if (!p) { s.pass = "none"; s.passName = "패스 없음"; s.passAdult = 0; s.passChild = 0; s.passSpan = 0; return; }
+    s.passName = p.name;
+    s.passAdult = baseToCur(p.adult, CITY.currency, s.currency, s.rate);
+    s.passChild = baseToCur(p.child, CITY.currency, s.currency, s.rate);
+    s.passSpan = p.span || 0;
+  }
+
+  function switchCity(key) {
+    if (!CITY_PRESETS[key] || key === cityKey) return;
+    var prev = CITY;
+    var s = calcState;
+    var untouched = s.stays.length === 1 && s.stays[0].name === prev.defaultStay.name &&
+      clampNights(s.stays[0].nights) === clampNights(prev.defaultStay.nights) &&
+      clampPrice(s.stays[0].price) === clampPrice(prev.defaultStay.price);
+    cityKey = key;
+    CITY = CITY_PRESETS[key];
+    PASS_LIST = CITY.passes;
+    s.city = key;
+    s.currency = CURRENCIES[CITY.currency] ? CITY.currency : "JPY";
+    s.rate = CURRENCIES[s.currency].defaultRate;
+    var d = CITY.defaults;
+    s.meal = d.meal; s.snack = d.snack; s.shop = d.shop; s.souvenir = d.souvenir;
+    s.transfer = d.transfer; s.transferCustom = d.transferCustom || 0;
+    s.customPassName = ""; s.customPassAdult = 0; s.customPassChild = 0;
+    selectPass(d.pass || "none");
+    if (untouched) {
+      s.stays = [{ name: CITY.defaultStay.name, nights: clampNights(CITY.defaultStay.nights), price: clampPrice(CITY.defaultStay.price) }];
+      renderStays();
+    }
+    trackGa("preset_change", { city: key });
+    applyCityUi();
+    applyBudgetChange();
+  }
+
+  function changeCurrency(toCode) {
+    var s = calcState;
+    if (!CURRENCIES[toCode] || toCode === s.currency) return;
+    var fromCode = s.currency, fromRate = s.rate;
+    var toRate = CURRENCIES[toCode].defaultRate;
+    ["meal", "snack", "shop", "souvenir", "transferCustom"].forEach(function(k) {
+      s[k] = convertAmount(s[k], fromCode, fromRate, toCode, toRate);
+    });
+    if (s.pass === "custom") {
+      s.customPassAdult = convertAmount(s.customPassAdult, fromCode, fromRate, toCode, toRate);
+      s.customPassChild = convertAmount(s.customPassChild, fromCode, fromRate, toCode, toRate);
+      s.passAdult = s.customPassAdult;
+      s.passChild = s.customPassChild;
+    } else if (s.pass !== "none") {
+      if (s.passEdited) {
+        s.passAdult = convertAmount(s.passAdult, fromCode, fromRate, toCode, toRate);
+        s.passChild = convertAmount(s.passChild, fromCode, fromRate, toCode, toRate);
+      } else {
+        var p = findPass(s.pass);
+        if (p) {
+          s.passAdult = baseToCur(p.adult, CITY.currency, toCode, toRate);
+          s.passChild = baseToCur(p.child, CITY.currency, toCode, toRate);
+        }
+      }
+    }
+    s.currency = toCode;
+    s.rate = toRate;
+    trackGa("currency_change", { currency: toCode });
+    renderPassChips();
+    applyBudgetChange();
   }
 
   function onDateChange(which) {
@@ -2064,14 +2538,16 @@
     var last = inputs[inputs.length - 1];
     if (last && typeof last.focus === "function") { try { last.focus(); } catch (e) {} }
   });
+  bindChips("presetChips", "city", function(v) { switchCity(v); });
   bindChips("transferChips", "transfer", function(v) {
     if (!findTransfer(v)) return;
     calcState.transfer = v; applyBudgetChange();
   });
   bindChips("passChips", "pass", function(v) {
-    if (!PASS_RULES[v]) return;
-    calcState.pass = v; applyBudgetChange();
+    if (v !== "none" && v !== "custom" && !findPass(v)) return;
+    selectPass(v); applyBudgetChange();
   });
+  $("currencySelect").addEventListener("change", function() { changeCurrency(this.value); });
 
   $("adultMinus").addEventListener("click", function() { calcState.adults = Math.max(1, calcState.adults - 1); applyBudgetChange(); });
   $("adultPlus").addEventListener("click", function() { calcState.adults = Math.min(6, calcState.adults + 1); applyBudgetChange(); });
@@ -2082,7 +2558,7 @@
     var el = $(id);
     if (!el) return;
     function normalize(raw) {
-      return krw ? round1000(moneyNum(raw)) : Math.round(moneyNum(raw));
+      return krw ? round1000(moneyNum(raw)) : roundLocal(moneyNum(raw), calcState.currency);
     }
     el.addEventListener("input", function() {
       if (this.value === "") { calcState[key] = 0; applyBudgetChange(); return; }
@@ -2102,10 +2578,50 @@
     });
   }
   bindMoneyInput("flightInput", "flightKRW", true);
-  bindMoneyInput("mealInput", "mealJPY", false);
-  bindMoneyInput("snackInput", "snackJPY", false);
-  bindMoneyInput("shopInput", "shopJPY", false);
-  bindMoneyInput("souvenirInput", "souvenirJPY", false);
+  bindMoneyInput("mealInput", "meal", false);
+  bindMoneyInput("snackInput", "snack", false);
+  bindMoneyInput("shopInput", "shop", false);
+  bindMoneyInput("souvenirInput", "souvenir", false);
+  bindMoneyInput("transferCustomInput", "transferCustom", false);
+
+  function bindPassAmount(id, which) {
+    var el = $(id);
+    if (!el) return;
+    var stateKey = which === "adult" ? "passAdult" : "passChild";
+    var customKey = which === "adult" ? "customPassAdult" : "customPassChild";
+    function normalize(raw) { return roundLocal(moneyNum(raw), calcState.currency); }
+    el.addEventListener("input", function() {
+      var v = this.value === "" ? 0 : normalize(this.value);
+      if (this.value !== "" && !isFinite(Number(this.value))) return;
+      calcState[stateKey] = v;
+      if (calcState.pass === "custom") calcState[customKey] = v;
+      else calcState.passEdited = true;
+      applyBudgetChange();
+    });
+    el.addEventListener("change", function() {
+      var v = (this.value === "" || !isFinite(Number(this.value))) ? calcState[stateKey] : normalize(this.value);
+      calcState[stateKey] = v;
+      if (calcState.pass === "custom") calcState[customKey] = v;
+      else calcState.passEdited = true;
+      this.value = String(v);
+      applyBudgetChange();
+    });
+  }
+  bindPassAmount("passAdultInput", "adult");
+  bindPassAmount("passChildInput", "child");
+  $("passNameInput").addEventListener("input", function() {
+    var v = String(this.value || "").slice(0, 40);
+    calcState.passName = v;
+    if (calcState.pass === "custom") calcState.customPassName = v;
+    applyBudgetChange();
+  });
+  $("passNameInput").addEventListener("change", function() {
+    var v = String(this.value || "").slice(0, 40);
+    calcState.passName = v;
+    if (calcState.pass === "custom") calcState.customPassName = v;
+    this.value = v;
+    applyBudgetChange();
+  });
 
   $("rateRange").addEventListener("input", function() { calcState.rate = Number(this.value); applyBudgetChange(); });
 
@@ -2131,9 +2647,15 @@
   /* ================= Share budget result ================= */
   var SITE_URL = "https://tripnote-kr.pages.dev/budget/";
   var shareToastTimer = null;
+  function shareUrl() {
+    if (cityKey === "fukuoka") return SITE_URL + "?city=fukuoka";
+    if (cityKey === "custom") return SITE_URL;
+    return SITE_URL + "?city=" + cityKey;
+  }
   function budgetShareText() {
     var s = calcState;
     var r = computeBudget(s);
+    var cur = r.cur;
     var planLabel = r.nights + "박 " + r.days + "일";
     var dateRange = fmtDateDot(s.dep) + " ~ " + fmtDateDot(s.ret);
     var party = "성인 " + s.adults + "명" + (s.children > 0 ? " · 어린이 " + s.children + "명" : "");
@@ -2146,12 +2668,18 @@
       if ((c.key === "snack" || c.key === "souvenir") && c.krw <= 0) return;
       itemParts.push(c.label + " ₩" + fmt(c.krw));
     });
-    return CITY.label + " " + dateRange + " (" + planLabel + ") · " + party + "\n" +
+    var totalLine = "총예산 ₩" + fmt(r.totalKrw);
+    var perLine = "1인당 ₩" + fmt(round1000(r.totalKrw / r.party));
+    if (cur.code !== "KRW") {
+      totalLine += " (" + cur.symbol + fmt(r.totalLocal) + ")";
+      perLine += " (" + cur.symbol + fmt(r.totalLocal / r.party) + ")";
+    }
+    return CITY.label + " " + dateRange + " (" + planLabel + ") · " + party + " · 통화 " + cur.name + "(" + cur.code + ")\n" +
       "숙소: " + (stayParts.length ? stayParts.join(" + ") : "미입력") + "\n" +
       "내역: " + itemParts.join(" · ") + "\n" +
-      "총예산 ₩" + fmt(r.totalKrw) + " (¥" + fmt(r.totalJpy) + ") · 1인당 ₩" + fmt(round1000(r.totalKrw / r.party)) + " (¥" + fmt(r.totalJpy / r.party) + ")\n" +
+      totalLine + " · " + perLine + "\n" +
       "※ 원화 금액은 천원 단위 반올림 기준 · 환율·항공권·숙소 요금은 편집 가능한 참고용 추정치예요.\n" +
-      "예산 계산기 직접 해보기 → " + SITE_URL;
+      "예산 계산기 직접 해보기 → " + shareUrl();
   }
   function showShareToast(msg) {
     var toast = $("shareToast");
@@ -2225,7 +2753,8 @@
         adults: calcState.adults,
         children: calcState.children,
         total_krw: rGa.totalKrw,
-        city: cityKey
+        city: cityKey,
+        currency: calcState.currency
       });
       var text = budgetShareText();
       shareBtn.dataset.shareText = text;
@@ -2258,21 +2787,7 @@
   }
 
   /* ================= Init ================= */
-  (function applyCityUi() {
-    var nameEl = $("cityCurrentName");
-    if (nameEl) nameEl.textContent = CITY.label;
-    var backEl = $("guideBack");
-    if (backEl) {
-      if (String(backEl.tagName).toUpperCase() === "A") backEl.setAttribute("href", CITY.guideHref);
-      backEl.textContent = "← " + CITY.label + " 가이드로";
-    }
-    var dl = $("fukuoka-stays");
-    if (dl) dl.innerHTML = CITY.stayPresets.map(function(n) { return '<option value="' + escHtml(n) + '"></option>'; }).join("");
-    var tbox = $("transferChips");
-    if (tbox) tbox.innerHTML = CITY.transfers.map(function(t) { return chipHtml("transfer", t.key, t.label, t.key === CITY.defaults.transfer); }).join("");
-    var pbox = $("passChips");
-    if (pbox) pbox.innerHTML = CITY.passes.map(function(p) { return chipHtml("pass", p.key, p.label, p.key === CITY.defaults.pass); }).join("");
-  })();
+  applyCityUi();
   renderStays();
   renderBudget();
 })();
