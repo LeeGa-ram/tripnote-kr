@@ -1615,28 +1615,49 @@
       note: "산큐패스·JR 북큐슈 패스 가격은 2026년 12월 기준 공식 요금이에요. 숙소는 후쿠오카 시내 호텔 42곳과 유후인 료칸 5곳(총 47곳)을 이름으로 불러올 수 있어요."
     },
     osaka: {
-      key: "osaka", label: "오사카·교토", flag: "🇯🇵", country: "일본", currency: "JPY", japan: true,
+      key: "osaka", label: "오사카", flag: "🇯🇵", country: "일본", currency: "JPY", japan: true,
       mapsSuffix: "오사카", mapDefaultQuery: "오사카 호텔",
-      guideHref: "../",
-      stayPresets: [],
-      defaultStay: { name: "", nights: 2, price: 180000 },
+      guideHref: "../osaka/",
+      stayPresets: [
+        "스위소텔 난카이 오사카",
+        "크로스 호텔 오사카",
+        "소테츠 그랜드 프레사 오사카 난바",
+        "호텔 한큐 리스파이어 오사카",
+        "호텔 그란비아 오사카",
+        "더 웨스틴 오사카",
+        "호텔 닛코 오사카",
+        "도미 인 프리미엄 난바",
+        "미야코 시티 오사카 혼마치"
+      ],
+      defaultStay: { name: "스위소텔 난카이 오사카", nights: 2, price: 180000 },
       transfers: CUSTOM_TRANSFER,
       passes: [
         { key: "amazing1", short: "오사카 주유패스 1일", name: "오사카 주유패스 1일권", adult: 3500, child: 3500, span: 1 },
         { key: "amazing2", short: "오사카 주유패스 2일", name: "오사카 주유패스 2일권", adult: 5000, child: 5000, span: 2 },
         { key: "krpl2", short: "간사이 레일웨이 패스 2일", name: "간사이 레일웨이 패스 라이트 2일권", adult: 5200, child: 5200, span: 2 },
-        { key: "krpl3", short: "간사이 레일웨이 패스 3일", name: "간사이 레일웨이 패스 라이트 3일권", adult: 6500, child: 6500, span: 3 }
+        { key: "krpl3", short: "간사이 레일웨이 패스 3일", name: "간사이 레일웨이 패스 라이트 3일권", adult: 6500, child: 6500, span: 3 },
+        { key: "eco1", short: "오사카 메트로 1일", name: "오사카 메트로 1일권 (엔조이 에코카드 평일)", adult: 820, child: 310, span: 1 }
       ],
       closures: [],
       defaults: { meal: 7000, snack: 1000, shop: 15000, souvenir: 0, transfer: "custom", transferCustom: 3000, pass: "none" },
-      note: "오사카 주유패스(1일 3,500엔·2일 5,000엔)와 간사이 레일웨이 패스 라이트(2일 5,200엔·3일 6,500엔)는 2026년 12월 공식 기준이에요. 두 패스 모두 어린이 요금이 없어 성인과 같은 금액으로 넣었고, 금액은 직접 수정할 수 있어요."
+      note: "오사카 주유패스(1일 3,500엔·2일 5,000엔), 오사카 메트로 1일권(평일 820엔·어린이 310엔), 간사이 레일웨이 패스 라이트(2일 5,200엔·3일 6,500엔)는 2026~2027년 공식 기준이에요. 주유패스와 간사이 레일웨이 패스 라이트는 어린이 요금이 없어 성인과 같은 금액으로 넣었고, 금액은 직접 수정할 수 있어요. 숙소는 오사카 인기 호텔 9곳을 이름으로 불러올 수 있어요."
     },
     tokyo: {
       key: "tokyo", label: "도쿄", flag: "🇯🇵", country: "일본", currency: "JPY", japan: true,
       mapsSuffix: "도쿄", mapDefaultQuery: "도쿄 호텔",
-      guideHref: "../",
-      stayPresets: [],
-      defaultStay: { name: "", nights: 2, price: 180000 },
+      guideHref: "../tokyo/",
+      stayPresets: [
+        "호텔 그레이서리 신주쿠",
+        "게이오 플라자 호텔 도쿄",
+        "신주쿠 워싱턴 호텔 - 본관",
+        "시부야 엑셀 호텔 도큐",
+        "세룰리언 타워 도쿄 호텔, 어 팬퍼시픽 파트너 호텔",
+        "더 도쿄 스테이션 호텔",
+        "다이와 로이넷 호텔 긴자 프리미어",
+        "아사쿠사 뷰 호텔",
+        "미쓰이 가든 호텔 우에노 / 도쿄"
+      ],
+      defaultStay: { name: "호텔 그레이서리 신주쿠", nights: 2, price: 180000 },
       transfers: CUSTOM_TRANSFER,
       passes: [
         { key: "sub24", short: "도쿄 서브웨이 24시간", name: "도쿄 서브웨이 24시간권", adult: 1000, child: 500, span: 1 },
@@ -1646,7 +1667,99 @@
       ],
       closures: [],
       defaults: { meal: 7500, snack: 1000, shop: 15000, souvenir: 0, transfer: "custom", transferCustom: 3000, pass: "none" },
-      note: "도쿄 서브웨이 24/48/72시간권(1,000/1,500/2,000엔)과 JR 도쿄 와이드 패스(어른 16,000엔·어린이 8,000엔)는 2026년 3월 14일 개정 이후 공식 요금 기준이에요. 금액은 직접 수정할 수 있어요."
+      note: "도쿄 서브웨이 24/48/72시간권(1,000/1,500/2,000엔)과 JR 도쿄 와이드 패스(어른 16,000엔·어린이 8,000엔)는 2026년 3월 14일 개정 이후 공식 요금 기준이에요. 금액은 직접 수정할 수 있어요. 숙소는 도쿄 인기 호텔 9곳을 이름으로 불러올 수 있어요."
+    },
+    kyoto: {
+      key: "kyoto", label: "교토", flag: "🇯🇵", country: "일본", currency: "JPY", japan: true,
+      mapsSuffix: "교토", mapDefaultQuery: "교토 호텔",
+      guideHref: "../kyoto/",
+      stayPresets: [
+        "호텔 그란비아 교토",
+        "호텔 비시오 교토 바이 그랑비아",
+        "비아 인 프라임 교토에키 하치조구치",
+        "미쓰이 가든 호텔 교토 신마치 별저",
+        "크로스 호텔 교토",
+        "더 로열 파크 호텔 교토 산조",
+        "호텔 더 셀레스틴 교토 기온",
+        "기온 하타나카"
+      ],
+      defaultStay: { name: "호텔 그란비아 교토", nights: 2, price: 180000 },
+      transfers: [
+        { key: "haruka", label: "JR 하루카", adult: 3060, child: 1530 },
+        { key: "limo", label: "공항 리무진버스", adult: 2800, child: 1400 },
+        { key: "custom", label: "직접 입력 (1인 왕복)", custom: true }
+      ],
+      passes: [
+        { key: "kyobus1", short: "지하철·버스 1일", name: "교토 지하철·버스 1일권", adult: 1100, child: 550, span: 1 },
+        { key: "kyosub1", short: "지하철 전용 1일", name: "교토 지하철 전용 1일권", adult: 800, child: 400, span: 1 },
+        { key: "randen1", short: "란덴 1일", name: "란덴 1일 프리 승차권", adult: 700, child: 350, span: 1 },
+        { key: "keihan1", short: "게이한 교토 1일", name: "게이한 전철 교토 1일 승차권 (디지털)", adult: 1100, child: 550, span: 1 },
+        { key: "kansai_mini3", short: "JR 간사이 미니 3일", name: "JR 간사이 미니패스 3일권", adult: 3000, child: 1500, span: 3 },
+        { key: "kansai_wide5", short: "JR 간사이 와이드 5일", name: "JR 간사이 와이드 에리어 패스 5일권", adult: 12000, child: 6000, span: 5 }
+      ],
+      closures: [],
+      defaults: { meal: 7500, snack: 1000, shop: 15000, souvenir: 0, transfer: "haruka", transferCustom: 3000, pass: "none" },
+      note: "교토 지하철·버스 1일권(1,100엔), 지하철 전용 1일권(800엔), 란덴 1일권(700엔), 게이한 교토 1일 승차권(1,100엔), JR 간사이 미니패스(3일 3,000엔)·와이드 에리어 패스(5일 12,000엔)는 2026~2027년 공식 기준이에요. 교토 시내버스 단독 1일권(700엔)은 폐지됐어요. 숙소는 교토 시내 호텔 8곳을 이름으로 불러올 수 있어요."
+    },
+    sapporo: {
+      key: "sapporo", label: "삿포로", flag: "🇯🇵", country: "일본", currency: "JPY", japan: true,
+      mapsSuffix: "삿포로", mapDefaultQuery: "삿포로 호텔",
+      guideHref: "../sapporo/",
+      stayPresets: [
+        "JR 타워 호텔 닛코 삿포로",
+        "게이오 플라자 호텔 삿포로",
+        "호텔 그레이서리 삿포로",
+        "라젠트 스테이 삿포로 오도리 홋카이도",
+        "호텔 레졸 트리니티 삿포로",
+        "베셀 호텔 캄파나 스스키노",
+        "그랑벨 호텔 스스키노",
+        "스마일 호텔 프리미엄 삿포로 스스키노"
+      ],
+      defaultStay: { name: "JR 타워 호텔 닛코 삿포로", nights: 2, price: 180000 },
+      transfers: [
+        { key: "jr", label: "JR 쾌속 에어포트", flat: 1230 },
+        { key: "bus", label: "공항 리무진버스", adult: 1500, child: 750 },
+        { key: "custom", label: "직접 입력 (1인 왕복)", custom: true }
+      ],
+      passes: [
+        { key: "sub1", short: "지하철 1일", name: "삿포로 지하철 1일권 (평일)", adult: 830, child: 420, span: 1 },
+        { key: "donichika", short: "도니치카권", name: "삿포로 지하철 도니치카권 (주말·공휴일)", adult: 520, child: 260, span: 1 },
+        { key: "hokkaido5", short: "홋카이도 레일패스 5일", name: "홋카이도 레일패스 5일권 (사전 구매)", adult: 22000, child: 11000, span: 5 },
+        { key: "noboribetsu4", short: "삿포로-노보리베츠 4일", name: "삿포로-노보리베츠 지역 패스 4일권 (사전 구매)", adult: 10000, child: 5000, span: 4 },
+        { key: "furano4", short: "삿포로-후라노 4일", name: "삿포로-후라노 지역 패스 4일권 (사전 구매)", adult: 11000, child: 5500, span: 4 }
+      ],
+      closures: [],
+      defaults: { meal: 8000, snack: 1000, shop: 15000, souvenir: 0, transfer: "jr", transferCustom: 3000, pass: "none" },
+      note: "삿포로 지하철 1일권(830엔)·도니치카권(520엔), JR 홋카이도 레일패스(5일 22,000엔)·삿포로-노보리베츠(4일 10,000엔)·삿포로-후라노(4일 11,000엔) 지역 패스는 2026~2027년 공식 기준이에요. 삿포로-오타루 웰컴패스는 판매가 종료됐어요. 숙소는 삿포로 시내 호텔 8곳을 이름으로 불러올 수 있어요."
+    },
+    okinawa: {
+      key: "okinawa", label: "오키나와", flag: "🇯🇵", country: "일본", currency: "JPY", japan: true,
+      mapsSuffix: "오키나와", mapDefaultQuery: "오키나와 호텔",
+      guideHref: "../okinawa/",
+      stayPresets: [
+        "하얏트 리젠시 나하 오키나와",
+        "호텔 스트라타 나하",
+        "리치먼드 호텔 나하 쿠모지",
+        "힐튼 오키나와 차탄 리조트",
+        "더블트리 바이 힐튼 오키나와 차탄 리조트",
+        "하얏트 리젠시 세라가키 아일랜드 오키나와",
+        "할레쿨라니 오키나와",
+        "오리엔탈 호텔 오키나와 리조트 & 스파"
+      ],
+      defaultStay: { name: "하얏트 리젠시 나하 오키나와", nights: 2, price: 180000 },
+      transfers: [
+        { key: "yui", label: "유이레일 (나하 시내)", adult: 290, child: 150 },
+        { key: "limo", label: "공항 리무진버스 (온나)", flat: 1700 },
+        { key: "custom", label: "직접 입력 (1인 왕복)", custom: true }
+      ],
+      passes: [
+        { key: "yui1", short: "유이레일 1일", name: "유이레일 1일 프리 승차권", adult: 1000, child: 500, span: 1 },
+        { key: "yui2", short: "유이레일 2일", name: "유이레일 2일 프리 승차권", adult: 1800, child: 900, span: 2 },
+        { key: "enjoy", short: "오키나와 엔조이패스", name: "오키나와 엔조이패스 (수족관+시설 3곳)", adult: 6320, child: 3520, span: 5 }
+      ],
+      closures: [],
+      defaults: { meal: 8000, snack: 1000, shop: 15000, souvenir: 0, transfer: "yui", transferCustom: 3000, pass: "none" },
+      note: "유이레일 1일(1,000엔)·2일(1,800엔) 프리 승차권과 오키나와 엔조이패스(성인 6,320엔·어린이 3,520엔)는 2026~2027년 공식 기준이에요. 유이레일 신용카드 터치결제 하루 800엔 상한은 2026-08-31로 끝났어요. 오키나와 펀패스·북부 버스투어는 달러·원화 판매라 패스 '직접 입력'에 넣어 주세요. 숙소는 오키나와 인기 호텔 8곳을 이름으로 불러올 수 있어요."
     },
     danang: {
       key: "danang", label: "다낭", flag: "🇻🇳", country: "베트남", currency: "VND", japan: false,
@@ -1709,7 +1822,7 @@
       note: "기타 / 자유여행은 통화를 8개 중에서 자유롭게 고르고, 공항 이동·교통패스·숙소를 직접 입력하는 프리셋이에요. 환율을 고르면 그 통화로 바로 환산돼요."
     }
   };
-  var PRESET_ORDER = ["fukuoka", "osaka", "tokyo", "danang", "bangkok", "usa", "europe", "custom"];
+  var PRESET_ORDER = ["fukuoka", "osaka", "tokyo", "kyoto", "sapporo", "okinawa", "danang", "bangkok", "usa", "europe", "custom"];
 
   function readCityParam() {
     var q = "";
@@ -2203,6 +2316,7 @@
       var isLink = String(backEl.tagName).toUpperCase() === "A";
       if (isLink) backEl.setAttribute("href", CITY.guideHref || "../");
       if (cityKey === "fukuoka") backEl.textContent = "← 후쿠오카 가이드로";
+      else if (isLink && CITY.guideHref && CITY.guideHref !== "../") backEl.textContent = "← " + CITY.label + " 가이드로";
       else backEl.textContent = isLink ? "← TripNote 홈" : "← 가이드로";
     }
     var dl = $("fukuoka-stays");
